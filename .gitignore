@@ -1,0 +1,5 @@
+# local build environment / caches
+.venv/
+__pycache__/
+*.pyc
+.arena/
