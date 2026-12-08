@@ -1,0 +1,7 @@
+# Build + QA toolchain for the Oak Abacus report
+python-pptx>=1.0
+reportlab>=4.0
+pymupdf>=1.24      # PDF verification / page rendering
+pillow>=10.0       # used by the local renderer
+fonttools>=4.40    # glyph coverage + font metrics
+brotli>=1.1        # only needed if re-deriving fonts from woff2
