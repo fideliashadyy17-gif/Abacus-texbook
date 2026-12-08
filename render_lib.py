@@ -266,10 +266,10 @@ def render_slide(slide, width_in, height_in, scale=PX_PER_IN, measure_only=False
     H = int(round(height_in * scale))
     img = Image.new("RGB", (W, H), (255, 255, 255)) if not measure_only else None
     dr = ImageDraw.Draw(img) if img is not None else None
+    if dr is not None:
+        dr.image = img  # handle used by _draw_shape to paste pictures in order
     report = []
     iterate_slide(slide, dr, scale, measure_only, report)
-    if dr is not None:
-        dr.image = img  # convenience handle for _draw_shape
     return img, report
 
 
@@ -288,10 +288,11 @@ def _draw_shape(shape, dr, img, scale, measure_only, report):
             pic = Image.open(io.BytesIO(blob)).convert("RGBA")
             pic = pic.resize((max(1, int(x1 - x0)), max(1, int(y1 - y0))))
             draw_image = getattr(dr, "draw_image", None)
+            target = getattr(dr, "image", None)
             if draw_image is not None:
                 draw_image(pic, (x0, y0, x1, y1))
-            elif img is not None:
-                img.paste(pic, (int(x0), int(y0)), pic)
+            if target is not None:
+                target.paste(pic, (int(x0), int(y0)), pic)
             report.append({"shape": shape.name, "pic": (l, t, w, h)})
             return
         except Exception:

@@ -18,7 +18,7 @@ import pymupdf
 HERE = os.path.dirname(os.path.abspath(__file__))
 PPTX = os.path.join(HERE, "Oak_Abacus_FirstTerm_Report.pptx")
 PDF = os.path.join(HERE, "Oak_Abacus_FirstTerm_Report.pdf")
-EXPECTED_SLIDES = 32
+EXPECTED_SLIDES = 33
 
 REQUIRED = [
     # cover

@@ -6,8 +6,8 @@ PowerPoint deck and a matching PDF export.
 
 | Deliverable | File |
 |---|---|
-| Editable presentation (32 slides, 16:9) | `Oak_Abacus_FirstTerm_Report.pptx` |
-| Matching PDF export (32 pages, vector text) | `Oak_Abacus_FirstTerm_Report.pdf` |
+| Editable presentation (33 slides, 16:9) | `Oak_Abacus_FirstTerm_Report.pptx` |
+| Matching PDF export (33 pages, vector text) | `Oak_Abacus_FirstTerm_Report.pdf` |
 
 ---
 
@@ -44,7 +44,7 @@ a screenshot export. Instead:
 The same engine drives `render_qa.py`, which is how the layout was visually
 audited (cover, dividers, tables, dashboards) before delivery.
 
-## 3. Deck structure (32 slides)
+## 3. Deck structure (33 slides)
 
 1. Cover — Oak logo, title, prepared-by, date
 2. First-Term Programme Snapshot (all levels)
@@ -60,28 +60,39 @@ audited (cover, dividers, tables, dashboards) before delivery.
 11. CE1 — Grade 3 (dedicated analysis)
 12. CE2 — Grade 4 (dedicated analysis)
 13. **Part 2** divider — Teacher Implementation & Operational Challenges
-14. Observation Summary Across All Levels (class-by-class)
-15. Teacher Implementation Analysis & Register — **Part 1** (named teachers)
-16. Individual Implementation Register — **Part 2** (French-speaking categories)
-17. Teacher Training & Accountability
-18. Primary: Insufficient Weekly Periods (once weekly)
-19. Secondary Implementation & Progress
-20. New & Returning Students
-21. Developing Mathematical Talent (Grade 7 & Grade 9)
-22. Examinations & Report-Sheet Integration
-23. Secondary Timetable Challenge
-24. Key Implementation Challenges
-25. Abacus Assessment on Report Cards (subject to management approval)
-26. **Part 3** divider — Strategy & Term-Two Roadmap
-27. Term Two: From Foundation to Implementation
-28. Term Two Action Plan
-29. Term Two Priority Roadmap
-30. Strategic Proposal: Abacus Book — Version 2
-31. School-Wide Implementation Summary (dashboard)
-32. Executive Conclusion
+14. Class Observations — Early Years & Primary (observation summary, part one)
+15. Class Observations — Upper Primary & Secondary (observation summary, part two)
+16. Teacher Implementation Register — **Part 1** (named teachers)
+17. Individual Implementation Register — **Part 2** (French-speaking categories)
+18. Teacher Training & Accountability
+19. Primary: Insufficient Weekly Periods (once weekly)
+20. Secondary Implementation & Progress
+21. New & Returning Students
+22. Developing Mathematical Talent (Grade 7 & Grade 9)
+23. Examinations & Report-Sheet Integration
+24. Secondary Timetable Challenge
+25. Key Implementation Challenges
+26. Abacus Assessment on Report Cards (subject to management approval)
+27. **Part 3** divider — Strategy & Term-Two Roadmap
+28. Term Two: From Foundation to Implementation
+29. Term Two Action Plan
+30. Term Two Priority Roadmap
+31. Strategic Proposal: Abacus Book — Version 2
+32. School-Wide Implementation Summary (dashboard)
+33. Executive Conclusion
+
+### Readability revision
+
+The deck was revised for readability: no text anywhere is smaller than
+12.5 pt, body copy sits at 15–19 pt, tables at 14.5–16.5 pt, section headings
+at 22–30 pt and slide titles at 30–46 pt. Where the larger type needed room,
+content was re-laid out and the two dense tables (class observations, teacher
+register) were split across two slides each rather than shrunk — no report
+information was dropped. `audit_type.py` reports per-slide minimum and median
+font sizes for regression checking.
 
 ### Individual Implementation Register
-Split over slides 15–16 so that every classification keeps readable type sizes.
+Split over slides 16–17 so that every classification keeps readable type sizes.
 Part 1 records the named teachers exactly as reported (Miss Esther — good
 implementation; Miss Ada and Miss Patience — understands but does not integrate
 Abacus into mathematics; Miss Amanda — inconsistent implementation; Mr Edmond,

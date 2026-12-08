@@ -28,9 +28,9 @@ for i, slide in enumerate(prs.slides, 1):
         if r.get("grow"):
             issues.append((i, "text-grow", r["shape"],
                            f"needs {r['needed_h']}\" in {r['avail_h']}\" :: {r['text']}"))
-        if r.get("table_overflow"):
-            issues.append((i, "table-overflow", r["shape"],
-                           f"rows need {r['rendered_h']}\" but frame is {r['box'][3]}\" / top {r['box'][1]}\" => bottom {round(r['box'][1]+r['rendered_h'],2)}"))
+        if r.get("table") and r["box"][1] + r["rendered_h"] > 6.92:
+            issues.append((i, "table-too-low", r["shape"],
+                           f"real bottom {round(r['box'][1]+r['rendered_h'],2)}\" exceeds the 6.92\" content limit"))
         if r.get("off_slide"):
             issues.append((i, "off-slide", r["shape"], str(r.get("box"))))
 
