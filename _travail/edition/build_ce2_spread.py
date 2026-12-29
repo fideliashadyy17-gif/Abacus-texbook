@@ -368,6 +368,17 @@ def main():
     c.showPage()
     c.save()
     print("double page ->", path)
+    # version corrigée pour le manuel de l'enseignant
+    path_c = os.path.join(OUT, "CE2_double_page_eleve_corrige.pdf")
+    c = canvas.Canvas(path_c, pagesize=(W, H))
+    c.setTitle("AICB · CE2 · Séance 9 — pages 24–25 corrigées (manuel)")
+    c.setAuthor("Abacus International Center of Benin")
+    page_gauche(c, corrige=True)
+    c.showPage()
+    page_droite(c, corrige=True)
+    c.showPage()
+    c.save()
+    print("double page corrigée ->", path_c)
 
 if __name__ == "__main__":
     main()
