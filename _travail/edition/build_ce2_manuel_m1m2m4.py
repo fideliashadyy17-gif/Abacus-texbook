@@ -17,6 +17,8 @@ from build_ce2_m1m2 import SEANCES as SE12, page_gauche as pg12, \
     page_droite as pd12
 from build_ce2_m4 import SEANCES_M4 as SE14, page_gauche as pg14, \
     page_droite as pd14
+from build_ce2_m5 import SEANCES as SE17, page_gauche as pg17, \
+    page_droite as pd17
 from reportlab.pdfgen import canvas
 from reportlab.lib.units import mm
 
@@ -27,11 +29,13 @@ ACC, ACC_P = eleve.ACC, eleve.ACC_P
 M_G, M_D, M_H, M_B = 14 * mm, 14 * mm, 13 * mm, 13 * mm
 
 MODULES = {1: "M1M2", 2: "M1M2", 3: "M1M2", 4: "M1M2", 5: "M1M2",
-           14: "M4", 15: "M4", 16: "M4"}
+           14: "M4", 15: "M4", 16: "M4",
+           17: "M5", 18: "M5", 19: "M5"}
 SEANCES = {}
 SEANCES.update(SE12)
 SEANCES.update(SE14)
-PAGES = {"M1M2": (pg12, pd12), "M4": (pg14, pd14)}
+SEANCES.update(SE17)
+PAGES = {"M1M2": (pg12, pd12), "M4": (pg14, pd14), "M5": (pg17, pd17)}
 
 # ------------------------------------------------------------------ pédagogie
 def dictee_items(sp):
@@ -48,6 +52,9 @@ REF_EN = {
     14: "2-digit × 1-digit multiplication.",
     15: "Zeros and distributivity.",
     16: "Review — written multiplication.",
+    17: "Thousands Around Us — numbers to 10 000.",
+    18: "Place value and decomposition.",
+    19: "Review — big numbers.",
 }
 
 def phases(S):
@@ -111,6 +118,28 @@ def phases(S):
                     "avant d'être écrit.")
         desc_b = "Entraînement mixte · Mixed practice"
         oral = "Oral : décompose, chaque produit à sa place ; vise 8/8"
+    if S == 17:
+        perles_a = ("Perles : 4 tiges — 1re milliers ; montrer 2043, 5070, "
+                    "8906 ; tige vide = 0.")
+        desc_a = "Les 4 tiges et la lecture · 4 rods and reading"
+        perles_b = "Perles : lire milliers d'abord, puis centaines, etc."
+        desc_b = "Lecture de 3 bouliers à 4 tiges · 3 four-rod readings"
+        oral = "Oral : lis 3457 → 3 milliers, 4 centaines, 5 dizaines, 7 unités"
+    if S == 18:
+        perles_a = ("Perles : 2605 — dizaines cachées ; échange "
+                    "10 centaines = 1 millier (−10 +1).")
+        desc_a = "Valeur des chiffres et échanges · Place value and trades"
+        perles_b = "Perles : compléter la décomposition cachée."
+        desc_b = "Décompositions à case cachée · Hidden-part decompositions"
+        oral = "Oral : dans 2605, le 6 vaut 600 ; 10 centaines = 1 millier"
+    if S == 19:
+        perles_a = ("Perles : révision — 4 tiges, 4 places, zéros cachés ; "
+                    "25 centaines = 2500.")
+        desc_a = "Révision avant évaluation · Review before assessment"
+        perles_b = ("Perles : chaque item d'évaluation se montre au boulier "
+                    "avant d'être écrit.")
+        desc_b = "Entraînement mixte · Mixed practice"
+        oral = "Oral : 4 tiges, 4 places ; 25 centaines = 2500 ; vise 8/8"
     common = [
         ("C", "Je calcule de tête — Mental maths", "6 min", 6,
          "Questions orales rapides, réponse avant 3 · Fast oral questions",
@@ -269,6 +298,62 @@ def erreurs(S):
              "Check skipped on zeros: 20 × □ = 100.",
              "Montrer 100 au boulier avant d'écrire."),
         ]
+    if S == 17:
+        return [
+            ("L'élève lit 20043 au lieu de 2043 : la tige vide devient un "
+             "zéro fantôme.",
+             "The pupil reads 20043 instead of 2043: an empty rod becomes "
+             "a phantom zero.",
+             "Montrer la tige vide : « 0 à cette place seulement » — "
+             "compter les tiges : 4."),
+            ("L'élève lit les unités avant les milliers.",
+             "The pupil reads ones before thousands.",
+             "Protocole : pointe la 1re tige, dis « milliers », avance "
+             "vers la droite."),
+            ("7 008 écrit 78 : les zéros du milieu sont supprimés.",
+             "7008 written as 78: middle zeros dropped.",
+             "4 places toujours : écrire les 4 chiffres, même 0."),
+            ("Image mentale floue sur 4 tiges : trop d'informations.",
+             "Blurry mental image on 4 rods: too much information.",
+             "Commencer par les milliers seuls, puis ajouter les tiges "
+             "une à une."),
+        ]
+    if S == 18:
+        return [
+            ("Dans 2605, l'élève dit que le 6 vaut 6.",
+             "In 2605, the pupil says the 6 is worth 6.",
+             "Demander « 6 QUOI ? » — 6 centaines → 600 ; geste vers la "
+             "2ᵉ tige."),
+            ("L'échange 10 centaines = 1 millier est compté perle par "
+             "perle.",
+             "The trade 10 hundreds = 1 thousand is counted bead by bead.",
+             "Verbaliser −10 +1 : « je donne 10 centaines, je prends 1 "
+             "millier »."),
+            ("Décomposition : 4231 = 4000 + 200 + 31.",
+             "Decomposition: 4231 = 4000 + 200 + 31.",
+             "Une place = une part : m-c-d-u ; vérifier au boulier."),
+            ("Le zéro est ignoré dans la décomposition de 2605.",
+             "The zero is ignored when decomposing 2605.",
+             "Dire « 0 dizaine » à voix haute avant d'écrire."),
+        ]
+    if S == 19:
+        return [
+            ("Éval : l'élève confond valeur et chiffre (le 5 vaut « 5 »).",
+             "Assessment: the pupil confuses value and digit (the 5 is "
+             "worth « 5 »).",
+             "Rituel : le chiffre × la place ; montrer la tige au "
+             "boulier."),
+            ("25 centaines écrit 25 au lieu de 2500.",
+             "25 hundreds written as 25 instead of 2500.",
+             "Montrer 25 tiges pleines ? Impossible → échanger 10 par "
+             "10."),
+            ("Les zéros de 7077 sont supprimés ou doublés.",
+             "The zeros of 7077 are dropped or doubled.",
+             "4 cases au brouillon : une par place, zéro inclus."),
+            ("Temps de l'évaluation mal géré : items laissés vides.",
+             "Assessment time mismanaged: items left blank.",
+             "1 min par ligne de 4 items ; revenir sur les vides."),
+        ]
     return [  # 16
         ("L'élève récite au lieu de décomposer : 31 × 3 = 93 raté.",
          "The pupil recites instead of splitting: 31 × 3 = 93 missed.",
@@ -345,6 +430,30 @@ GESTE = {
              l2="23 × 4: set 80, add 12 → 2 ones then +1 ten (8+1: direct, "
                 "no written carry).",
              l3="20 × 5 = 100 → 10 dizaines = 1 centaine : trois cases."),
+    17: dict(vals=[(2000, "2000 : 2 milliers"),
+                   (2043, "2043 : + 0 centaine, 4 diz., 3 unités")],
+             chips=["+43"],
+             l1="Les 4 tiges : milliers, centaines, dizaines, unités. La "
+                "tige vide = 0.",
+             l2="The 4 rods: thousands, hundreds, tens, ones. An empty rod "
+                "means 0.",
+             l3="Geste : pointer la 1re tige, dire « milliers », avancer."),
+    18: dict(vals=[(2000, "2000 : le millier"),
+                   (2605, "2605 : 0 dizaine cachée")],
+             chips=["+605"],
+             l1="Chaque place a une valeur : le chiffre × la place. "
+                "10 centaines s'échangent contre 1 millier.",
+             l2="Every place has a value: digit × place. 10 hundreds trade "
+                "for 1 thousand.",
+             l3="Geste : −10 +1 — donner 10 centaines, prendre 1 millier."),
+    19: dict(vals=[(2000, "2000 : 2 milliers"),
+                   (2500, "2500 : 25 centaines échangées")],
+             chips=["+500"],
+             l1="Révision : 4 tiges, 4 places, des zéros qui cachent — "
+                "25 centaines = 2500.",
+             l2="Review: 4 rods, 4 places, hiding zeros — 25 hundreds = "
+                "2500.",
+             l3="Geste : chaque item d'évaluation se montre au boulier."),
     16: dict(vals=[(40, "40 : 20 × 2 — d'abord"),
                    (48, "48 : + 4 × 2 — ensuite")],
              chips=["+8"],
@@ -406,6 +515,15 @@ def cle(sp):
         b = " · ".join(str(v) for _, _, v in sp["b_mixte"])
         nb, g1, g2, _c = sp["p1"]["boxes"]
         p1 = f"{nb}×{g1}={nb * g1} ; {nb}×{g2}={nb * g2}"
+    elif S in (17, 18, 19):
+        if S == 17:
+            b = " · ".join(str(v) for v in sp["b1"])
+        elif S == 18:
+            b = " · ".join(str(v) for v, _d in sp["b_dec"])
+        else:
+            b = " · ".join(str(v) for _l, _t, v in sp["b_mixte"])
+        nb, g1, g2, _c = sp["p1"]["boxes"]
+        p1 = f"{nb}×{g1}={nb * g1} ; {nb}×{g2}={nb * g2}"
     else:
         b = " · ".join(str(int(a) * int(c)) for a, c in sp["b"])
         nb, g1, g2 = sp["p1"]
@@ -413,7 +531,7 @@ def cle(sp):
     c_ans = " · ".join(str(v) for v in sp["ans_c"])
     d_ans = " · ".join(str(v) for _, _, v in dictee_items(sp))
     e_ans = " · ".join(str(p[4]) for p in sp["problemes"])
-    defi = sp["defi"][3] if S <= 5 else sp["defi_ans"]
+    defi = sp["defi"][3] if S not in (14, 15, 16) else sp["defi_ans"]
     hw = " ".join(str(v) for _, v in sp["hw"])
     hpb = sp["h_pb"][3]
     cor1 = f"B : {b}  ·  C : {c_ans}  ·  D : {d_ans}"
@@ -441,6 +559,9 @@ def oral_line(S):
         14: "12 × 3 → pose 30, ajoute 6 = 36 ; vérifie au boulier",
         15: "23 × 4 → pose 80, +12 (8 unités, +1 dizaine) = 92",
         16: "décompose, chaque produit à sa place ; vise 8/8",
+        17: "lis 3457 → 3 milliers, 4 centaines, 5 dizaines, 7 unités",
+        18: "dans 2605, le 6 vaut 600 ; 10 centaines = 1 millier",
+        19: "4 tiges, 4 places ; vise 8/8",
     }[S]
 
 OBJECTIFS = {
@@ -476,6 +597,18 @@ OBJECTIFS = {
          "without error and takes the scored assessment /8.",
          "L'élève applique la routine complète de la posée sans erreur "
          "et passe l'évaluation notée /8."),
+    17: ("Every pupil reads and shows 4-digit numbers on the 4-rod "
+         "soroban, thousands first.",
+         "L'élève lit et montre des nombres à 4 chiffres sur le soroban "
+         "à 4 tiges, milliers d'abord."),
+    18: ("Every pupil names the place of each digit, decomposes, and "
+         "trades 10 hundreds for 1 thousand.",
+         "L'élève nomme la place de chaque chiffre, décompose, et "
+         "échange 10 centaines contre 1 millier."),
+    19: ("Every pupil runs the full big-number routine and takes the "
+         "scored assessment /8.",
+         "L'élève applique la routine complète des grands nombres et "
+         "passe l'évaluation notée /8."),
 }
 
 # ------------------------------------------------------------------ page 1
@@ -515,12 +648,14 @@ def page_vue(c, sp):
     y -= 1.5 * mm
     g = GESTE[S]
     n = len(g["vals"])
+    tiges = 4 if max(v for v, _l in g["vals"]) > 999 else 3
     sb_w, sb_h = (36 * mm if n == 3 else 44 * mm), 13.5 * mm
     gapx = (largeur - n * sb_w) / (n - 1)
     y_sor = y - sb_h
     for i, (v, lab) in enumerate(g["vals"]):
         sx = x0 + i * (sb_w + gapx)
-        dessiner_soroban(c, sx, y_sor, sb_w, sb_h, 3, nombre=v, fleches=True)
+        dessiner_soroban(c, sx, y_sor, sb_w, sb_h, tiges, nombre=v,
+                         fleches=True)
         text(c, sx + sb_w / 2, y_sor - 3.8 * mm, lab, "Nunito-Bold", 10,
              INK, align="c")
         if i > 0 and g["chips"]:
@@ -614,7 +749,7 @@ def page_miroir(c, sp):
               2.5 * mm, fill=ACC)
         text(c, cx + carte_w / 2, y_carte - 4.5 * mm, cap, "Nunito-Bold",
              9, BLANC, align="c")
-    y = y_carte - 10.5 * mm
+    y = y_carte - 9.8 * mm
 
     # ---------------- texte de la dictée
     y = bande_bloc(c, x0, y, largeur, "D", "Texte de la dictée",
@@ -629,7 +764,7 @@ def page_miroir(c, sp):
     y -= 1.5 * mm
     items = dictee_items(sp)
     for i, (fr_d, en_d, val) in enumerate(items):
-        yy = y - 6.0 * mm - i * 7.6 * mm
+        yy = y - 5.7 * mm - i * 7.3 * mm
         if i % 2 == 0:
             rect(c, x0, yy - 3.2 * mm, largeur, 7.4 * mm, fill=ACC_P)
         num_item(c, x0 + 1.5 * mm, yy - 2.0 * mm, str(i + 1), ACC, r=2.7 * mm)
@@ -642,21 +777,34 @@ def page_miroir(c, sp):
         boite_reponse(c, x1 - rep_w, yy - 2.2 * mm, rep_w, 6.8 * mm)
         text(c, x1 - rep_w / 2, yy + 0.2 * mm, str(val), "Nunito-ExtraBold",
              11, RED, align="c")
-    y = y - 6.0 * mm - len(items) * 7.6 * mm - 2 * mm
+    y = y - 5.7 * mm - len(items) * 7.3 * mm - 1.8 * mm
 
     # ---------------- corrigé complet pleine taille
-    h_cor = 21 * mm
+    cor1, cor2, cor3 = cle(sp)
+    split = tw(cor2, "Nunito", 9) >= largeur - 8 * mm
+    h_cor = (23.5 if split else 21) * mm
     rrect(c, x0, y - h_cor, largeur, h_cor, 2.5, fill=PAPER_2, stroke=LINE,
           lw=0.7)
     text(c, x0 + 4 * mm, y - 5.0 * mm, "Corrigé · Answer key", "Baloo2-Bold",
          10, INK)
-    cor1, cor2, cor3 = cle(sp)
-    text(c, x0 + 4 * mm, y - 9.6 * mm, cor1, "Nunito", 9, INK_SOFT)
-    text(c, x0 + 4 * mm, y - 13.6 * mm, cor2, "Nunito", 9, INK_SOFT)
-    text(c, x0 + 4 * mm, y - 17.6 * mm, cor3, "Nunito", 9, OAK_DARK)
-    assert tw(cor1, "Nunito", 9) < largeur - 8 * mm, cor1
-    assert tw(cor2, "Nunito", 9) < largeur - 8 * mm, cor2
-    assert tw(cor3, "Nunito", 9) < largeur - 8 * mm, cor3
+    if split:
+        # cor2 trop long : scinder sur 2 lignes (devoirs à part)
+        k = cor2.index("Devoirs :")
+        c2a, c2b = cor2[:k + 10], cor2[k + 10:]
+        text(c, x0 + 4 * mm, y - 9.2 * mm, cor1, "Nunito", 9, INK_SOFT)
+        text(c, x0 + 4 * mm, y - 12.9 * mm, c2a, "Nunito", 9, INK_SOFT)
+        text(c, x0 + 4 * mm, y - 16.6 * mm, c2b, "Nunito", 9, INK_SOFT)
+        text(c, x0 + 4 * mm, y - 20.4 * mm, cor3, "Nunito", 9, OAK_DARK)
+        assert tw(c2a, "Nunito", 9) < largeur - 8 * mm, c2a
+        assert tw(c2b, "Nunito", 9) < largeur - 8 * mm, c2b
+        assert tw(cor3, "Nunito", 9) < largeur - 8 * mm, cor3
+    else:
+        text(c, x0 + 4 * mm, y - 9.6 * mm, cor1, "Nunito", 9, INK_SOFT)
+        text(c, x0 + 4 * mm, y - 13.6 * mm, cor2, "Nunito", 9, INK_SOFT)
+        text(c, x0 + 4 * mm, y - 17.6 * mm, cor3, "Nunito", 9, OAK_DARK)
+        assert tw(cor1, "Nunito", 9) < largeur - 8 * mm, cor1
+        assert tw(cor2, "Nunito", 9) < largeur - 8 * mm, cor2
+        assert tw(cor3, "Nunito", 9) < largeur - 8 * mm, cor3
     y -= h_cor + 2.5 * mm
 
     # ---------------- références
@@ -693,7 +841,7 @@ def generer_manuel(sp):
     print("->", os.path.basename(path))
 
 def main():
-    for S in (1, 2, 3, 4, 5, 14, 15, 16):
+    for S in (1, 2, 3, 4, 5, 14, 15, 16, 17, 18, 19):
         generer_manuel(SEANCES[S])
 
 if __name__ == "__main__":
