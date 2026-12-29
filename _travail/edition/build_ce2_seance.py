@@ -576,27 +576,30 @@ def page_droite(c, sp, corrige=False):
                    "Homework — practise with someone at home", OAK)
     y -= 1.6 * mm
     t1 = f"Récite la table de {T} à la maison."
-    t2 = f"Montre {T} × 4 dans ta tête, yeux fermés."
+    t2 = "Fais la fiche « À la maison » : 12 calculs, 10 problèmes."
     text(c, x0 + 1.5 * mm, y - 4.4 * mm, "1", "Nunito-ExtraBold", 10, OAK)
     text(c, x0 + 7 * mm, y - 4.4 * mm, t1, "Nunito-Bold", 10.5, INK)
     tx = x0 + 7 * mm + tw(t1, "Nunito-Bold", 10.5) + 2.5 * mm
     text(c, tx, y - 4.4 * mm, "2", "Nunito-ExtraBold", 10, OAK)
     text(c, tx + 5.5 * mm, y - 4.4 * mm, t2, "Nunito-Bold", 10.5, INK)
+    text(c, tx + 5.5 * mm + tw(t2, "Nunito-Bold", 10.5) + 2 * mm, y - 4.4 * mm,
+         "· homework sheet", "Nunito", 9, OAK_DARK)
     y -= 5.8 * mm
-    # 12 calculs en 2 rangées (boîtes 7.2 mm, espacées des rangées)
-    col4 = largeur / 4
+    # 12 calculs en 2 rangées de 6 (boîtes 6.2 mm, espacées des rangées)
+    col6 = largeur / 6
     row1 = y - 7.6 * mm
     row2 = row1 - 10.4 * mm
     for i, (lbl, v) in enumerate(sp["hw"]):
-        cxx = x0 + (i % 4) * col4
-        yy = row1 if i < 4 else row2
+        cxx = x0 + (i % 6) * col6
+        yy = row1 if i < 6 else row2
         text(c, cxx, yy, lbl, "Nunito-Bold", 11.5, INK)
         text(c, cxx + tw(lbl, "Nunito-Bold", 11.5) + 1.5 * mm, yy, "=",
              "Nunito-Bold", 11.5, INK)
-        bxr = cxx + tw(lbl, "Nunito-Bold", 11.5) + 6 * mm
-        boite_reponse(c, bxr, yy - 0.8 * mm, 10 * mm, 6.2 * mm)
+        bxr = cxx + tw(lbl, "Nunito-Bold", 11.5) + 4.5 * mm
+        boite_reponse(c, bxr, yy - 0.8 * mm, 9.5 * mm, 6.2 * mm)
+        assert bxr + 9.5 * mm <= x1 + 0.5 * mm, f"déborde : {lbl}"
         if corrige:
-            rep(c, bxr + 5 * mm, yy + 0.9 * mm, str(v), 10)
+            rep(c, bxr + 4.75 * mm, yy + 0.9 * mm, str(v), 10)
     grid_bottom = row2 - 0.8 * mm - 6.2 * mm   # bas réel des boîtes
     # problème devoirs : baseline SOUS les boîtes (anti-chevauchement)
     pb_y = grid_bottom - 4.4 * mm
