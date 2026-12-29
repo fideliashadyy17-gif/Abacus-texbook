@@ -25,6 +25,8 @@ from build_ce2_m7 import SEANCES as SE22, page_gauche as pg22, \
     page_droite as pd22
 from build_ce2_m8 import SEANCES as SE26, page_gauche as pg26, \
     page_droite as pd26
+from build_ce2_m9 import SEANCES as SE30, page_gauche as pg30, \
+    page_droite as pd30
 from reportlab.pdfgen import canvas
 from reportlab.lib.units import mm
 
@@ -38,7 +40,8 @@ MODULES = {1: "M1M2", 2: "M1M2", 3: "M1M2", 4: "M1M2", 5: "M1M2",
            14: "M4", 15: "M4", 16: "M4",
            17: "M5", 18: "M5", 19: "M5", 20: "M6", 21: "M6",
            22: "M7", 23: "M7", 24: "M7", 25: "M7",
-           26: "M8", 27: "M8", 28: "M8", 29: "M8"}
+           26: "M8", 27: "M8", 28: "M8", 29: "M8",
+           30: "M9", 31: "M9", 32: "M9"}
 SEANCES = {}
 SEANCES.update(SE12)
 SEANCES.update(SE14)
@@ -46,9 +49,10 @@ SEANCES.update(SE17)
 SEANCES.update(SE20)
 SEANCES.update(SE22)
 SEANCES.update(SE26)
+SEANCES.update(SE30)
 PAGES = {"M1M2": (pg12, pd12), "M4": (pg14, pd14), "M5": (pg17, pd17),
          "M6": (pg20, pd20), "M7": (pg22, pd22),
-         "M8": (pg26, pd26)}
+         "M8": (pg26, pd26), "M9": (pg30, pd30)}
 
 # ------------------------------------------------------------------ pédagogie
 def dictee_items(sp):
@@ -78,6 +82,9 @@ REF_EN = {
     27: "Mass and capacity — kg, g, L, mL.",
     28: "Money — FCFA totals and change.",
     29: "Review — measures and money.",
+    30: "Telling time — hours and minutes.",
+    31: "Elapsed time; days and weeks.",
+    32: "Review — time.",
 }
 
 def phases(S):
@@ -247,8 +254,33 @@ def phases(S):
         perles_b = ("Perles : chaque item d\'évaluation se montre au "
                     "boulier avant d\'écrire.")
         desc_b = "Évaluation · Assessment"
-        oral = ("Oral : 2 m : 200 cm ; 1 kg : 1000 g ; 500−350 : 150 ; "
-                "vise 8/8")
+        oral = ("Oral : 2 m : 200 cm ; 1 kg : 1000 g ; 500−350 : "
+                "150 ; vise 8/8")
+    if S == 30:
+        perles_a = ("Perles : 30 min + 30 min = 60 — l'échange des "
+                    "60 donne 1 h, comme 10 dizaines.")
+        desc_a = ("L'heure pleine et la demi-heure · Whole and half "
+                  "hours")
+        perles_b = ("Perles : 45 + 15 : pose 45, l'ami de 10 donne "
+                    "60 = 1 h.")
+        desc_b = "Ajouter des minutes · Adding minutes"
+        oral = "Oral : 1 h : 60 min ; 9 h 30 : la demi-heure"
+    if S == 31:
+        perles_a = ("Perles : durée = fin − départ : poser les deux "
+                    "heures, soustraire.")
+        desc_a = "Durées et horaires · Durations and schedules"
+        perles_b = ("Perles : 1 jour = 24 h ; ajouter des jours = "
+                    "ajouter des 24.")
+        desc_b = "Jours et semaines · Days and weeks"
+        oral = "Oral : 1 jour : 24 h ; 2 jours : 48 h"
+    if S == 32:
+        perles_a = ("Perles : récap — 60 min = 1 h, 24 h = 1 jour ; "
+                    "rendu = billet − prix.")
+        desc_a = "Récap temps · Time recap"
+        perles_b = ("Perles : chaque item d\'évaluation se montre "
+                    "au boulier.")
+        desc_b = "Évaluation · Assessment"
+        oral = "Oral : un item = une famille de 60 ; vise 8/8"
     common = [
         ("C", "Je calcule de tête — Mental maths", "6 min", 6,
          "Questions orales rapides, réponse avant 3 · Fast oral questions",
@@ -628,7 +660,59 @@ def erreurs(S):
              "Change 500−350 answered 250 (reversed).",
              "Billet d'abord : pose 500 ; vérifier 150 au boulier."),
         ]
-    if S == 19:
+    if S == 30:
+        return [
+            ("La grande aiguille lue comme les heures.",
+             "The long hand read as the hours.",
+             "La PETITE dit les heures ; la GRANDE parcourt les "
+             "minutes."),
+            ("9 h 30 écrit « 9 h 3 » : les minutes à un chiffre.",
+             "9:30 written as 9 h 3: minutes with one digit.",
+             "La grande aiguille sur le 6 = 30 min ; toujours "
+             "2 chiffres."),
+            ("1/2 h répondu 50 min (lit le 5 du cadran).",
+             "1/2 h answered 50 min (reads the 5).",
+             "Une heure coupée en 2 : 60 ÷ 2 = 30 min."),
+            ("L'élève cherche l'heure au boulier.",
+             "The pupil looks for the hour on the abacus.",
+             "Le boulier garde les MINUTES : 30 + 30 = 60 = 1 h."),
+        ]
+    if S == 31:
+        return [
+            ("La durée répondu « l'heure de fin » seulement.",
+             "The duration answered as the end time only.",
+             "Fin − départ : poser les DEUX heures au boulier."),
+            ("De 7 h 40 à 8 h 10 : l'élève écrit 1 h 30.",
+             "From 7:40 to 8:10: the pupil writes 1 h 30.",
+             "Saut de l'heure : 20 min jusqu'à 8 h, puis "
+             "10 min."),
+            ("1 jour = 12 h (confusion avec la demi-journée).",
+             "1 day = 12 h (half-day confusion).",
+             "Pose 24 : la tige des dizaines pleine = 24 h."),
+            ("1 semaine = 5 jours (jours d'école).",
+             "1 week = 5 days (school days).",
+             "1 semaine COMPLÈTE = 7 jours ; l'école = 5 "
+             "jours."),
+        ]
+    if S == 32:
+        return [
+            ("Conversions mélangées : 24 min répondu 1 h.",
+             "Conversions mixed: 24 min answered 1 h.",
+             "Un item = une famille : min vers h = ÷60 ; h vers "
+             "min = ×60."),
+            ("L'évaluation se fait de tête sans le boulier.",
+             "Assessment done mentally without the abacus.",
+             "Montrer chaque entier au boulier, écrire, puis "
+             "anzan."),
+            ("Items laissés vides par manque de temps.",
+             "Items left blank for lack of time.",
+             "1 min par ligne de 4 ; le boulier accélère."),
+            ("1 jour = 24 min sous pression.",
+             "1 day = 24 min under pressure.",
+             "Réciter avant : 1 j = 24 h ; 1 sem. = 7 j ; "
+             "1 h = 60 min."),
+        ]
+    if S == 26:
         return [
             ("Éval : l'élève confond valeur et chiffre (le 5 vaut « 5 »).",
              "Assessment: the pupil confuses value and digit (the 5 is "
@@ -824,6 +908,36 @@ GESTE = {
                 "price.",
              l3="Geste : chaque item d'évaluation se montre au "
                 "boulier."),
+    30: dict(vals=[(30, "30 min : demi-heure"),
+                   (60, "60 min = 1 h"),
+                   (90, "90 min = 1 h 30")],
+             chips=["+30", "+30"],
+             l1="Les minutes s'ajoutent au boulier : 30 + 30 = "
+                "60 — l'échange donne 1 h.",
+             l2="Minutes add on the abacus: 30 + 30 = 60 — the "
+                "exchange makes 1 h.",
+             l3="Geste : 60 minutes = 1 échange, comme 10 "
+                "dizaines = 1 centaine."),
+    31: dict(vals=[(24, "pose 24 : 1 jour"),
+                   (48, "+24 : 2 jours"),
+                   (72, "+24 : 3 jours")],
+             chips=["+24", "+24"],
+             l1="Un jour = 24 h : ajouter des jours = ajouter "
+                "des 24 au boulier.",
+             l2="One day = 24 h: adding days = adding 24s on "
+                "the abacus.",
+             l3="Geste : les jours par 24, la semaine par 7 ; "
+                "durée = fin − départ."),
+    32: dict(vals=[(60, "1 h : pose 60"),
+                   (120, "2 h : 120 min"),
+                   (180, "3 h : 180 min")],
+             chips=["+60", "+60"],
+             l1="Récap : les heures par 60 au boulier ; un jour "
+                "par 24.",
+             l2="Recap: hours by 60s on the abacus; a day by "
+                "24.",
+             l3="Geste : chaque item d'évaluation se montre au "
+                "boulier."),
     19: dict(vals=[(2000, "2000 : 2 milliers"),
                    (2500, "2500 : 25 centaines échangées")],
              chips=["+500"],
@@ -897,7 +1011,7 @@ def cle(sp):
         b = " · ".join(f"{p}÷{a}={b_}" for a, b_, p in sp["b_fam"])
         total, groups = sp["p1"]["share"]
         p1 = f"{total}÷{groups}={total // groups} ; {total}÷{total // groups}={groups}"
-    elif S in (22, 23, 24, 25, 26, 27, 28, 29):
+    elif S in (22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32):
         b = " · ".join(str(_item[-1]) for _item in sp["b"])
         p1 = " ; ".join(f"{lbl} {v}" for lbl, v in sp["p1"]["rows"])
     elif S in (17, 18, 19):
@@ -961,6 +1075,9 @@ def oral_line(S):
         27: "1 kg : pose 1000 ; la moitié : ÷2 = 500 g",
         28: "rendu : pose 500, −300, −50 : 150 F",
         29: "un item = une famille de 10 ; vise 8/8",
+        30: "1 h : 60 min ; 9 h 30 : la demi-heure",
+        31: "48 h : 2 jours ; durée = fin − départ",
+        32: "un item = une famille de 60 ; vise 8/8",
     }[S]
 
 OBJECTIFS = {
@@ -1056,6 +1173,18 @@ OBJECTIFS = {
          "scored assessment /8.",
          "L'élève consolide mesures et monnaie et passe l'évaluation "
          "notée /8."),
+    30: ("Every pupil reads whole, half and quarter hours and "
+         "converts minutes and hours on the abacus.",
+         "L'élève lit les heures pleines, demi et quarts et "
+         "convertit minutes et heures au boulier."),
+    31: ("Every pupil finds durations (end − start) and converts "
+         "days and weeks on the abacus.",
+         "L'élève calcule des durées (fin − départ) et convertit "
+         "jours et semaines au boulier."),
+    32: ("Every pupil consolidates time and takes the scored "
+         "assessment /8.",
+         "L'élève consolide le temps et passe l'évaluation notée "
+         "/8."),
 }
 
 # ------------------------------------------------------------------ page 1
@@ -1289,7 +1418,7 @@ def generer_manuel(sp):
 
 def main():
     for S in (1, 2, 3, 4, 5, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24,
-              25, 26, 27, 28, 29):
+              25, 26, 27, 28, 29, 30, 31, 32):
         generer_manuel(SEANCES[S])
 
 if __name__ == "__main__":
