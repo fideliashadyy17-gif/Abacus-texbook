@@ -23,6 +23,8 @@ from build_ce2_m6 import SEANCES as SE20, page_gauche as pg20, \
     page_droite as pd20
 from build_ce2_m7 import SEANCES as SE22, page_gauche as pg22, \
     page_droite as pd22
+from build_ce2_m8 import SEANCES as SE26, page_gauche as pg26, \
+    page_droite as pd26
 from reportlab.pdfgen import canvas
 from reportlab.lib.units import mm
 
@@ -35,15 +37,18 @@ M_G, M_D, M_H, M_B = 14 * mm, 14 * mm, 13 * mm, 13 * mm
 MODULES = {1: "M1M2", 2: "M1M2", 3: "M1M2", 4: "M1M2", 5: "M1M2",
            14: "M4", 15: "M4", 16: "M4",
            17: "M5", 18: "M5", 19: "M5", 20: "M6", 21: "M6",
-           22: "M7", 23: "M7", 24: "M7", 25: "M7"}
+           22: "M7", 23: "M7", 24: "M7", 25: "M7",
+           26: "M8", 27: "M8", 28: "M8", 29: "M8"}
 SEANCES = {}
 SEANCES.update(SE12)
 SEANCES.update(SE14)
 SEANCES.update(SE17)
 SEANCES.update(SE20)
 SEANCES.update(SE22)
+SEANCES.update(SE26)
 PAGES = {"M1M2": (pg12, pd12), "M4": (pg14, pd14), "M5": (pg17, pd17),
-         "M6": (pg20, pd20), "M7": (pg22, pd22)}
+         "M6": (pg20, pd20), "M7": (pg22, pd22),
+         "M8": (pg26, pd26)}
 
 # ------------------------------------------------------------------ pédagogie
 def dictee_items(sp):
@@ -69,6 +74,10 @@ REF_EN = {
     23: "Fractions on a length; equivalents.",
     24: "Add and subtract like fractions.",
     25: "Review — fractions.",
+    26: "Length — mm, cm, m, km; perimeter.",
+    27: "Mass and capacity — kg, g, L, mL.",
+    28: "Money — FCFA totals and change.",
+    29: "Review — measures and money.",
 }
 
 def phases(S):
@@ -206,6 +215,40 @@ def phases(S):
                     "boulier (entiers) ; fractions sur papier.")
         desc_b = "Évaluation · Assessment"
         oral = "Oral : 1/2 = 2/4 = 4/8 ; vise 8/8"
+    if S == 26:
+        perles_a = ("Perles : convertir = décaler des tiges ; 2 m : pose "
+                    "2, décale 2 tiges : 200 cm.")
+        desc_a = "Longueurs mm–km, conversions · Length units, conversions"
+        perles_b = ("Perles : périmètre = le TOUR : 5+5+5+5 ; poser 20 au "
+                    "boulier, lire 20 cm.")
+        desc_b = "Périmètre au boulier · Perimeter on the abacus"
+        oral = ("Oral : 2 m : pose 2, décale 2 tiges : 200 cm ; "
+                "1 km : 1000 m")
+    if S == 27:
+        perles_a = ("Perles : pose 1000 (1 kg ou 1 L) ; ÷2 donne 500 — la "
+                    "moitié se CALCULE.")
+        desc_a = "Masses et contenances · Mass and capacity"
+        perles_b = ("Perles : 500+500 : tige des milliers pleine — "
+                    "échange ; lire 1000 g = 1 kg.")
+        desc_b = "Échanges de milliers · Thousands exchanges"
+        oral = "Oral : 1 kg : pose 1000 ; la moitié : ÷2 = 500 g"
+    if S == 28:
+        perles_a = ("Perles : rendu = billet − prix : pose 500, amis de "
+                    "10 : −300 puis −50.")
+        desc_a = "Monnaie FCFA : total et rendu · Money: totals and change"
+        perles_b = ("Perles : 250+100 : tiges directes ; vérifier 350 sur "
+                    "le boulier avant le rendu.")
+        desc_b = "Achats posés au boulier · Purchases on the abacus"
+        oral = "Oral : rendu : pose 500, −300, −50 : 150 F"
+    if S == 29:
+        perles_a = ("Perles : récap conversions par décalage de tiges ; "
+                    "rendu = billet − prix.")
+        desc_a = "Récap mesures et monnaie · Measures and money recap"
+        perles_b = ("Perles : chaque item d\'évaluation se montre au "
+                    "boulier avant d\'écrire.")
+        desc_b = "Évaluation · Assessment"
+        oral = ("Oral : 2 m : 200 cm ; 1 kg : 1000 g ; 500−350 : 150 ; "
+                "vise 8/8")
     common = [
         ("C", "Je calcule de tête — Mental maths", "6 min", 6,
          "Questions orales rapides, réponse avant 3 · Fast oral questions",
@@ -514,6 +557,77 @@ def erreurs(S):
              "1 min par ligne ; montrer chaque ENTIER au boulier avant "
              "d'écrire."),
         ]
+    if S == 26:
+        return [
+            ("1 m = 1000 cm : l'élève empile les zéros au hasard.",
+             "1 m = 1000 cm: zeros piled at random.",
+             "Une famille à la fois : m vers cm = ×100 ; "
+             "décaler 2 tiges."),
+            ("30 mm = 300 cm : le sens de la conversion est inversé.",
+             "30 mm = 300 cm: conversion reversed.",
+             "mm vers cm = ÷10 : vers l'unité plus GRANDE, on "
+             "enlève un zéro."),
+            ("Périmètre : l'élève additionne 2 côtés seulement.",
+             "Perimeter: the pupil adds only 2 sides.",
+             "Le doigt fait le TOUR : 4 côtés, 4 additions au "
+             "boulier."),
+            ("5 km = 50 m : ×10 au lieu de ×1000.",
+             "5 km = 50 m: ×10 instead of ×1000.",
+             "km vers m : 3 sauts de tiges (×1000) ; 5 devient "
+             "5000."),
+        ]
+    if S == 27:
+        return [
+            ("1 kg = 100 g : un zéro manquant.",
+             "1 kg = 100 g: a zero is missing.",
+             "Pose 1, décale 3 tiges : 1000 ; recompter les sauts."),
+            ("L'élève veut montrer 1/2 kg « 1 et 2 » au boulier.",
+             "The pupil tries to show 1/2 kg as digits.",
+             "La moitié se calcule : 1000 ÷2 = 500 ; la fraction au "
+             "crayon."),
+            ("2 L = 20 mL : confusion L/mL.",
+             "2 L = 20 mL: L/mL confusion.",
+             "L est GRAND, mL est petit : L vers mL = ×1000 "
+             "(3 tiges)."),
+            ("500 g + 500 g annoncé « 100 » : échange oublié.",
+             "500 g + 500 g read as 100: exchange missed.",
+             "Tige des milliers pleine : échanger ; 1000 g = 1 kg."),
+        ]
+    if S == 28:
+        return [
+            ("Rendu = prix − billet : soustraction à l'envers.",
+             "Change = price − note: subtraction reversed.",
+             "Toujours BILLET d'abord : pose 500, puis −prix."),
+            ("500−350 : l'élève force 5−3 sur la tige des centaines.",
+             "500−350: forcing 5−3 on the hundreds rod.",
+             "Amis de 10 : −300 puis −50 ; le rendu complète jusqu'au "
+             "billet."),
+            ("Le total des achats est sauté avant le rendu.",
+             "The total is skipped before giving change.",
+             "Étape 1 : total au boulier ; étape 2 : rendu — deux "
+             "poses."),
+            ("Réponse sans unité : « 150 » au lieu de « 150 F ».",
+             "Answer without unit: 150 instead of 150 F.",
+             "L'unité se dit et s'écrit : F — comme cm et g."),
+        ]
+    if S == 29:
+        return [
+            ("Conversions mélangées : ×10 partout sous pression.",
+             "Conversions mixed under pressure: ×10 everywhere.",
+             "Un item = une famille : cm vers m = ÷100, m vers "
+             "km = ÷1000."),
+            ("L'évaluation se fait de tête sans le boulier.",
+             "Assessment done mentally without the abacus.",
+             "Protocole : montrer chaque entier au boulier, écrire, "
+             "puis anzan."),
+            ("Items laissés vides par manque de temps.",
+             "Items left blank for lack of time.",
+             "1 min par ligne de 4 ; le boulier accélère : ne pas "
+             "sauter."),
+            ("Rendu 500−350 F répondu 250 (billet−prix inversé).",
+             "Change 500−350 answered 250 (reversed).",
+             "Billet d'abord : pose 500 ; vérifier 150 au boulier."),
+        ]
     if S == 19:
         return [
             ("Éval : l'élève confond valeur et chiffre (le 5 vaut « 5 »).",
@@ -674,6 +788,42 @@ GESTE = {
              l2="Assessment: every INTEGER is shown on the abacus; "
                 "fractions stay on paper (equal parts).",
              l3="Vise 8/8 — 1 min par ligne de 4 items."),
+    26: dict(vals=[(2, "pose 2"), (200, "2 m = 200 cm"),
+                   (5000, "5 km = 5000 m")],
+             chips=["×100", "×1000"],
+             l1="Convertir = décaler des tiges : ×10 = 1 tige, ×100 = "
+                "2 tiges, ×1000 = 3 tiges vers la gauche.",
+             l2="Converting = shifting rods: ×10 = 1 rod, ×100 = 2 "
+                "rods, ×1000 = 3 rods left.",
+             l3="Geste : une tige par zéro — compter les sauts à voix "
+                "haute."),
+    27: dict(vals=[(1000, "1 kg : pose 1000"), (500, "1/2 kg : 500 g"),
+                   (1000, "1 L : 1000 mL")],
+             chips=["÷2", "×2"],
+             l1="Pose 1000 pour 1 kg ou 1 L ; ÷2 donne la moitié : "
+                "500 g ou 500 mL.",
+             l2="Set 1000 for 1 kg or 1 L; ÷2 gives the half: 500 g "
+                "or 500 mL.",
+             l3="Geste : la tige des milliers pleine = 1000 ; "
+                "l'échange se voit."),
+    28: dict(vals=[(500, "billet : 500"), (350, "prix : 350"),
+                   (150, "rendu : 150")],
+             chips=["−300", "−50"],
+             l1="Rendu = billet − prix : pose 500, amis de 10 : "
+                "−300 puis −50.",
+             l2="Change = note − price: set 500, friends of 10: "
+                "take 300, then 50.",
+             l3="Geste : le rendu complète jusqu'au billet — 150 F "
+                "dans la main."),
+    29: dict(vals=[(200, "2 m : 200 cm"), (1000, "1 kg : 1000 g"),
+                   (150, "rendu : 150")],
+             chips=["×100", "−350"],
+             l1="Récap : conversions par décalage de tiges ; rendu = "
+                "billet − prix.",
+             l2="Recap: conversions by rod shifts; change = note − "
+                "price.",
+             l3="Geste : chaque item d'évaluation se montre au "
+                "boulier."),
     19: dict(vals=[(2000, "2000 : 2 milliers"),
                    (2500, "2500 : 25 centaines échangées")],
              chips=["+500"],
@@ -747,7 +897,7 @@ def cle(sp):
         b = " · ".join(f"{p}÷{a}={b_}" for a, b_, p in sp["b_fam"])
         total, groups = sp["p1"]["share"]
         p1 = f"{total}÷{groups}={total // groups} ; {total}÷{total // groups}={groups}"
-    elif S in (22, 23, 24, 25):
+    elif S in (22, 23, 24, 25, 26, 27, 28, 29):
         b = " · ".join(str(_item[-1]) for _item in sp["b"])
         p1 = " ; ".join(f"{lbl} {v}" for lbl, v in sp["p1"]["rows"])
     elif S in (17, 18, 19):
@@ -807,6 +957,10 @@ def oral_line(S):
         23: "1/2 m = 50 cm ; 1/4 m = 25 cm ; 2/4 = 1/2",
         24: "même dénominateur : 3/8 + 2/8 = 5/8 ; boulier = entiers",
         25: "1/2 = 2/4 = 4/8 ; vise 8/8",
+        26: "2 m : pose 2, décale 2 tiges : 200 cm ; 1 km : 1000 m",
+        27: "1 kg : pose 1000 ; la moitié : ÷2 = 500 g",
+        28: "rendu : pose 500, −300, −50 : 150 F",
+        29: "un item = une famille de 10 ; vise 8/8",
     }[S]
 
 OBJECTIFS = {
@@ -886,6 +1040,22 @@ OBJECTIFS = {
          "add/subtract) and takes the scored assessment /8.",
          "L'élève consolide les fractions (lecture, équivalences, "
          "addition/soustraction) et passe l'évaluation notée /8."),
+    26: ("Every pupil converts mm–cm–m–km by shifting rods and finds "
+         "the perimeter of squares and rectangles.",
+         "L'élève convertit mm–cm–m–km par décalage de tiges et "
+         "calcule le périmètre de carrés et rectangles."),
+    27: ("Every pupil converts kg–g and L–mL (×1000, ÷2) and halves "
+         "masses on the abacus.",
+         "L'élève convertit kg–g et L–mL (×1000, ÷2) et prend la "
+         "moitié des masses au boulier."),
+    28: ("Every pupil totals FCFA purchases and gives change with "
+         "friends of 10 on the abacus.",
+         "L'élève totalise des achats en FCFA et rend la monnaie avec "
+         "les amis de 10 au boulier."),
+    29: ("Every pupil consolidates measures and money and takes the "
+         "scored assessment /8.",
+         "L'élève consolide mesures et monnaie et passe l'évaluation "
+         "notée /8."),
 }
 
 # ------------------------------------------------------------------ page 1
@@ -1119,7 +1289,7 @@ def generer_manuel(sp):
 
 def main():
     for S in (1, 2, 3, 4, 5, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24,
-              25):
+              25, 26, 27, 28, 29):
         generer_manuel(SEANCES[S])
 
 if __name__ == "__main__":
