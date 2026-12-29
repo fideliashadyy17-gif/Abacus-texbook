@@ -242,6 +242,11 @@ def make_spec(S, T):
 SEANCES = {S: make_spec(S, T) for S, T in
            [(6, 2), (7, 3), (8, 4), (9, 5), (10, 6), (11, 7), (12, 8), (13, 9)]}
 
+def carte_page_local(c, page_gauche, sp):
+    """Fond de page aux marges du gabarit (réutilisé par M4+)."""
+    return carte_page(c, W, H, page_gauche=page_gauche,
+                      numero=sp["pages"][0 if page_gauche else 1], niveau=NIV)
+
 def rep(c, x, y, s, size=10, align="c"):
     """Réponse en rouge (mode corrigé uniquement)."""
     text(c, x, y, s, "Nunito-ExtraBold", size, RED, align=align)
