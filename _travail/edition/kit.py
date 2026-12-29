@@ -663,6 +663,34 @@ def bulle_astuce(c, x, y_top, w, texte_fr, texte_en, couleur=GOLD, taille=10.5):
               INK_SOFT, w - 16 * mm, 1.22)
     return y_top - h
 
+# ------------------------------------------------------------------ technique
+def ligne_technique(c, x, y_top, w, txt_fr, txt_en, couleur=ACCENT[5],
+                    chip="COMMENT ? · HOW ?", taille=9.5):
+    """Pastille + procédé exact de manipulation des perles (FR gras, EN dessous).
+    Retourne le bas (y). AssertionError si le texte déborde d'une ligne."""
+    cw = tw(chip, "Nunito-Bold", 7.5) + 5 * mm
+    rrect(c, x, y_top - 5.4 * mm, cw, 4.8 * mm, 2.4 * mm, fill=couleur)
+    text(c, x + cw / 2, y_top - 3.9 * mm, chip, "Nunito-Bold", 7.5, BLANC,
+         align="c")
+    tx = x + cw + 3 * mm
+    avail = w - (tx - x)
+    assert tw(txt_fr, "Nunito-Bold", taille) <= avail, \
+        f"ligne_technique FR déborde : {txt_fr}"
+    assert tw(txt_en, "Nunito", taille - 1.5) <= avail, \
+        f"ligne_technique EN déborde : {txt_en}"
+    text(c, tx, y_top - 3.6 * mm, txt_fr, "Nunito-Bold", taille, INK)
+    text(c, tx, y_top - 7.0 * mm, txt_en, "Nunito", taille - 1.5, OAK_DARK)
+    return y_top - 8.8 * mm
+
+def chip_formule(c, cx, cy, txt, fill, taille=7, txt_color=BLANC):
+    """Pastille de formule de perles (« +5 −1 »), centrée en (cx, cy)."""
+    w_ = tw(txt, "Nunito-ExtraBold", taille) + 3 * mm
+    h_ = taille * 0.42 * mm + 2.6 * mm
+    rrect(c, cx - w_ / 2, cy - h_ / 2, w_, h_, h_ / 2, fill=fill)
+    text(c, cx, cy - taille * 0.132 * mm, txt, "Nunito-ExtraBold", taille,
+         txt_color, align="c")
+    return w_
+
 def carte_page(c, w, h, page_gauche=True, numero=None, niveau=5, titre_sceance="",
                tag_module="", marge_g=14 * mm, marge_d=14 * mm, marge_h=14 * mm,
                marge_b=14 * mm):

@@ -22,21 +22,39 @@ ACC, ACC_P = eleve.ACC, eleve.ACC_P
 M_G, M_D, M_H, M_B = 14 * mm, 14 * mm, 13 * mm, 13 * mm
 
 # --- vérification du total des 45 minutes --------------------------------
+# PHASES : (lettre, nom, minute, min, descriptif, geste de perles exact)
 PHASES = [
     ("A", "Je découvre — Discover", "8 min", 8,
-     "Comptage collectif de 4 en 4 au boulier · Choral counting in 4s"),
+     "Comptage collectif de 4 en 4 au boulier · Choral counting in 4s",
+     "Perles : 4 direct ; 4+4 = +5 −1 (C5) ; 8+4 = +10 −6 (C10) — 1 dizaine "
+     "à gauche, j'enlève 6."),
     ("B", "Je m'entraîne — Practise", "12 min", 12,
-     "Lecture de bouliers, suites, égalités · Abacus reading, rows, equalities"),
+     "Lecture de bouliers, suites, égalités · Abacus reading, rows, equalities",
+     "Perles : lecture dizaines puis unités ; montrer 16 = 1 diz. + 5+1 ; "
+     "réciter sans regarder."),
     ("C", "Je calcule de tête — Mental maths", "6 min", 6,
-     "Questions orales rapides, réponse avant 3 · Fast oral questions"),
+     "Questions orales rapides, réponse avant 3 · Fast oral questions",
+     "Perles : 2 s pour voir la position, on cache, on dit le nombre ; puis "
+     "yeux fermés (anzan)."),
     ("D", "J'écoute — Listen", "9 min", 9,
-     "Dictée au boulier, texte ci-contre · Abacus dictation, script opposite"),
+     "Dictée au boulier, texte ci-contre · Abacus dictation, script opposite",
+     "Perles : chaque item lu 2 fois — montre au boulier, écris, refais dans "
+     "la tête."),
     ("E", "Je résous — Solve", "7 min", 7,
-     "Problème des paniers de mangues · Mango baskets word problem"),
+     "Quatre problèmes variés, aides boulier · Four word problems, bead hints",
+     "Perles : routine en 4 temps — comprendre, montrer au boulier, calculer, "
+     "vérifier la question."),
     ("F", "Je fais le point — Self-check", "3 min", 3,
-     "Auto-évaluation et défi · Ticks and challenge"),
+     "Auto-évaluation et défi · Ticks and challenge",
+     "Perles : cocher si réussite réelle ; le défi 4×□=28 se montre au "
+     "boulier (copain de 10)."),
 ]
 assert sum(p[3] for p in PHASES) == 45
+
+# formules de perles affichées entre les sorobans du geste (vérifiées)
+GESTE = [("+5 −1", "C5"), ("+10 −6", "C10"), ("+5 −1", "C5")]
+assert 4 + 5 - 1 == 8 and 8 + 10 - 6 == 12 and 12 + 5 - 1 == 16
+assert [g[1] for g in GESTE] == ["C5", "C10", "C5"]
 
 DICTEE_SCRIPT = [
     ("« Quatre fois quatre »", "Four times four", "16"),
@@ -56,6 +74,12 @@ ERREURS = [
     ("Le sens de × n'est pas stabilisé : 3 × 4 lu comme 3 + 4.",
      "Meaning of × not secure: 3 × 4 read as 3 + 4.",
      "Revenir aux groupes égaux (paniers de mangues, page 25) avant de réciter."),
+    ("Tige pleine : l'élève cherche 4 perles de terre au lieu d'échanger.",
+     "Full rod: the pupil hunts for earth beads instead of trading.",
+     "Verbaliser « 10 unités = 1 dizaine » en montrant +10 −6 du geste G."),
+    ("Image mentale floue : l'élève lâche le boulier mental trop tôt.",
+     "Blurry mental image: the pupil drops the mental abacus too soon.",
+     "Alterner boulier réel → yeux fermés → doigts dans l'air, même calcul."),
 ]
 
 # ------------------------------------------------------------------ cadre manuel
@@ -104,8 +128,8 @@ def page_vue(c):
                  "Every pupil builds and recites the table of 4 up to 40, "
                  "then uses it in a word problem.",
                  "L'élève construit et récite la table de 4 jusqu'à 40, "
-                 "puis l'utilise dans un problème.", largeur, taille=11.5)
-    y -= 2.5 * mm
+                 "puis l'utilise dans un problème.", largeur, taille=10.5)
+    y -= 1.5 * mm
     text(c, x0, y, "Matériel · Materials :", "Nunito-Bold", 9.5, INK_SOFT)
     chips = ["Boulier 1:4 par élève", "Tableau", "Cartes 4 à 40",
              "Images de paniers"]
@@ -117,13 +141,20 @@ def page_vue(c):
         rrect(c, cxp, y - 2.2 * mm, cwp, 5.6 * mm, 2.8 * mm, fill=ACC_P)
         text(c, cxp + cwp / 2, y - 0.3 * mm, ch, "Nunito", 8.5, INK, align="c")
         cxp += cwp + 2.5 * mm
-    y -= 6.5 * mm
+    y -= 5.4 * mm
+    y = ligne_technique(c, x0, y, largeur,
+                        "Gestes visés : +4 direct · +5 −1 (C5) · +10 −6 (C10) "
+                        "· échange : 10 unités = 1 dizaine.",
+                        "Moves taught: direct +4, +5 −1 (C5), +10 −6 (C10), "
+                        "trade 10 ones for 1 ten.",
+                        ACC, chip="OBJECTIFS BOULIER · BEAD GOALS", taille=9)
+    y -= 0.5 * mm
 
-    # ---------------- G · Le geste du boulier
+    # ---------------- G · Le geste du boulier (démonstration + formules)
     y = bande_bloc(c, x0, y, largeur, "G", "Le geste du boulier",
-                   "The abacus gesture", ACC)
-    y -= 2.5 * mm
-    sb_w, sb_h = 36 * mm, 17 * mm
+                   "The abacus gesture — teacher demonstration", ACC)
+    y -= 1.5 * mm
+    sb_w, sb_h = 36 * mm, 13 * mm
     n = 4
     gapx = (largeur - n * sb_w) / (n - 1)
     vals = [4, 8, 12, 16]
@@ -132,57 +163,64 @@ def page_vue(c):
     for i, v in enumerate(vals):
         sx = x0 + i * (sb_w + gapx)
         dessiner_soroban(c, sx, y_sor, sb_w, sb_h, 3, nombre=v, fleches=True)
-        text(c, sx + sb_w / 2, y_sor - 4.0 * mm, labels[i], "Nunito-Bold", 10,
+        text(c, sx + sb_w / 2, y_sor - 3.5 * mm, labels[i], "Nunito-Bold", 10,
              INK, align="c")
         if i < 3:
             ax = sx + sb_w + gapx / 2
-            text(c, ax, y_sor + sb_h / 2 - 1.5 * mm, "+4", "Nunito-ExtraBold",
-                 9.5, ACC, align="c")
-    y = y_sor - 8 * mm
-    y = consigne(c, x0, y,
-                 "Add 4, four times in a row — watch the 5-bead and the "
-                 "exchanges between rods.",
-                 "Ajouter 4, quatre fois de suite — observer la perle de 5 "
-                 "et les échanges entre tiges.", largeur, taille=10.5)
-    y -= 2.5 * mm
+            chip_formule(c, ax, y_sor + sb_h / 2, GESTE[i][0], ACC)
+            text(c, ax, y_sor + sb_h / 2 - 4.6 * mm, GESTE[i][1],
+                 "Nunito-Bold", 7, OAK_DARK, align="c")
+    y = y_sor - 6.2 * mm
+    text(c, x0, y,
+         "Copains de 5 : 1+4, 2+3 — traverse 5 · Copains de 10 : 1+9, 2+8, "
+         "3+7, 4+6, 5+5 — déborde de 9.", "Nunito-Bold", 9.5, INK)
+    text(c, x0, y - 3.8 * mm,
+         "Cross 5? 5-friend: +5 take back. Past 9? add 10 next door, take "
+         "the friend back.", "Nunito", 8.5, OAK_DARK)
+    text(c, x0, y - 7.6 * mm,
+         "Pouce : terre vers le haut · Index : terre vers le bas et perle du "
+         "ciel · 6–9 : une pincée.", "Nunito-SemiBold", 9, INK_SOFT)
+    y -= 10.8 * mm
 
-    # ---------------- P · Déroulement de 45 minutes
+    # ---------------- P · Déroulement de 45 minutes (geste exact par phase)
     y = bande_bloc(c, x0, y, largeur, "P", "Déroulement de 45 minutes",
-                   "45-minute lesson plan", ACC)
-    y -= 2.5 * mm
-    row_h = 10.4 * mm
-    for i, (lettre, nom, minute, _m, desc) in enumerate(PHASES):
+                   "45-minute lesson plan — exact bead moves per block", ACC)
+    y -= 1.5 * mm
+    row_h = 10.9 * mm
+    for i, (lettre, nom, minute, _m, desc, perles) in enumerate(PHASES):
         ry = y - 2 * mm - i * row_h
         if i % 2 == 0:
             rect(c, x0, ry - row_h + 3.2 * mm, largeur, row_h - 1.2 * mm,
                  fill=ACC_P)
-        num_item(c, x0 + 1.5 * mm, ry - 6.2 * mm, lettre, ACC, r=2.9 * mm)
-        text(c, x0 + 10 * mm, ry - 3.1 * mm, nom, "Nunito-Bold", 10.5, INK)
+        num_item(c, x0 + 1.5 * mm, ry - 5.8 * mm, lettre, ACC, r=2.9 * mm)
+        text(c, x0 + 10 * mm, ry - 3.0 * mm, nom, "Nunito-Bold", 10, INK)
         mw = tw(minute, "Nunito-Bold", 9) + 6 * mm
-        rrect(c, x1 - mw - 2 * mm, ry - 5.4 * mm, mw, 5.2 * mm, 2.6 * mm,
+        rrect(c, x1 - mw - 2 * mm, ry - 5.2 * mm, mw, 5.2 * mm, 2.6 * mm,
               fill=BLANC, stroke=ACC, lw=0.7)
-        text(c, x1 - 2 * mm - mw / 2, ry - 3.7 * mm, minute, "Nunito-Bold", 9,
+        text(c, x1 - 2 * mm - mw / 2, ry - 3.5 * mm, minute, "Nunito-Bold", 9,
              ACC, align="c")
-        text(c, x0 + 10 * mm, ry - 7.3 * mm, desc, "Nunito", 8, INK_SOFT)
+        text(c, x0 + 10 * mm, ry - 6.1 * mm, desc, "Nunito", 7.5, INK_SOFT)
+        text(c, x0 + 10 * mm, ry - 8.9 * mm, perles, "Nunito-SemiBold", 7.5,
+             OAK_DARK)
     y = y - 2 * mm - len(PHASES) * row_h
     pill = "Total : 45 min"
     mw = tw(pill, "Nunito-Bold", 9.5) + 8 * mm
-    rrect(c, x0, y - 7 * mm, mw, 6 * mm, 3 * mm, fill=OAK)
-    text(c, x0 + mw / 2, y - 5.3 * mm, pill, "Nunito-Bold", 9.5, BLANC, align="c")
-    y -= 9.5 * mm
+    rrect(c, x0, y - 6.4 * mm, mw, 6 * mm, 3 * mm, fill=OAK)
+    text(c, x0 + mw / 2, y - 4.7 * mm, pill, "Nunito-Bold", 9.5, BLANC, align="c")
+    y -= 8.4 * mm
 
     # ---------------- X · Erreurs fréquentes
     y = bande_bloc(c, x0, y, largeur, "X", "Erreurs fréquentes",
                    "Common errors", ACC)
-    y -= 3 * mm
+    y -= 2 * mm
     for i, (fr_e, en_e, fix) in enumerate(ERREURS):
-        yy = y - 6.5 * mm - i * 12.4 * mm
+        yy = y - 5.0 * mm - i * 9.2 * mm
         croix(c, x0 + 0.5 * mm, yy - 0.4 * mm)
-        text(c, x0 + 7 * mm, yy, fr_e, "Nunito-Bold", 10, INK)
-        text(c, x0 + 7 * mm, yy - 4.0 * mm, en_e, "Nunito", 8.5, MUTED)
-        text(c, x0 + 7 * mm, yy - 7.9 * mm,
-             f"Remède · Fix : {fix}", "Nunito", 9, OAK_DARK)
-    y = y - 6.5 * mm - len(ERREURS) * 12.4 * mm
+        text(c, x0 + 7 * mm, yy, fr_e, "Nunito-Bold", 9.2, INK)
+        text(c, x0 + 7 * mm, yy - 3.1 * mm, en_e, "Nunito", 7.5, MUTED)
+        text(c, x0 + 7 * mm, yy - 6.0 * mm,
+             f"Remède · Fix : {fix}", "Nunito", 8.2, OAK_DARK)
+    y = y - 5.0 * mm - len(ERREURS) * 9.2 * mm
     pied_manuel(c)
     assert y > 16 * mm, f"manuel p1 : contenu trop bas ({y/mm:.1f} mm)"
     c.showPage()
@@ -255,18 +293,31 @@ def page_miroir(c):
             "Check together on the abacus after each item.")
     text(c, x0, y + 1 * mm, note, "Nunito", 9, OAK_DARK)
     y -= 6 * mm
+    # ---------------- évaluation de fin de séance
+    h_ev = 12.5 * mm
+    rrect(c, x0, y - h_ev, largeur, h_ev, 2.5, fill=PAPER_2, stroke=LINE, lw=0.7)
+    text(c, x0 + 4 * mm, y - 5.0 * mm, "Éval · Assessment", "Baloo2-Bold",
+         9.5, INK)
+    text(c, x0 + 34 * mm, y - 5.0 * mm,
+         "« Montre 36. » · « Que vaut la perle du ciel ? » · "
+         "« 9 + 4 : quel copain ? »", "Nunito", 8.8, INK_SOFT)
+    text(c, x0 + 4 * mm, y - 9.6 * mm,
+         "Réponses : 3 diz. + 5+1 · 5 · copain de 10 : +10 − 6 = 13 · "
+         "Objectif atteint : table jusqu'à 40, gestes C5/C10 justes.",
+         "Nunito", 8.2, OAK_DARK)
+    y -= h_ev + 2.5 * mm
     # ---------------- références de la séance (provisoires)
-    h_ref = 16 * mm
+    h_ref = 15 * mm
     rrect(c, x0, y - h_ref, largeur, h_ref, 2.5, fill=PAPER_2, stroke=LINE, lw=0.7)
-    text(c, x0 + 4 * mm, y - 5.2 * mm, "Références · References", "Baloo2-Bold",
+    text(c, x0 + 4 * mm, y - 5.0 * mm, "Références · References", "Baloo2-Bold",
          10, INK)
-    text(c, x0 + 4 * mm, y - 10.2 * mm,
+    text(c, x0 + 4 * mm, y - 9.8 * mm,
          "FR (provisoire) : cycle 2, arrêté du 22 octobre 2024 (BO n°41 du "
          "31 octobre 2024) — en attente du programme béninois.",
-         "Nunito", 9, INK_SOFT)
-    text(c, x0 + 4 * mm, y - 14.4 * mm,
+         "Nunito", 8.8, INK_SOFT)
+    text(c, x0 + 4 * mm, y - 13.8 * mm,
          "EN : NCERT Class 4, Maths Mela (NCF-SE 2023) — Table of 4.",
-         "Nunito", 9, INK_SOFT)
+         "Nunito", 8.8, INK_SOFT)
     y -= h_ref + 3 * mm
     pied_manuel(c)
     assert y > 16 * mm, f"manuel p2 : contenu trop bas ({y/mm:.1f} mm)"
