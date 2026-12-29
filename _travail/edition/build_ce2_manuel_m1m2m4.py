@@ -147,21 +147,22 @@ def phases(S):
         desc_b = "Entraînement mixte · Mixed practice"
         oral = "Oral : 4 tiges, 4 places ; vise 8/8"
     if S == 20:
-        perles_a = ("Perles : PAS de ÷ au boulier — on partage des objets, "
-                    "puis le boulier vérifie 3 × 4 = 12.")
-        desc_a = "Partage équitable, ÷ l'inverse de × · Equal sharing"
-        perles_b = ("Perles : pour chaque ÷, montrer le produit inverse "
-                    "(10 ÷ 5 → 5 × 2 = 10).")
-        desc_b = "Quotients vérifiés par × · Quotients checked with ×"
-        oral = "Oral : 12 ÷ 3 = 4 car 3 × 4 = 12 ; vérifie au boulier"
+        perles_a = ("Perles : pose 12 à droite ; table de 3 → 4 ; pose 4 "
+                    "à gauche, soustrais 3 × 4 = 12.")
+        desc_a = "Partage équitable + warizan · Sharing + warizan division"
+        perles_b = ("Perles : chaque ÷ commence par poser le dividende — "
+                    "le quotient naît à gauche.")
+        desc_b = "Quotient construit à gauche · Quotient built left"
+        oral = ("Oral : 12 ÷ 3 : pose 12, table de 3 → 4, pose 4 à "
+                "gauche, soustrais 12")
     if S == 21:
-        perles_a = ("Perles : chaque × donne deux ÷ ; montrer 42 au "
-                    "boulier, lire 42 ÷ 6 puis 42 ÷ 7.")
-        desc_a = "Familles ×/÷ 6–9 · Multiplication/division families"
-        perles_b = ("Perles : chaque item d'évaluation se vérifie par son "
-                    "produit inverse.")
+        perles_a = ("Perles : 84 ÷ 4 — 8 ≥ 4 → 2 en sautant une tige ; "
+                    "puis 4 ≥ 4 → 1 ; on lit 21.")
+        desc_a = "Warizan, quotient 2 chiffres · Warizan, 2-digit quotient"
+        perles_b = ("Perles : chaque item d'évaluation se pose au boulier "
+                    "avant d'être écrit.")
         desc_b = "Entraînement mixte · Mixed practice"
-        oral = "Oral : 42 ÷ 6 = 7 car 6 × 7 = 42 ; vise 8/8"
+        oral = "Oral : 84 ÷ 4 : 2 puis 1 → 21 ; chaque × donne deux ÷"
     common = [
         ("C", "Je calcule de tête — Mental maths", "6 min", 6,
          "Questions orales rapides, réponse avant 3 · Fast oral questions",
@@ -360,33 +361,35 @@ def erreurs(S):
         ]
     if S == 20:
         return [
-            ("L'élève pose 12 ÷ 3 au boulier comme une soustraction "
-             "répétée.",
-             "The pupil performs 12 ÷ 3 on the abacus as repeated "
-             "subtraction.",
-             "Pas de ÷ au boulier (CM1) : partager des objets réels, "
-             "puis vérifier 3 × 4 = 12."),
-            ("Le quotient est écrit avant le partage physique.",
-             "The quotient written before the physical sharing.",
-             "Rituel : partager d'abord (cartes, perles), écrire ensuite."),
+            ("Le quotient est posé à droite du dividende.",
+             "The quotient is set to the right of the dividend.",
+             "Warizan : le quotient naît À GAUCHE du dividende."),
+            ("L'élève écrit le quotient avant de poser le dividende.",
+             "The quotient is written before the dividend is set.",
+             "Rituel : poser le dividende d'abord, puis table de ×."),
+            ("1er chiffre < diviseur : l'élève saute quand même une "
+             "tige.",
+             "1st digit < divisor: the pupil still skips a rod.",
+             "On ne saute que si le 1er chiffre ≥ diviseur ; 12 ÷ 3 : "
+             "1 < 3 → tige juste à gauche."),
             ("Reste ignoré : 13 ÷ 3 annoncé « pile ».",
              "Remainder ignored: 13 ÷ 3 announced as exact.",
-             "Montrer 13 perles : le partage laisse 1 → reste ; CE2 "
-             "s'arrête aux parts exactes."),
-            ("Vérification × sautée.",
-             "× check skipped.",
-             "Chaque ÷ se vérifie par son produit inverse au boulier."),
+             "Montrer 13 perles : la soustraction laisse 1 → reste ; "
+             "CE2 s'arrête aux parts exactes."),
         ]
     if S == 21:
         return [
-            ("L'élève cherche 42 ÷ 6 en comptant de 6 en 6 jusqu'à 42.",
-             "The pupil counts by 6 up to 42 to find 42 ÷ 6.",
-             "Aller par les familles : 6 × □ = 42 → 7 ; automatiser ×6–9 "
-             "d'abord."),
-            ("Les deux divisions d'une famille sont confondues.",
-             "The two divisions of a family are confused.",
-             "Écrire la famille complète : 6 × 7 = 42 ; 42 ÷ 6 = 7 ; "
-             "42 ÷ 7 = 6."),
+            ("84 ÷ 4 : l'élève écrit 24 au lieu de 21 (chiffres en "
+             "désordre).",
+             "84 ÷ 4: the pupil writes 24 instead of 21 (digits "
+             "swapped).",
+             "Toujours de gauche à droite : 8 ÷ 4 → 2, puis 4 ÷ 4 → 1 "
+             "→ 21."),
+            ("8 ≥ 4 : le 2 est posé juste à gauche, sans sauter la "
+             "tige.",
+             "8 ≥ 4: the 2 is set one rod left only, no rod skipped.",
+             "1er chiffre ≥ diviseur → SAUTER une tige pour poser le "
+             "chiffre du quotient."),
             ("45 ÷ 5 = 8 : erreur de voisin dans la table de 5.",
              "45 ÷ 5 = 8: neighbour error in the 5-times table.",
              "Retrouver 5 × 9 = 45 au boulier, puis lire le quotient."),
@@ -504,21 +507,24 @@ GESTE = {
              l2="Every place has a value: digit × place. 10 hundreds trade "
                 "for 1 thousand.",
              l3="Geste : −10 +1 — donner 10 centaines, prendre 1 millier."),
-    20: dict(vals=[(12, "12 : le tout"), (4, "4 : dans chaque groupe")],
-             chips=None,
-             l1="12 ÷ 3 = 4 : on partage en 3 groupes égaux, puis le "
-                "boulier VÉRIFIE : 3 × 4 = 12 (l'inverse).",
-             l2="12 ÷ 3 = 4: share into 3 equal groups, then the abacus "
-                "CHECKS: 3 × 4 = 12 (the inverse).",
-             l3="Pas de ÷ au boulier (CM1) — le boulier sert de "
-                "vérificateur ×."),
-    21: dict(vals=[(42, "42 : le tout"), (7, "7 : le quotient")],
-             chips=None,
-             l1="Chaque × donne deux ÷ : 6 × 7 = 42 → 42 ÷ 6 = 7 et "
-                "42 ÷ 7 = 6. Le boulier montre 42.",
-             l2="Every × gives two ÷: 6 × 7 = 42 → 42 ÷ 6 = 7 and "
-                "42 ÷ 7 = 6. The abacus shows 42.",
-             l3="Geste : montrer le produit, lire les deux divisions."),
+    20: dict(vals=[(12, "12 : le dividende, posé à droite"),
+                   (4, "4 : le quotient, posé à gauche")],
+             chips=["÷ 3"],
+             l1="Pose 12 à droite ; table de 3 → 4 ; pose 4 à gauche "
+                "(tige voisine), soustrais 12.",
+             l2="Set 12 right; the 3-times table gives 4; set 4 to the "
+                "left (next rod), subtract 12.",
+             l3="Warizan UCMAS : le boulier CALCULE la division — "
+                "dividende posé, quotient construit à gauche."),
+    21: dict(vals=[(84, "84 : le dividende"),
+                   (21, "21 : le quotient (2, puis 1)")],
+             chips=["÷ 4"],
+             l1="84 ÷ 4 : 8 ≥ 4 → 2 en SAUTANT une tige ; puis 4 ≥ 4 → "
+                "1 ; on lit 21.",
+             l2="84 ÷ 4: 8 ≥ 4 → 2 SKIPPING one rod; then 4 ≥ 4 → 1; "
+                "read 21.",
+             l3="La table de × donne chaque chiffre du quotient ; on "
+                "soustrait le produit."),
     19: dict(vals=[(2000, "2000 : 2 milliers"),
                    (2500, "2500 : 25 centaines échangées")],
              chips=["+500"],
@@ -610,7 +616,10 @@ def cle(sp):
     e_ans = " · ".join(str(p[4]) for p in sp["problemes"])
     defi = sp["defi"][3] if S not in (14, 15, 16) else sp["defi_ans"]
     hw = " ".join(str(v) for _, v in sp["hw"])
-    hpb = sp["h_pb"][3]
+    if S in (20, 21):
+        hpb = " ".join(str(_v) for _t, _f, _e, _u, _v in sp["h_pb"])
+    else:
+        hpb = sp["h_pb"][3]
     cor1 = f"B : {b}  ·  C : {c_ans}  ·  D : {d_ans}"
     cor2 = (f"E : {p1} · {e_ans}  ·  Défi : {defi}  ·  Devoirs : {hw} "
             f"et {hpb}")
@@ -639,8 +648,9 @@ def oral_line(S):
         17: "lis 3457 → 3 milliers, 4 centaines, 5 dizaines, 7 unités",
         18: "dans 2605, le 6 vaut 600 ; 10 centaines = 1 millier",
         19: "4 tiges, 4 places ; vise 8/8",
-        20: "12 ÷ 3 = 4 car 3 × 4 = 12 ; vérifie au boulier",
-        21: "42 ÷ 6 = 7 car 6 × 7 = 42 ; chaque × donne deux ÷",
+        20: "12 ÷ 3 : pose 12, table de 3 → 4, pose 4 à gauche, "
+            "soustrais 12",
+        21: "84 ÷ 4 : 2 puis 1 → 21 ; chaque × donne deux ÷",
     }[S]
 
 OBJECTIFS = {
@@ -688,13 +698,17 @@ OBJECTIFS = {
          "scored assessment /8.",
          "L'élève applique la routine complète des grands nombres et "
          "passe l'évaluation notée /8."),
-    20: ("Every pupil shares into equal groups, reads ÷, and checks every "
-         "quotient with × on the abacus (no ÷ on the abacus).",
-         "L'élève partage en groupes égaux, lit ÷, et vérifie chaque "
-         "quotient avec × au boulier (pas de ÷ au boulier)."),
-    21: ("Every pupil reads each product as two divisions, masters ÷ "
-         "facts from ×6–9, and takes the scored assessment /8.",
-         "L'élève lit chaque produit comme deux divisions, maîtrise les "
+    20: ("Every pupil shares into equal groups and runs the UCMAS "
+         "warizan routine: set the dividend, build the quotient rod by "
+         "rod with the × table, subtract.",
+         "L'élève partage en groupes égaux et applique la routine "
+         "UCMAS : poser le dividende, construire le quotient tige par "
+         "tige avec la table de ×, soustraire."),
+    21: ("Every pupil divides 2-digit dividends by 1-digit divisors on "
+         "the abacus (quotient up to 2 digits), masters ÷ facts from "
+         "×6–9, and takes the scored assessment /8.",
+         "L'élève divise un dividende à 2 chiffres par un diviseur à 1 "
+         "chiffre au boulier (quotient jusqu'à 2 chiffres), maîtrise les "
          "faits ÷ de ×6–9, et passe l'évaluation notée /8."),
 }
 

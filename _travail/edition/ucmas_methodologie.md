@@ -100,3 +100,30 @@ DIRECT, pas d'anzan autonome avant que C5/C10 soient automatiques).
   même vocabulaire copains de 5 / copains de 10.
 - À chaque nouvelle séance : rejouer §2.4 sur les nombres de la séance et
   écrire les assertions correspondantes AVANT de dessiner.
+
+
+## 7. Division au boulier (warizan) — vérifiée le 29/12/2025 (M6, S20–21)
+
+**Sources** : totton.idirect.com/soroban/Quotient/ (Kojima, placement des
+quotients) ; sumomath.com « How to do basic division on the abacus »
+(soustractions successives jusqu'à dividende nul) ; deck UCMAS-type
+(swiflearn.slides.com, règles 1–4 de placement) ; Decimals.pdf de
+l'Abacus Handbook (Kato, N = chiffres dividende − (chiffres diviseur + 1)).
+
+**Règles intégrées aux pages élève (CE2)** :
+1. Poser le DIVIDENDE à droite (2D÷1D : tige des unités −1) ; le quotient
+   se construit À GAUCHE (jamais à droite).
+2. Placement du chiffre du quotient : 1er chiffre du dividende ≥ diviseur
+   → SAUTER une tige à gauche ; sinon → tige juste à gauche.
+   (36÷2 : 3 ≥ 2 → 2 tiges ; 36÷4 : 3 < 4 → 1 tige.)
+3. Chaque chiffre du quotient vient de la TABLE DE × (combien de fois le
+   diviseur), puis on SOUSTRAIT diviseur × chiffre du dividende restant,
+   tige par tige — pas de soustraction répétée du diviseur.
+4. On lit de gauche à droite ; vérification possible : quotient × diviseur
+   reconstitue le dividende sur les tiges d'origine.
+5. Exemples canoniques des pages : 12÷3 (3<12 ? non : 1<3 → tige voisine)
+   → 4 ; 84÷4 : 8≥4 → 2 en sautant une tige, puis 4≥4 → 1 → 21.
+
+**Erreurs élèves relevées** : quotient posé à droite ; quotient écrit
+avant de poser le dividende ; saut de tige alors que 1er chiffre <
+diviseur ; chiffres du quotient écrits dans le désordre (24 pour 21).
