@@ -245,7 +245,7 @@ def entete(c, sp):
 def page_gauche(c, sp, corrige=False):
     x0, y_top, x1, y_bot = 0, 0, 0, 0
     from build_ce2_seance import carte_page_local
-    x0, y_top, x1, y_bot = carte_page_local(c, page_gauche=False, sp=sp)
+    x0, y_top, x1, y_bot = carte_page_local(c, page_gauche=True, sp=sp)
     y = entete(c, sp)
     largeur = x1 - x0
 
