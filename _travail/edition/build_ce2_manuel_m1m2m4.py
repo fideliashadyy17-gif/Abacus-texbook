@@ -19,6 +19,8 @@ from build_ce2_m4 import SEANCES_M4 as SE14, page_gauche as pg14, \
     page_droite as pd14
 from build_ce2_m5 import SEANCES as SE17, page_gauche as pg17, \
     page_droite as pd17
+from build_ce2_m6 import SEANCES as SE20, page_gauche as pg20, \
+    page_droite as pd20
 from reportlab.pdfgen import canvas
 from reportlab.lib.units import mm
 
@@ -30,12 +32,14 @@ M_G, M_D, M_H, M_B = 14 * mm, 14 * mm, 13 * mm, 13 * mm
 
 MODULES = {1: "M1M2", 2: "M1M2", 3: "M1M2", 4: "M1M2", 5: "M1M2",
            14: "M4", 15: "M4", 16: "M4",
-           17: "M5", 18: "M5", 19: "M5"}
+           17: "M5", 18: "M5", 19: "M5", 20: "M6", 21: "M6"}
 SEANCES = {}
 SEANCES.update(SE12)
 SEANCES.update(SE14)
 SEANCES.update(SE17)
-PAGES = {"M1M2": (pg12, pd12), "M4": (pg14, pd14), "M5": (pg17, pd17)}
+SEANCES.update(SE20)
+PAGES = {"M1M2": (pg12, pd12), "M4": (pg14, pd14), "M5": (pg17, pd17),
+         "M6": (pg20, pd20)}
 
 # ------------------------------------------------------------------ pédagogie
 def dictee_items(sp):
@@ -55,6 +59,8 @@ REF_EN = {
     17: "Thousands Around Us — numbers to 10 000.",
     18: "Place value and decomposition.",
     19: "Review — big numbers.",
+    20: "Sharing and measuring — meaning of ÷.",
+    21: "Division facts, the inverse of ×.",
 }
 
 def phases(S):
@@ -139,7 +145,23 @@ def phases(S):
         perles_b = ("Perles : chaque item d'évaluation se montre au boulier "
                     "avant d'être écrit.")
         desc_b = "Entraînement mixte · Mixed practice"
-        oral = "Oral : 4 tiges, 4 places ; 25 centaines = 2500 ; vise 8/8"
+        oral = "Oral : 4 tiges, 4 places ; vise 8/8"
+    if S == 20:
+        perles_a = ("Perles : PAS de ÷ au boulier — on partage des objets, "
+                    "puis le boulier vérifie 3 × 4 = 12.")
+        desc_a = "Partage équitable, ÷ l'inverse de × · Equal sharing"
+        perles_b = ("Perles : pour chaque ÷, montrer le produit inverse "
+                    "(10 ÷ 5 → 5 × 2 = 10).")
+        desc_b = "Quotients vérifiés par × · Quotients checked with ×"
+        oral = "Oral : 12 ÷ 3 = 4 car 3 × 4 = 12 ; vérifie au boulier"
+    if S == 21:
+        perles_a = ("Perles : chaque × donne deux ÷ ; montrer 42 au "
+                    "boulier, lire 42 ÷ 6 puis 42 ÷ 7.")
+        desc_a = "Familles ×/÷ 6–9 · Multiplication/division families"
+        perles_b = ("Perles : chaque item d'évaluation se vérifie par son "
+                    "produit inverse.")
+        desc_b = "Entraînement mixte · Mixed practice"
+        oral = "Oral : 42 ÷ 6 = 7 car 6 × 7 = 42 ; vise 8/8"
     common = [
         ("C", "Je calcule de tête — Mental maths", "6 min", 6,
          "Questions orales rapides, réponse avant 3 · Fast oral questions",
@@ -336,6 +358,42 @@ def erreurs(S):
              "The zero is ignored when decomposing 2605.",
              "Dire « 0 dizaine » à voix haute avant d'écrire."),
         ]
+    if S == 20:
+        return [
+            ("L'élève pose 12 ÷ 3 au boulier comme une soustraction "
+             "répétée.",
+             "The pupil performs 12 ÷ 3 on the abacus as repeated "
+             "subtraction.",
+             "Pas de ÷ au boulier (CM1) : partager des objets réels, "
+             "puis vérifier 3 × 4 = 12."),
+            ("Le quotient est écrit avant le partage physique.",
+             "The quotient written before the physical sharing.",
+             "Rituel : partager d'abord (cartes, perles), écrire ensuite."),
+            ("Reste ignoré : 13 ÷ 3 annoncé « pile ».",
+             "Remainder ignored: 13 ÷ 3 announced as exact.",
+             "Montrer 13 perles : le partage laisse 1 → reste ; CE2 "
+             "s'arrête aux parts exactes."),
+            ("Vérification × sautée.",
+             "× check skipped.",
+             "Chaque ÷ se vérifie par son produit inverse au boulier."),
+        ]
+    if S == 21:
+        return [
+            ("L'élève cherche 42 ÷ 6 en comptant de 6 en 6 jusqu'à 42.",
+             "The pupil counts by 6 up to 42 to find 42 ÷ 6.",
+             "Aller par les familles : 6 × □ = 42 → 7 ; automatiser ×6–9 "
+             "d'abord."),
+            ("Les deux divisions d'une famille sont confondues.",
+             "The two divisions of a family are confused.",
+             "Écrire la famille complète : 6 × 7 = 42 ; 42 ÷ 6 = 7 ; "
+             "42 ÷ 7 = 6."),
+            ("45 ÷ 5 = 8 : erreur de voisin dans la table de 5.",
+             "45 ÷ 5 = 8: neighbour error in the 5-times table.",
+             "Retrouver 5 × 9 = 45 au boulier, puis lire le quotient."),
+            ("Temps de l'évaluation mal géré : items laissés vides.",
+             "Assessment time mismanaged: items left blank.",
+             "1 min par ligne de 4 items ; revenir sur les vides."),
+        ]
     if S == 19:
         return [
             ("Éval : l'élève confond valeur et chiffre (le 5 vaut « 5 »).",
@@ -446,6 +504,21 @@ GESTE = {
              l2="Every place has a value: digit × place. 10 hundreds trade "
                 "for 1 thousand.",
              l3="Geste : −10 +1 — donner 10 centaines, prendre 1 millier."),
+    20: dict(vals=[(12, "12 : le tout"), (4, "4 : dans chaque groupe")],
+             chips=None,
+             l1="12 ÷ 3 = 4 : on partage en 3 groupes égaux, puis le "
+                "boulier VÉRIFIE : 3 × 4 = 12 (l'inverse).",
+             l2="12 ÷ 3 = 4: share into 3 equal groups, then the abacus "
+                "CHECKS: 3 × 4 = 12 (the inverse).",
+             l3="Pas de ÷ au boulier (CM1) — le boulier sert de "
+                "vérificateur ×."),
+    21: dict(vals=[(42, "42 : le tout"), (7, "7 : le quotient")],
+             chips=None,
+             l1="Chaque × donne deux ÷ : 6 × 7 = 42 → 42 ÷ 6 = 7 et "
+                "42 ÷ 7 = 6. Le boulier montre 42.",
+             l2="Every × gives two ÷: 6 × 7 = 42 → 42 ÷ 6 = 7 and "
+                "42 ÷ 7 = 6. The abacus shows 42.",
+             l3="Geste : montrer le produit, lire les deux divisions."),
     19: dict(vals=[(2000, "2000 : 2 milliers"),
                    (2500, "2500 : 25 centaines échangées")],
              chips=["+500"],
@@ -515,6 +588,10 @@ def cle(sp):
         b = " · ".join(str(v) for _, _, v in sp["b_mixte"])
         nb, g1, g2, _c = sp["p1"]["boxes"]
         p1 = f"{nb}×{g1}={nb * g1} ; {nb}×{g2}={nb * g2}"
+    elif S in (20, 21):
+        b = " · ".join(f"{p}÷{a}={b_}" for a, b_, p in sp["b_fam"])
+        total, groups = sp["p1"]["share"]
+        p1 = f"{total}÷{groups}={total // groups} ; {total}÷{total // groups}={groups}"
     elif S in (17, 18, 19):
         if S == 17:
             b = " · ".join(str(v) for v in sp["b1"])
@@ -562,6 +639,8 @@ def oral_line(S):
         17: "lis 3457 → 3 milliers, 4 centaines, 5 dizaines, 7 unités",
         18: "dans 2605, le 6 vaut 600 ; 10 centaines = 1 millier",
         19: "4 tiges, 4 places ; vise 8/8",
+        20: "12 ÷ 3 = 4 car 3 × 4 = 12 ; vérifie au boulier",
+        21: "42 ÷ 6 = 7 car 6 × 7 = 42 ; chaque × donne deux ÷",
     }[S]
 
 OBJECTIFS = {
@@ -609,6 +688,14 @@ OBJECTIFS = {
          "scored assessment /8.",
          "L'élève applique la routine complète des grands nombres et "
          "passe l'évaluation notée /8."),
+    20: ("Every pupil shares into equal groups, reads ÷, and checks every "
+         "quotient with × on the abacus (no ÷ on the abacus).",
+         "L'élève partage en groupes égaux, lit ÷, et vérifie chaque "
+         "quotient avec × au boulier (pas de ÷ au boulier)."),
+    21: ("Every pupil reads each product as two divisions, masters ÷ "
+         "facts from ×6–9, and takes the scored assessment /8.",
+         "L'élève lit chaque produit comme deux divisions, maîtrise les "
+         "faits ÷ de ×6–9, et passe l'évaluation notée /8."),
 }
 
 # ------------------------------------------------------------------ page 1
@@ -841,7 +928,7 @@ def generer_manuel(sp):
     print("->", os.path.basename(path))
 
 def main():
-    for S in (1, 2, 3, 4, 5, 14, 15, 16, 17, 18, 19):
+    for S in (1, 2, 3, 4, 5, 14, 15, 16, 17, 18, 19, 20, 21):
         generer_manuel(SEANCES[S])
 
 if __name__ == "__main__":
