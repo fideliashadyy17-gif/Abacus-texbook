@@ -125,9 +125,9 @@ def make_spec(S):
              "40 hundreds = how many thousands?", "milliers", 4),
         ]
         sp["aide234"] = [
-            "Aide · Help : le 2 est à la place des centaines → 200.",
-            "Aide · Help : 2000 puis 500 puis 60 → pose chaque place.",
-            "Aide · Help : 10 centaines = 1 millier → 40 = 4 échanges.",
+            "Aide · Help : le 2 est à la place des centaines : 200.",
+            "Aide · Help : 2000 puis 500 puis 60 : pose chaque place.",
+            "Aide · Help : 10 centaines = 1 millier : 40, donc 4 échanges.",
         ]
         sp["defi"] = ("", "+ 600 + 40 = 2640", 2000, 2000)
         assert 2000 + 600 + 40 == 2640
@@ -184,9 +184,9 @@ def make_spec(S):
              "50 hundreds = how many thousands?", "milliers", 5),
         ]
         sp["aide234"] = [
-            "Aide · Help : 9 milliers = 9000 ; 9 centaines = 900 → 9900.",
-            "Aide · Help : pose 7000, puis 70, puis 7 → 7077.",
-            "Aide · Help : 10 centaines = 1 millier → 50 = 5 milliers.",
+            "Aide · Help : 9 milliers = 9000 ; 9 centaines = 900, soit 9900.",
+            "Aide · Help : pose 7000, puis 70, puis 7 : 7077.",
+            "Aide · Help : 10 centaines = 1 millier : 50, donc 5 milliers.",
         ]
         sp["defi"] = ("", "+ 900 + 9 = 9909", 9000, 9000)
         assert 9000 + 900 + 9 == 9909
@@ -259,11 +259,11 @@ def a_block(c, sp, corrige, x0, x1, y):
         tx = x0 + zw + 4 * mm
         text(c, tx, y - 4.6 * mm, "1re tige : milliers · thousands",
              "Nunito-Bold", 9.5, INK)
-        text(c, tx, y - 8.6 * mm, "2ᵉ : centaines · hundreds",
+        text(c, tx, y - 8.6 * mm, "2e : centaines · hundreds",
              "Nunito-Bold", 9.5, INK)
-        text(c, tx, y - 12.6 * mm, "3ᵉ : dizaines · tens",
+        text(c, tx, y - 12.6 * mm, "3e : dizaines · tens",
              "Nunito-Bold", 9.5, INK)
-        text(c, tx, y - 16.6 * mm, "4ᵉ : unités · ones",
+        text(c, tx, y - 16.6 * mm, "4e : unités · ones",
              "Nunito-Bold", 9.5, INK)
         sw, sh = 52 * mm, 14 * mm
         sx = x1 - sw

@@ -21,6 +21,8 @@ from build_ce2_m5 import SEANCES as SE17, page_gauche as pg17, \
     page_droite as pd17
 from build_ce2_m6 import SEANCES as SE20, page_gauche as pg20, \
     page_droite as pd20
+from build_ce2_m7 import SEANCES as SE22, page_gauche as pg22, \
+    page_droite as pd22
 from reportlab.pdfgen import canvas
 from reportlab.lib.units import mm
 
@@ -32,14 +34,16 @@ M_G, M_D, M_H, M_B = 14 * mm, 14 * mm, 13 * mm, 13 * mm
 
 MODULES = {1: "M1M2", 2: "M1M2", 3: "M1M2", 4: "M1M2", 5: "M1M2",
            14: "M4", 15: "M4", 16: "M4",
-           17: "M5", 18: "M5", 19: "M5", 20: "M6", 21: "M6"}
+           17: "M5", 18: "M5", 19: "M5", 20: "M6", 21: "M6",
+           22: "M7", 23: "M7", 24: "M7", 25: "M7"}
 SEANCES = {}
 SEANCES.update(SE12)
 SEANCES.update(SE14)
 SEANCES.update(SE17)
 SEANCES.update(SE20)
+SEANCES.update(SE22)
 PAGES = {"M1M2": (pg12, pd12), "M4": (pg14, pd14), "M5": (pg17, pd17),
-         "M6": (pg20, pd20)}
+         "M6": (pg20, pd20), "M7": (pg22, pd22)}
 
 # ------------------------------------------------------------------ pédagogie
 def dictee_items(sp):
@@ -61,6 +65,10 @@ REF_EN = {
     19: "Review — big numbers.",
     20: "Sharing and measuring — meaning of ÷.",
     21: "Division facts, the inverse of ×.",
+    22: "Fractions of a whole — halves, thirds, quarters.",
+    23: "Fractions on a length; equivalents.",
+    24: "Add and subtract like fractions.",
+    25: "Review — fractions.",
 }
 
 def phases(S):
@@ -71,51 +79,51 @@ def phases(S):
         desc_a = "Découverte des perles et de la lecture · Beads and reading"
         perles_b = "Perles : montrer 23, 50, 81 ; répéter les yeux fermés."
         desc_b = "Lecture de bouliers dizaines puis unités · Abacus reading"
-        oral = "Oral : montre 47 → 47 ; perle du ciel → 5 ; lis 50 → 5 dizaines"
+        oral = "Oral : montre 47 : 47 ; perle du ciel : 5 ; lis 50 : 5 dizaines"
     elif S == 2:
         perles_a = ("Perles : 8+2 = dizaine pleine (échange) ; "
                     "9+1, 4+1 = amis directs ; −8 +10 quand la tige déborde.")
         desc_a = "Amis de 5 et de 10 au boulier · Friends of 5 and 10"
         perles_b = "Perles : compléter l'ami ; vérifier tige pleine (5 ou 10)."
         desc_b = "Compléter les amis · Complete the friend"
-        oral = ("Oral : l'ami de 8 → 2 ; 6+4 → 10 (dizaine pleine) ; "
-                "4+1 → 5")
+        oral = ("Oral : l'ami de 8 : 2 ; 6+4 : 10 (dizaine pleine) ; "
+                "4+1 : 5")
     elif S == 3:
-        perles_a = ("Perles : 4 → +4 → +4 (addition répétée) ; compter les "
+        perles_a = ("Perles : 4, puis +4, puis +4 (addition répétée) ; compter les "
                     "groupes d'abord, les perles ensuite.")
         desc_a = "Groupes égaux et addition répétée · Equal groups"
         perles_b = "Perles : compter les groupes de points, écrire n × m."
         desc_b = "Compter les groupes et les points · Count groups"
-        oral = "Oral : 3 × 4 → 3 groupes de 4 ; montre 12 au boulier"
+        oral = "Oral : 3 × 4 : 3 groupes de 4 ; montre 12 au boulier"
     elif S == 4:
         perles_a = ("Perles : l'histoire d'abord (qui, combien de groupes, "
                     "combien dans chaque), montrer, puis multiplier.")
         desc_a = "Trouver les groupes dans une histoire · Find the groups"
-        perles_b = "Perles : 3 sacs de 4 → 4+4+4 ; écrire la multiplication."
+        perles_b = "Perles : 3 sacs de 4, soit 4+4+4 ; écrire la multiplication."
         desc_b = "Multiplier pour résoudre · Multiply to solve"
-        oral = "Oral : 2 × 8 → 8 + 8 = 16 ; trouve les groupes avant de multiplier"
+        oral = "Oral : 2 × 8 : 8 + 8 = 16 ; trouve les groupes avant de multiplier"
     elif S == 5:
         perles_a = ("Perles : rappel — groupes égaux ; 2+2+2 se lit 3 × 2 ; "
                     "cases en début de ligne : chercher le facteur.")
         desc_a = "Rappel avant bilan · Quick recall"
         perles_b = "Perles : compléter additions et multiplications mixtes."
         desc_b = "Complétions mixtes · Mixed completions"
-        oral = "Oral : 5 × 3 → 5 + 5 + 5 = 15 ; 2 + 2 + 2 → 3 × 2"
+        oral = "Oral : 5 × 3 : 5 + 5 + 5 = 15 ; 2 + 2 + 2 : 3 × 2"
     elif S == 14:
-        perles_a = ("Perles : 12 × 3 → poser 30 (10 × 3), puis ajouter 6 "
+        perles_a = ("Perles : 12 × 3 : poser 30 (10 × 3), puis ajouter 6 "
                     "(2 × 3) ; chaque produit à sa place.")
         desc_a = "Posée sans retenue, produits partiels · Partial products"
         perles_b = "Perles : poser dizaines, ajouter unités, lire le produit."
         desc_b = "4 posées guidées · 4 guided multiplications"
-        oral = "Oral : 12 × 3 → pose 30, ajoute 6 = 36 ; vérifie au boulier"
+        oral = "Oral : 12 × 3 : pose 30, ajoute 6 = 36 ; vérifie au boulier"
     elif S == 15:
-        perles_a = ("Perles : 23 × 4 → poser 80, ajouter 12 : 2 unités puis "
-                    "+1 dizaine (8+1 : direct) ; 20 × 5 → 100 (2 tiges).")
+        perles_a = ("Perles : 23 × 4 : poser 80, ajouter 12 : 2 unités puis "
+                    "+1 dizaine (8+1 : direct) ; 20 × 5 = 100 (2 tiges).")
         desc_a = "Retenue et zéros · Carrying and zeros"
         perles_b = ("Perles : ajouter chaque produit à sa place ; vérifier "
                     "l'échange +1 dizaine.")
         desc_b = "Retenues guidées · Guided carrying"
-        oral = "Oral : 23 × 4 → pose 80, +12 (8 unités, +1 dizaine) = 92"
+        oral = "Oral : 23 × 4 : pose 80, +12 (8 unités, +1 dizaine) = 92"
     else:  # 16
         perles_a = ("Perles : révision — décomposer, chaque produit à sa "
                     "place, lire ; viser zéro erreur.")
@@ -130,7 +138,7 @@ def phases(S):
         desc_a = "Les 4 tiges et la lecture · 4 rods and reading"
         perles_b = "Perles : lire milliers d'abord, puis centaines, etc."
         desc_b = "Lecture de 3 bouliers à 4 tiges · 3 four-rod readings"
-        oral = "Oral : lis 3457 → 3 milliers, 4 centaines, 5 dizaines, 7 unités"
+        oral = "Oral : lis 3457 : 3 milliers, 4 centaines, 5 dizaines, 7 unités"
     if S == 18:
         perles_a = ("Perles : 2605 — dizaines cachées ; échange "
                     "10 centaines = 1 millier (−10 +1).")
@@ -147,22 +155,57 @@ def phases(S):
         desc_b = "Entraînement mixte · Mixed practice"
         oral = "Oral : 4 tiges, 4 places ; vise 8/8"
     if S == 20:
-        perles_a = ("Perles : pose 12 à droite ; table de 3 → 4 ; pose 4 "
+        perles_a = ("Perles : pose 12 à droite ; table de 3 : 4 ; pose 4 "
                     "à gauche, soustrais 3 × 4 = 12.")
         desc_a = "Partage équitable + warizan · Sharing + warizan division"
         perles_b = ("Perles : chaque ÷ commence par poser le dividende — "
                     "le quotient naît à gauche.")
         desc_b = "Quotient construit à gauche · Quotient built left"
-        oral = ("Oral : 12 ÷ 3 : pose 12, table de 3 → 4, pose 4 à "
+        oral = ("Oral : 12 ÷ 3 : pose 12, table de 3 : 4, pose 4 à "
                 "gauche, soustrais 12")
     if S == 21:
-        perles_a = ("Perles : 84 ÷ 4 — 8 ≥ 4 → 2 en sautant une tige ; "
-                    "puis 4 ≥ 4 → 1 ; on lit 21.")
+        perles_a = ("Perles : 84 ÷ 4 — 8 ≥ 4 : 2 en sautant une tige ; "
+                    "puis 4 ≥ 4 : 1 ; on lit 21.")
         desc_a = "Warizan, quotient 2 chiffres · Warizan, 2-digit quotient"
         perles_b = ("Perles : chaque item d'évaluation se pose au boulier "
                     "avant d'être écrit.")
         desc_b = "Entraînement mixte · Mixed practice"
-        oral = "Oral : 84 ÷ 4 : 2 puis 1 → 21 ; chaque × donne deux ÷"
+        oral = "Oral : 84 ÷ 4 : 2 puis 1, soit 21 ; chaque × donne deux ÷"
+    if S == 22:
+        perles_a = ("Perles : PAS de fractions au boulier — parts du "
+                    "boulier inégales ; le boulier calcule ×2 (moitiés).")
+        desc_a = ("Fractions d'un tout, parts égales · Fractions of a "
+                  "whole, equal parts")
+        perles_b = ("Perles : 1/2 de 8 : pose 8, ×2 donne 4 ; l'entier lié "
+                    "seul va au boulier.")
+        desc_b = "Entiers liés au boulier · Linked integers on the abacus"
+        oral = "Oral : 1/4 : 1 part sur 4 parts égales ; ×2 : la moitié"
+    if S == 23:
+        perles_a = ("Perles : pose 100 (1 m) ; ÷2 : 50 = 1/2 m ; "
+                    "÷4 : 25 = 1/4 m.")
+        desc_a = ("Fractions du mètre, équivalences · Metre fractions, "
+                  "equivalents")
+        perles_b = ("Perles : les équivalences 1/2 = 2/4 se PROUVENT sur "
+                    "bandes de papier.")
+        desc_b = "Preuves sur bandes · Strip proofs"
+        oral = "Oral : 1/2 m = 50 cm ; 1/4 m = 25 cm ; 2/4 = 1/2"
+    if S == 24:
+        perles_a = ("Perles : fractions AU CRAYON ; le boulier garde les "
+                    "entiers (amis +/−) en calcul de tête.")
+        desc_a = "Même dénominateur · Same-denominator fractions"
+        perles_b = ("Perles : dictée de fractions ÉCRITE — pas de "
+                    "boulier, aujourd'hui.")
+        desc_b = "Dictée écrite, sans boulier · Written dictation"
+        oral = ("Oral : même dénominateur : 3/8 + 2/8 = 5/8 ; "
+                "boulier = entiers")
+    if S == 25:
+        perles_a = ("Perles : récap — parts égales, 1/2 = 2/4, même "
+                    "dénominateur ; ×2–9 au boulier.")
+        desc_a = "Récap fractions · Fractions recap"
+        perles_b = ("Perles : chaque item d'évaluation se montre au "
+                    "boulier (entiers) ; fractions sur papier.")
+        desc_b = "Évaluation · Assessment"
+        oral = "Oral : 1/2 = 2/4 = 4/8 ; vise 8/8"
     common = [
         ("C", "Je calcule de tête — Mental maths", "6 min", 6,
          "Questions orales rapides, réponse avant 3 · Fast oral questions",
@@ -207,7 +250,7 @@ def erreurs(S):
              "cette place »."),
             ("Image mentale floue : l'élève lâche le boulier trop tôt.",
              "Blurry mental image: the pupil drops the abacus too soon.",
-             "Alterner boulier réel → yeux fermés → doigts dans l'air, "
+             "Alterner boulier réel, puis yeux fermés, puis doigts dans l'air, "
              "même nombre."),
         ]
     if S == 2:
@@ -226,7 +269,7 @@ def erreurs(S):
             ("Image mentale floue : l'élève lâche le boulier mental trop tôt.",
              "Blurry mental image: the pupil drops the mental abacus too "
              "soon.",
-             "Alterner boulier réel → yeux fermés → doigts dans l'air, même "
+             "Alterner boulier réel, puis yeux fermés, puis doigts dans l'air, même "
              "somme."),
         ]
     if S == 3:
@@ -244,7 +287,7 @@ def erreurs(S):
              "de 3 au boulier."),
             ("Image mentale floue : l'élève lâche le boulier trop tôt.",
              "Blurry mental image: the pupil drops the abacus too soon.",
-             "Alterner boulier réel → yeux fermés → doigts dans l'air, même "
+             "Alterner boulier réel, puis yeux fermés, puis doigts dans l'air, même "
              "produit."),
         ]
     if S == 4:
@@ -263,7 +306,7 @@ def erreurs(S):
              "Souligner « puis » au crayon ; deux gestes = deux étapes."),
             ("Image mentale floue : l'élève lâche le boulier trop tôt.",
              "Blurry mental image: the pupil drops the abacus too soon.",
-             "Alterner boulier réel → yeux fermés → doigts dans l'air, même "
+             "Alterner boulier réel, puis yeux fermés, puis doigts dans l'air, même "
              "problème."),
         ]
     if S == 5:
@@ -280,7 +323,7 @@ def erreurs(S):
              "Retour aux groupes égaux du bloc A, puis récitation rapide."),
             ("Image mentale floue : l'élève lâche le boulier trop tôt.",
              "Blurry mental image: the pupil drops the abacus too soon.",
-             "Alterner boulier réel → yeux fermés → doigts dans l'air, même "
+             "Alterner boulier réel, puis yeux fermés, puis doigts dans l'air, même "
              "calcul."),
         ]
     if S == 14:
@@ -311,14 +354,14 @@ def erreurs(S):
              "directement à sa place."),
             ("20 × 5 = 10 : l'élève oublie la case des centaines.",
              "20 × 5 = 10: the pupil forgets the hundreds box.",
-             "Au boulier : 2 dizaines × 5 = 10 dizaines = 1 centaine → "
+             "Au boulier : 2 dizaines × 5 = 10 dizaines = 1 centaine, donc "
              "trois cases."),
             ("23 × 4 : l'élève pose 80 puis 12 et lit « 8012 ».",
              "23 × 4: the pupil sets 80 then 12 and reads « 8012 ».",
              "Ajouter 12 à sa place : 2 unités puis +1 dizaine — lire "
              "92."),
-            ("Vérification sautée sur les zéros : 20 × □ = 100.",
-             "Check skipped on zeros: 20 × □ = 100.",
+            ("Vérification sautée sur les zéros : 20 × ? = 100.",
+             "Check skipped on zeros: 20 × ? = 100.",
              "Montrer 100 au boulier avant d'écrire."),
         ]
     if S == 17:
@@ -345,8 +388,8 @@ def erreurs(S):
         return [
             ("Dans 2605, l'élève dit que le 6 vaut 6.",
              "In 2605, the pupil says the 6 is worth 6.",
-             "Demander « 6 QUOI ? » — 6 centaines → 600 ; geste vers la "
-             "2ᵉ tige."),
+             "Demander « 6 QUOI ? » — 6 centaines, donc 600 ; geste vers la "
+             "2e tige."),
             ("L'échange 10 centaines = 1 millier est compté perle par "
              "perle.",
              "The trade 10 hundreds = 1 thousand is counted bead by bead.",
@@ -371,10 +414,10 @@ def erreurs(S):
              "tige.",
              "1st digit < divisor: the pupil still skips a rod.",
              "On ne saute que si le 1er chiffre ≥ diviseur ; 12 ÷ 3 : "
-             "1 < 3 → tige juste à gauche."),
+             "1 < 3 : tige juste à gauche."),
             ("Reste ignoré : 13 ÷ 3 annoncé « pile ».",
              "Remainder ignored: 13 ÷ 3 announced as exact.",
-             "Montrer 13 perles : la soustraction laisse 1 → reste ; "
+             "Montrer 13 perles : la soustraction laisse 1, le reste ; "
              "CE2 s'arrête aux parts exactes."),
         ]
     if S == 21:
@@ -383,12 +426,12 @@ def erreurs(S):
              "désordre).",
              "84 ÷ 4: the pupil writes 24 instead of 21 (digits "
              "swapped).",
-             "Toujours de gauche à droite : 8 ÷ 4 → 2, puis 4 ÷ 4 → 1 "
-             "→ 21."),
+             "Toujours de gauche à droite : 8 ÷ 4 = 2, puis 4 ÷ 4 = 1, soit "
+             "21."),
             ("8 ≥ 4 : le 2 est posé juste à gauche, sans sauter la "
              "tige.",
              "8 ≥ 4: the 2 is set one rod left only, no rod skipped.",
-             "1er chiffre ≥ diviseur → SAUTER une tige pour poser le "
+             "1er chiffre ≥ diviseur : SAUTER une tige pour poser le "
              "chiffre du quotient."),
             ("45 ÷ 5 = 8 : erreur de voisin dans la table de 5.",
              "45 ÷ 5 = 8: neighbour error in the 5-times table.",
@@ -396,6 +439,80 @@ def erreurs(S):
             ("Temps de l'évaluation mal géré : items laissés vides.",
              "Assessment time mismanaged: items left blank.",
              "1 min par ligne de 4 items ; revenir sur les vides."),
+        ]
+    if S == 22:
+        return [
+            ("Parts inégales : l'élève « partage » un cercle en 2 parts "
+             "différentes et annonce 1/2.",
+             "Unequal parts: the pupil splits a circle into 2 unequal "
+             "parts and calls it 1/2.",
+             "Rituel : plier et superposer — des parts parfaitement "
+             "égales d'abord."),
+            ("Le haut et le bas sont inversés (2/1).",
+             "Numerator and denominator swapped.",
+             "En haut : les parts PRISES ; en bas : les parts du tout."),
+            ("1/4 dessiné comme 4 parts dont 1 quelconque non colorée.",
+             "1/4 drawn as 4 parts with one random part uncoloured.",
+             "Colorier UNE part sur quatre égales ; recompter à voix "
+             "haute."),
+            ("L'élève veut poser la fraction au boulier.",
+             "The pupil tries to set the fraction on the abacus.",
+             "Les parts du boulier ne sont pas égales : fractions au "
+             "crayon ; le boulier fait ×2 (moitié)."),
+        ]
+    if S == 23:
+        return [
+            ("1/2 m = 25 cm : moitié confondue avec le quart.",
+             "1/2 m = 25 cm: half confused with quarter.",
+             "Poser 100, ÷2 : 50, ÷4 : 25 au boulier ; relier chaque "
+             "point à la règle."),
+            ("2/4 « différent » de 1/2 pour l'élève.",
+             "2/4 seen as different from 1/2.",
+             "Superposer les bandes colorées : mêmes longueurs, donc "
+             "fractions égales."),
+            ("La règle est lue « 100 cm » à chaque graduation.",
+             "The ruler is read as 100 cm at every mark.",
+             "Montrer 0, 50, 100 d'abord ; chaque petite graduation = "
+             "10 cm."),
+            ("3/4 m calculé 3 × 100 = 300 cm.",
+             "3/4 m computed as 3 × 100 = 300 cm.",
+             "Le tout = 100 cm ; 100 ÷ 4 = 25 ; 3 × 25 = 75."),
+        ]
+    if S == 24:
+        return [
+            ("L'élève additionne aussi les dénominateurs "
+             "(3/8+2/8 = 5/16).",
+             "The pupil adds denominators too (3/8+2/8 = 5/16).",
+             "Barres superposées : le nombre de parts ne change pas — "
+             "seuls les hauts s'ajoutent."),
+            ("L'élève veut montrer 3/8 au boulier.",
+             "The pupil tries to show 3/8 on the abacus.",
+             "Pas de fractions au boulier : dessiner des barres ; le "
+             "boulier garde le calcul de tête ENTIER."),
+            ("La dictée de fractions est cherchée au boulier.",
+             "The fraction dictation is attempted on the abacus.",
+             "Dictée ÉCRITE : écouter, écrire a/b, relire à voix haute."),
+            ("7/8 − 3/8 : erreur de comptage des barres restantes.",
+             "7/8 − 3/8: miscount of remaining bars.",
+             "Barrer 3 parts puis recompter ; 7 − 3 = 4, soit 4/8."),
+        ]
+    if S == 25:
+        return [
+            ("L'élève répond 2 à « 2/4 = ? » (lit le haut seulement).",
+             "The pupil answers 2 to « 2/4 = ? » (reads the top only).",
+             "La réponse d'une équivalence est une FRACTION : "
+             "2/4 = 1/2."),
+            ("1/2 de 24 : 13 (comptage sur les doigts).",
+             "1/2 of 24 : 13 (finger counting).",
+             "24 ÷ 2 au boulier : 12 ; les quarts : ÷4."),
+            ("Addition posée sans vérifier le dénominateur.",
+             "Addition without checking the denominator.",
+             "Avant d'additionner : même dénominateur ? Sinon — CE2 "
+             "s'arrête."),
+            ("Temps : items d'évaluation laissés vides.",
+             "Assessment items left blank.",
+             "1 min par ligne ; montrer chaque ENTIER au boulier avant "
+             "d'écrire."),
         ]
     if S == 19:
         return [
@@ -406,7 +523,7 @@ def erreurs(S):
              "boulier."),
             ("25 centaines écrit 25 au lieu de 2500.",
              "25 hundreds written as 25 instead of 2500.",
-             "Montrer 25 tiges pleines ? Impossible → échanger 10 par "
+             "Montrer 25 tiges pleines ? Impossible : échanger 10 par "
              "10."),
             ("Les zéros de 7077 sont supprimés ou doublés.",
              "The zeros of 7077 are dropped or doubled.",
@@ -442,7 +559,7 @@ GESTE = {
                "ones.",
             l3="Pouce : terre vers le haut · Index : terre vers le bas et "
                "perle du ciel."),
-    2: dict(vals=[(8, "8 : perles à moitié"), (10, "10 : amis → 1 dizaine"),
+    2: dict(vals=[(8, "8 : perles à moitié"), (10, "10 : amis, 1 dizaine"),
                   (18, "18 : 10 + 8")],
             chips=["+2 (ami)", "+8"],
             l1="Quand la tige est pleine, les amis échangent : 10 unités "
@@ -461,9 +578,9 @@ GESTE = {
             l3="Geste : compter les groupes d'abord, les perles ensuite."),
     4: dict(vals=[(6, "6 : un carton"), (12, "12 : deux cartons")],
             chips=["+6"],
-            l1="L'histoire donne les groupes : 2 cartons de 6 → 6 + 6 = "
+            l1="L'histoire donne les groupes : 2 cartons de 6, soit 6 + 6 = "
                "12 au boulier.",
-            l2="The story gives the groups: 2 cartons of 6 → 6 + 6 = 12 "
+            l2="The story gives the groups: 2 cartons of 6, so 6 + 6 = 12 "
                "on the abacus.",
             l3="Geste : qui ? combien de groupes ? combien dans chaque ? "
                "puis multiplier."),
@@ -486,11 +603,11 @@ GESTE = {
     15: dict(vals=[(80, "80 : 20 × 4 — d'abord"),
                    (92, "92 : + 3 × 4 — ensuite")],
              chips=["+12"],
-             l1="23 × 4 : poser 80, ajouter 12 → 2 unités puis +1 dizaine "
+             l1="23 × 4 : poser 80, ajouter 12 : 2 unités puis +1 dizaine "
                 "(8+1 : direct, pas de retenue écrite).",
-             l2="23 × 4: set 80, add 12 → 2 ones then +1 ten (8+1: direct, "
+             l2="23 × 4: set 80, add 12: 2 ones then +1 ten (8+1: direct, "
                 "no written carry).",
-             l3="20 × 5 = 100 → 10 dizaines = 1 centaine : trois cases."),
+             l3="20 × 5 = 100 : 10 dizaines = 1 centaine : trois cases."),
     17: dict(vals=[(2000, "2000 : 2 milliers"),
                    (2043, "2043 : + 0 centaine, 4 diz., 3 unités")],
              chips=["+43"],
@@ -510,7 +627,7 @@ GESTE = {
     20: dict(vals=[(12, "12 : le dividende, posé à droite"),
                    (4, "4 : le quotient, posé à gauche")],
              chips=["÷ 3"],
-             l1="Pose 12 à droite ; table de 3 → 4 ; pose 4 à gauche "
+             l1="Pose 12 à droite ; table de 3 : 4 ; pose 4 à gauche "
                 "(tige voisine), soustrais 12.",
              l2="Set 12 right; the 3-times table gives 4; set 4 to the "
                 "left (next rod), subtract 12.",
@@ -519,12 +636,44 @@ GESTE = {
     21: dict(vals=[(84, "84 : le dividende"),
                    (21, "21 : le quotient (2, puis 1)")],
              chips=["÷ 4"],
-             l1="84 ÷ 4 : 8 ≥ 4 → 2 en SAUTANT une tige ; puis 4 ≥ 4 → "
+             l1="84 ÷ 4 : 8 ≥ 4 : 2 en SAUTANT une tige ; puis 4 ≥ 4 : "
                 "1 ; on lit 21.",
-             l2="84 ÷ 4: 8 ≥ 4 → 2 SKIPPING one rod; then 4 ≥ 4 → 1; "
+             l2="84 ÷ 4: 8 ≥ 4 : 2 SKIPPING one rod; then 4 ≥ 4 : 1; "
                 "read 21.",
              l3="La table de × donne chaque chiffre du quotient ; on "
                 "soustrait le produit."),
+    22: dict(vals=[(8, "8 : le tout (pose)"), (4, "4 : la moitié (×2)")],
+             chips=["×2"],
+             l1="Les fractions se DESSINENT : les parts du boulier ne "
+                "sont pas égales. Le boulier fait l'entier lié : 1/2 "
+                "de 8 : pose 8, ×2 donne 4.",
+             l2="Fractions are DRAWN: abacus parts are not equal. The "
+                "abacus does the linked integer: 1/2 of 8: set 8, "
+                "×2 gives 4.",
+             l3="En haut les parts prises, en bas les parts égales du "
+                "tout."),
+    23: dict(vals=[(100, "100 : 1 m complet"), (50, "50 : 1/2 m (÷2)")],
+             chips=["÷ 2"],
+             l1="Pose 100 (1 m) ; ÷2 : 50 cm = 1/2 m ; ÷4 : 25 cm = "
+                "1/4 m ; les équivalences se prouvent sur bandes.",
+             l2="Set 100 (1 m); ÷2 : 50 cm = 1/2 m; ÷4 : 25 cm = "
+                "1/4 m; equivalents are proved on paper strips.",
+             l3="1/2 = 2/4 : mêmes longueurs colorées."),
+    24: dict(vals=[(12, "12 : calcul de tête entier"),
+                   (4, "4 : après −10 +2 (ami)")],
+             chips=["−8"],
+             l1="FRACTIONS AU CRAYON (barres) — jamais au boulier ; ici "
+                "le boulier garde les entiers : 12 − 8 : −10 +2.",
+             l2="FRACTIONS ON PAPER (bars) — never on the abacus; here "
+                "the abacus keeps integers: 12 − 8 : −10 +2.",
+             l3="Même dénominateur : seuls les numérateurs changent."),
+    25: dict(vals=[(56, "56 : 7 × 8"), (42, "42 : 6 × 7")],
+             chips=["×7"],
+             l1="Évaluation : chaque ENTIER se montre au boulier ; les "
+                "fractions restent sur le papier (parts égales).",
+             l2="Assessment: every INTEGER is shown on the abacus; "
+                "fractions stay on paper (equal parts).",
+             l3="Vise 8/8 — 1 min par ligne de 4 items."),
     19: dict(vals=[(2000, "2000 : 2 milliers"),
                    (2500, "2500 : 25 centaines échangées")],
              chips=["+500"],
@@ -598,6 +747,9 @@ def cle(sp):
         b = " · ".join(f"{p}÷{a}={b_}" for a, b_, p in sp["b_fam"])
         total, groups = sp["p1"]["share"]
         p1 = f"{total}÷{groups}={total // groups} ; {total}÷{total // groups}={groups}"
+    elif S in (22, 23, 24, 25):
+        b = " · ".join(str(_item[-1]) for _item in sp["b"])
+        p1 = " ; ".join(f"{lbl} {v}" for lbl, v in sp["p1"]["rows"])
     elif S in (17, 18, 19):
         if S == 17:
             b = " · ".join(str(v) for v in sp["b1"])
@@ -616,7 +768,7 @@ def cle(sp):
     e_ans = " · ".join(str(p[4]) for p in sp["problemes"])
     defi = sp["defi"][3] if S not in (14, 15, 16) else sp["defi_ans"]
     hw = " ".join(str(v) for _, v in sp["hw"])
-    if S in (20, 21):
+    if S >= 20:
         hpb = " ".join(str(_v) for _t, _f, _e, _u, _v in sp["h_pb"])
     else:
         hpb = sp["h_pb"][3]
@@ -637,20 +789,24 @@ def cle(sp):
 
 def oral_line(S):
     return {
-        1: "montre 47 → 47 ; perle du ciel → 5 ; lis 50 → 5 dizaines",
-        2: "l'ami de 8 → 2 ; 6+4 → 10 (dizaine pleine) ; 4+1 → 5",
-        3: "3 × 4 → 3 groupes de 4 ; montre 12 au boulier",
-        4: "2 × 8 → 8 + 8 = 16 ; trouve les groupes avant de multiplier",
-        5: "5 × 3 → 5 + 5 + 5 = 15 ; 2 + 2 + 2 → 3 × 2",
-        14: "12 × 3 → pose 30, ajoute 6 = 36 ; vérifie au boulier",
-        15: "23 × 4 → pose 80, +12 (8 unités, +1 dizaine) = 92",
+        1: "montre 47 : 47 ; perle du ciel : 5 ; lis 50 : 5 dizaines",
+        2: "l'ami de 8 : 2 ; 6+4 : 10 (dizaine pleine) ; 4+1 : 5",
+        3: "3 × 4 : 3 groupes de 4 ; montre 12 au boulier",
+        4: "2 × 8 : 8 + 8 = 16 ; trouve les groupes avant de multiplier",
+        5: "5 × 3 : 5 + 5 + 5 = 15 ; 2 + 2 + 2 : 3 × 2",
+        14: "12 × 3 : pose 30, ajoute 6 = 36 ; vérifie au boulier",
+        15: "23 × 4 : pose 80, +12 (8 unités, +1 dizaine) = 92",
         16: "décompose, chaque produit à sa place ; vise 8/8",
-        17: "lis 3457 → 3 milliers, 4 centaines, 5 dizaines, 7 unités",
+        17: "lis 3457 : 3 milliers, 4 centaines, 5 dizaines, 7 unités",
         18: "dans 2605, le 6 vaut 600 ; 10 centaines = 1 millier",
         19: "4 tiges, 4 places ; vise 8/8",
-        20: "12 ÷ 3 : pose 12, table de 3 → 4, pose 4 à gauche, "
+        20: "12 ÷ 3 : pose 12, table de 3 : 4, pose 4 à gauche, "
             "soustrais 12",
-        21: "84 ÷ 4 : 2 puis 1 → 21 ; chaque × donne deux ÷",
+        21: "84 ÷ 4 : 2 puis 1, soit 21 ; chaque × donne deux ÷",
+        22: "1/4 : 1 part sur 4 parts égales ; ×2 : la moitié",
+        23: "1/2 m = 50 cm ; 1/4 m = 25 cm ; 2/4 = 1/2",
+        24: "même dénominateur : 3/8 + 2/8 = 5/8 ; boulier = entiers",
+        25: "1/2 = 2/4 = 4/8 ; vise 8/8",
     }[S]
 
 OBJECTIFS = {
@@ -710,6 +866,26 @@ OBJECTIFS = {
          "L'élève divise un dividende à 2 chiffres par un diviseur à 1 "
          "chiffre au boulier (quotient jusqu'à 2 chiffres), maîtrise les "
          "faits ÷ de ×6–9, et passe l'évaluation notée /8."),
+    22: ("Every pupil reads and draws unit fractions of a whole (1/2, "
+         "1/3, 1/4) with EQUAL parts; the abacus handles the linked "
+         "integers only.",
+         "L'élève lit et dessine les fractions unitaires d'un tout "
+         "(1/2, 1/3, 1/4) à parts ÉGALES ; le boulier ne traite que les "
+         "entiers liés."),
+    23: ("Every pupil folds a metre into fractions, converts 1/2 m and "
+         "1/4 m to cm, and proves equivalents on strips (1/2 = 2/4).",
+         "L'élève plie un mètre en fractions, convertit 1/2 m et 1/4 m "
+         "en cm, et prouve les équivalences sur bandes (1/2 = 2/4)."),
+    24: ("Every pupil adds and subtracts like fractions (same "
+         "denominator) with bar drawings; the dictation is written — "
+         "no abacus for fractions.",
+         "L'élève additionne et soustrait des fractions de même "
+         "dénominateur avec dessins de barres ; la dictée est écrite — "
+         "pas de boulier pour les fractions."),
+    25: ("Every pupil consolidates fractions (read, equivalences, "
+         "add/subtract) and takes the scored assessment /8.",
+         "L'élève consolide les fractions (lecture, équivalences, "
+         "addition/soustraction) et passe l'évaluation notée /8."),
 }
 
 # ------------------------------------------------------------------ page 1
@@ -942,7 +1118,8 @@ def generer_manuel(sp):
     print("->", os.path.basename(path))
 
 def main():
-    for S in (1, 2, 3, 4, 5, 14, 15, 16, 17, 18, 19, 20, 21):
+    for S in (1, 2, 3, 4, 5, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24,
+              25):
         generer_manuel(SEANCES[S])
 
 if __name__ == "__main__":

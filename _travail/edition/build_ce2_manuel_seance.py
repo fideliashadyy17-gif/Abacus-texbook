@@ -72,7 +72,7 @@ def erreurs(T):
          "Revenir aux groupes égaux (paniers de mangues, page E) avant de réciter."),
         ("Image mentale floue : l'élève lâche le boulier mental trop tôt.",
          "Blurry mental image: the pupil drops the mental abacus too soon.",
-         "Alterner boulier réel → yeux fermés → doigts dans l'air, même calcul."),
+         "Alterner boulier réel, puis yeux fermés, puis doigts dans l'air, même calcul."),
     ]
 
 # ------------------------------------------------------------------ cadre manuel
@@ -306,11 +306,11 @@ def page_miroir(c, sp):
     text(c, x0 + 4 * mm, y - 13.6 * mm, cor2, "Nunito", 9, INK_SOFT)
     if S in eleve.EVALS:
         cor3 = (f"Éval /8 : {' · '.join(str(v) for v in sp['eval_ans'])} "
-                f"(1 pt/item)  ·  Oral : montre {6*T} → {6*T} ; 9+{T} → "
-                f"+10 −1 = {9 + T} ; ciel → 5")
+                f"(1 pt/item)  ·  Oral : montre {6*T} : {6*T} ; 9+{T} : "
+                f"+10 −1 = {9 + T} ; ciel : 5")
     else:
-        cor3 = (f"Oral : montre {6*T} → {6*T} ; perle du ciel → 5 ; "
-                f"9+{T} → +10 −1 = {9 + T}")
+        cor3 = (f"Oral : montre {6*T} : {6*T} ; perle du ciel : 5 ; "
+                f"9+{T} : +10 −1 = {9 + T}")
     text(c, x0 + 4 * mm, y - 17.6 * mm, cor3, "Nunito", 9, OAK_DARK)
     assert tw(cor1, "Nunito", 9) < largeur - 8 * mm
     assert tw(cor2, "Nunito", 9) < largeur - 8 * mm

@@ -97,17 +97,18 @@ for _s, _lst in HW_PB.items():
         assert isinstance(_a, int) and _a > 0
         assert _re.search(r"\d", _fr), _fr
 
-def _texte_avec_case(c, x, y, fr, taille, maxw):
+def _texte_avec_case(c, x, y, fr, taille, maxw, cw=6.5,
+                     chh=4.6, font="Nunito-Bold", couleur=INK):
     gauche, droite = fr.split("□")
-    wg = tw(gauche, "Nunito-Bold", taille)
-    wd = tw(droite, "Nunito-Bold", taille)
-    wcase = 6.5 * mm
+    wg = tw(gauche, font, taille)
+    wd = tw(droite, font, taille)
+    wcase = cw * mm
     total = wg + wcase + wd
     assert total <= maxw, f"ligne facteur manquant trop longue : {fr}"
-    text(c, x, y, gauche, "Nunito-Bold", taille, INK)
-    rrect(c, x + wg + 0.8 * mm, y - 1.4 * mm, wcase, 5.6 * mm, 1.2,
+    text(c, x, y, gauche, font, taille, couleur)
+    rrect(c, x + wg + 0.8 * mm, y - chh * 0.25 * mm, wcase, chh * mm, 1.2,
           fill=BLANC, stroke=ACC, lw=0.9)
-    text(c, x + wg + wcase + 1.6 * mm, y, droite, "Nunito-Bold", taille, INK)
+    text(c, x + wg + wcase + 1.6 * mm, y, droite, font, taille, couleur)
     return total
 
 def entete_fiche(c, sp):
@@ -206,7 +207,12 @@ def page_fiche(c, sp, corrige=False):
             assert len(lignes) == 1, f"problème sur 2 lignes : {fr}"
             text(c, x0 + 9 * mm, y_fr0, lignes[0], "Nunito-Bold", 10.5, INK)
         y_en = y_fr0 - 4.5 * mm
-        text(c, x0 + 9 * mm, y_en, en, "Nunito", 9, OAK_DARK)
+        if "□" in en:
+            _texte_avec_case(c, x0 + 9 * mm, y_en, en, 9, zone,
+                             cw=4.6, chh=3.4, font="Nunito",
+                             couleur=OAK_DARK)
+        else:
+            text(c, x0 + 9 * mm, y_en, en, "Nunito", 9, OAK_DARK)
         boite_reponse(c, x1 - 13 * mm, y_en - 2.2 * mm, 13 * mm, 8 * mm)
         if corrige:
             rep(c, x1 - 6.5 * mm, y_en + 0.2 * mm, str(valeur), 10)

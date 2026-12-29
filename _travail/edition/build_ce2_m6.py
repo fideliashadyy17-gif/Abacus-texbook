@@ -33,9 +33,9 @@ def make_spec(S):
     if S == 20:
         sp["titre"] = ("Le sens de ÷", "The meaning of ÷")
         sp["ligne"] = ("Dividende à droite, quotient à gauche ; 1er "
-                       "chiffre ≥ diviseur → saute une tige.",
+                       "chiffre ≥ diviseur : saute une tige.",
                        "Set the dividend right, build the quotient left; "
-                       "1st digit ≥ divisor → skip one rod.")
+                       "1st digit ≥ divisor: skip one rod.")
         sp["demo"] = (12, 3, 4)                 # 12 ÷ 3 = 4 car 3 × 4 = 12
         sp["b_fam"] = [(3, 4, 12), (5, 2, 10), (4, 3, 12), (5, 3, 15),
                        (2, 6, 12), (2, 4, 8)]
@@ -69,9 +69,9 @@ def make_spec(S):
              15 // 3 + 1),
         ]
         sp["aide234"] = [
-            "Aide · Help : pose 8 ; table de 2 → 4 ; pose 4 à gauche, "
+            "Aide · Help : pose 8 ; table de 2 donne 4 ; pose 4 à gauche, "
             "soustrais 8.",
-            "Aide · Help : 12 ÷ 3 : 3 × 4 = 12 → pose 4 à gauche, "
+            "Aide · Help : 12 ÷ 3 : 3 × 4 = 12 ; pose 4 à gauche, "
             "soustrais 12.",
             "Aide · Help : 15 ÷ 3 = 5 ; + 1 = 6 · partage, puis plus.",
         ]
@@ -116,10 +116,10 @@ def make_spec(S):
                     "I find « how many in each ».")]
     else:  # 21
         sp["titre"] = ("÷ : l'inverse de ×", "Division: the inverse of ×")
-        sp["ligne"] = ("84 ÷ 4 : 8 ≥ 4 → 2 (on saute une tige) ; puis "
-                       "4 ≥ 4 → 1 → quotient 21.",
-                       "84 ÷ 4: 8 ≥ 4 → 2 (skip one rod); then 4 ≥ 4 → "
-                       "1 → quotient 21.")
+        sp["ligne"] = ("84 ÷ 4 : 8 ≥ 4 : 2 (on saute une tige) ; puis "
+                       "4 ≥ 4 : 1. Quotient 21.",
+                       "84 ÷ 4: 8 ≥ 4 gives 2 (skip one rod); then 4 ≥ 4 gives "
+                       "1. Quotient 21.")
         sp["demo"] = (42, 6, 7)                 # 42 ÷ 6 = 7 car 6 × 7 = 42
         sp["demo2"] = (84, 4, 21)               # warizan : 2 chiffres au quotient
         sp["b_fam"] = [(6, 7, 42), (8, 6, 48), (9, 4, 36), (7, 5, 35)]
@@ -153,9 +153,9 @@ def make_spec(S):
              45 // 5 - 2),
         ]
         sp["aide234"] = [
-            "Aide · Help : pose 54 ; 6 × □ = 54 → 9 ; pose 9 à gauche, "
+            "Aide · Help : pose 54 ; table de 6 donne 9 ; pose 9 à gauche, "
             "soustrais 54.",
-            "Aide · Help : 84 ÷ 4 : 8 ÷ 4 → 2 ; 4 ÷ 4 → 1 → 21 · saute "
+            "Aide · Help : 84 ÷ 4 : 8 ÷ 4 = 2 ; 4 ÷ 4 = 1, soit 21 · saute "
             "une tige.",
             "Aide · Help : 45 ÷ 5 = 9 ; − 2 = 7 · partage, puis moins.",
         ]
@@ -264,7 +264,7 @@ def a_block(c, sp, corrige, x0, x1, y):
                  f"Share {total} into {groups} equal groups. Abacus: set "
                  f"{total}, ×{groups} table gives {quot}, subtract.",
                  f"Partager {total} en {groups} groupes égaux. Boulier : "
-                 f"pose {total}, table de {groups} → {quot}, soustrais.",
+                 f"pose {total}, table de {groups} donne {quot}, soustrais.",
                  largeur, taille=11.5)
     y -= 1.0 * mm
     if S == 20:
