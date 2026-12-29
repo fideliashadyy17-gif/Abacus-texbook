@@ -1,0 +1,700 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Manuels de l'enseignant CE2 — Modules M1 (S1–2), M2 (S3–5), M4 (S14–16).
+Même structure que le manuel M3 : page 1 guide pédagogique (objectif,
+geste du boulier démontré avec chips de perles vérifiées, déroulement
+45 min geste exact par phase, erreurs fréquentes) ; page 2 pages élève
+réduites corrigées + texte de la dictée + corrigé pleine taille.
+"""
+import os
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from kit import *
+import build_ce2_seance as eleve
+from build_ce2_seance import rep
+from build_ce2_m1m2 import SEANCES as SE12, page_gauche as pg12, \
+    page_droite as pd12
+from build_ce2_m4 import SEANCES_M4 as SE14, page_gauche as pg14, \
+    page_droite as pd14
+from reportlab.pdfgen import canvas
+from reportlab.lib.units import mm
+
+OUT = eleve.OUT
+W, H = eleve.W, eleve.H
+NIV = eleve.NIV
+ACC, ACC_P = eleve.ACC, eleve.ACC_P
+M_G, M_D, M_H, M_B = 14 * mm, 14 * mm, 13 * mm, 13 * mm
+
+MODULES = {1: "M1M2", 2: "M1M2", 3: "M1M2", 4: "M1M2", 5: "M1M2",
+           14: "M4", 15: "M4", 16: "M4"}
+SEANCES = {}
+SEANCES.update(SE12)
+SEANCES.update(SE14)
+PAGES = {"M1M2": (pg12, pd12), "M4": (pg14, pd14)}
+
+# ------------------------------------------------------------------ pédagogie
+def dictee_items(sp):
+    if len(sp["dictee"][0]) == 3:
+        return [(fr, en, v) for fr, en, v in sp["dictee"]]
+    return [(fr, en, x * y) for fr, en, x, y in sp["dictee"]]
+
+REF_EN = {
+    1: "Place value; numbers to 100.",
+    2: "Friendly numbers (5 and 10).",
+    3: "Equal groups — meaning of multiplication.",
+    4: "Equal groups — simple problems.",
+    5: "Review — meaning of multiplication.",
+    14: "2-digit × 1-digit multiplication.",
+    15: "Zeros and distributivity.",
+    16: "Review — written multiplication.",
+}
+
+def phases(S):
+    """Déroulement 45 min : geste de perles EXACT par phase."""
+    if S == 1:
+        perles_a = ("Perles : ciel = 5, terre = 1 ; montrer 23 puis 47 ; "
+                    "lire dizaines d'abord, unités ensuite.")
+        desc_a = "Découverte des perles et de la lecture · Beads and reading"
+        perles_b = "Perles : montrer 23, 50, 81 ; répéter les yeux fermés."
+        desc_b = "Lecture de bouliers dizaines puis unités · Abacus reading"
+        oral = "Oral : montre 47 → 47 ; perle du ciel → 5 ; lis 50 → 5 dizaines"
+    elif S == 2:
+        perles_a = ("Perles : 8+2 = dizaine pleine (échange) ; "
+                    "9+1, 4+1 = amis directs ; −8 +10 quand la tige déborde.")
+        desc_a = "Amis de 5 et de 10 au boulier · Friends of 5 and 10"
+        perles_b = "Perles : compléter l'ami ; vérifier tige pleine (5 ou 10)."
+        desc_b = "Compléter les amis · Complete the friend"
+        oral = ("Oral : l'ami de 8 → 2 ; 6+4 → 10 (dizaine pleine) ; "
+                "4+1 → 5")
+    elif S == 3:
+        perles_a = ("Perles : 4 → +4 → +4 (addition répétée) ; compter les "
+                    "groupes d'abord, les perles ensuite.")
+        desc_a = "Groupes égaux et addition répétée · Equal groups"
+        perles_b = "Perles : compter les groupes de points, écrire n × m."
+        desc_b = "Compter les groupes et les points · Count groups"
+        oral = "Oral : 3 × 4 → 3 groupes de 4 ; montre 12 au boulier"
+    elif S == 4:
+        perles_a = ("Perles : l'histoire d'abord (qui, combien de groupes, "
+                    "combien dans chaque), montrer, puis multiplier.")
+        desc_a = "Trouver les groupes dans une histoire · Find the groups"
+        perles_b = "Perles : 3 sacs de 4 → 4+4+4 ; écrire la multiplication."
+        desc_b = "Multiplier pour résoudre · Multiply to solve"
+        oral = "Oral : 2 × 8 → 8 + 8 = 16 ; trouve les groupes avant de multiplier"
+    elif S == 5:
+        perles_a = ("Perles : rappel — groupes égaux ; 2+2+2 se lit 3 × 2 ; "
+                    "cases en début de ligne : chercher le facteur.")
+        desc_a = "Rappel avant bilan · Quick recall"
+        perles_b = "Perles : compléter additions et multiplications mixtes."
+        desc_b = "Complétions mixtes · Mixed completions"
+        oral = "Oral : 5 × 3 → 5 + 5 + 5 = 15 ; 2 + 2 + 2 → 3 × 2"
+    elif S == 14:
+        perles_a = ("Perles : 12 × 3 → poser 30 (10 × 3), puis ajouter 6 "
+                    "(2 × 3) ; chaque produit à sa place.")
+        desc_a = "Posée sans retenue, produits partiels · Partial products"
+        perles_b = "Perles : poser dizaines, ajouter unités, lire le produit."
+        desc_b = "4 posées guidées · 4 guided multiplications"
+        oral = "Oral : 12 × 3 → pose 30, ajoute 6 = 36 ; vérifie au boulier"
+    elif S == 15:
+        perles_a = ("Perles : 23 × 4 → poser 80, ajouter 12 : 2 unités puis "
+                    "+1 dizaine (8+1 : direct) ; 20 × 5 → 100 (2 tiges).")
+        desc_a = "Retenue et zéros · Carrying and zeros"
+        perles_b = ("Perles : ajouter chaque produit à sa place ; vérifier "
+                    "l'échange +1 dizaine.")
+        desc_b = "Retenues guidées · Guided carrying"
+        oral = "Oral : 23 × 4 → pose 80, +12 (8 unités, +1 dizaine) = 92"
+    else:  # 16
+        perles_a = ("Perles : révision — décomposer, chaque produit à sa "
+                    "place, lire ; viser zéro erreur.")
+        desc_a = "Révision avant évaluation · Review before assessment"
+        perles_b = ("Perles : chaque item d'évaluation se montre au boulier "
+                    "avant d'être écrit.")
+        desc_b = "Entraînement mixte · Mixed practice"
+        oral = "Oral : décompose, chaque produit à sa place ; vise 8/8"
+    common = [
+        ("C", "Je calcule de tête — Mental maths", "6 min", 6,
+         "Questions orales rapides, réponse avant 3 · Fast oral questions",
+         "Perles : 2 s pour voir la position, on cache, on dit le résultat ; "
+         "puis yeux fermés (anzan)."),
+        ("D", "J'écoute — Listen", "9 min", 9,
+         "Dictée au boulier, texte ci-contre · Abacus dictation, script "
+         "opposite",
+         "Perles : item lu 2 fois — montre au boulier, écris, refais dans "
+         "la tête."),
+        ("E", "Je résous — Solve", "7 min", 7,
+         "Problèmes variés, aides boulier · Word problems, bead hints",
+         "Perles : comprendre, montrer au boulier, calculer, vérifier la "
+         "question."),
+        ("F", "Je fais le point — Self-check", "3 min", 3,
+         ("Évaluation notée /8 · Scored assessment"
+          if SEANCES[S].get("f") is None
+          else "Auto-évaluation et défi · Ticks and challenge"),
+         ("Perles : 1 point par item ; chaque réponse se montre au boulier."
+          if SEANCES[S].get("f") is None
+          else "Perles : cocher si réussite réelle ; le défi se montre au "
+          "boulier.")),
+    ]
+    return [("A", "Je découvre — Discover", "8 min", 8, desc_a, perles_a),
+            ("B", "Je m'entraîne — Practise", "12 min", 12, desc_b,
+             perles_b)] + common
+
+def erreurs(S):
+    if S == 1:
+        return [
+            ("L'élève lit 43 au lieu de 47 : il ignore la perle du ciel.",
+             "Pupil reads 43 instead of 47: the 5-bead is ignored.",
+             "Rappel gestuel : la perle du haut vaut 5 et doit toucher la "
+             "poutre."),
+            ("L'élève lit les unités avant les dizaines.",
+             "The pupil reads ones before tens.",
+             "Bandage au poignet droit : « on commence toujours par la "
+             "tige de gauche »."),
+            ("47 écrit 407 : les dizaines et les unités sont séparées.",
+             "47 written as 407: tens and ones are split.",
+             "Montrer la tige vide : « une tige vide ne s'écrit pas à "
+             "cette place »."),
+            ("Image mentale floue : l'élève lâche le boulier trop tôt.",
+             "Blurry mental image: the pupil drops the abacus too soon.",
+             "Alterner boulier réel → yeux fermés → doigts dans l'air, "
+             "même nombre."),
+        ]
+    if S == 2:
+        return [
+            ("L'élève compte 8+2 perle par perle au lieu d'utiliser l'ami.",
+             "The pupil counts bead by bead instead of using the friend.",
+             "Cacher la tige : « 8, il manque quoi pour 10 ? » réponse "
+             "instantanée."),
+            ("Quand la tige déborde, l'élève force des perles de terre.",
+             "When the rod overflows, the pupil forces earth beads.",
+             "Verbaliser −8 +10 : « je prends l'ami en retour, je donne une "
+             "dizaine au voisin »."),
+            ("Amis de 5 confondus avec amis de 10 (4+1 ≠ 10).",
+             "5-friends confused with 10-friends (4+1 ≠ 10).",
+             "Deux cartes couleur : rose = 5, vert = 10 ; tri rapide."),
+            ("Image mentale floue : l'élève lâche le boulier mental trop tôt.",
+             "Blurry mental image: the pupil drops the mental abacus too "
+             "soon.",
+             "Alterner boulier réel → yeux fermés → doigts dans l'air, même "
+             "somme."),
+        ]
+    if S == 3:
+        return [
+            ("3 × 4 lu comme 3 + 4.",
+             "3 × 4 read as 3 + 4.",
+             "Revenir aux groupes dessinés (bloc A) : compter les groupes "
+             "d'abord."),
+            ("L'élève compte les points un à un sans voir les groupes.",
+             "The pupil counts dots one by one, missing the groups.",
+             "Entourer chaque groupe au doigt avant de compter."),
+            ("Les deux facteurs sont intervertis sans compréhension.",
+             "The two factors swapped without understanding.",
+             "Les deux lectures sont correctes : 3 groupes de 4 = 4 groupes "
+             "de 3 au boulier."),
+            ("Image mentale floue : l'élève lâche le boulier trop tôt.",
+             "Blurry mental image: the pupil drops the abacus too soon.",
+             "Alterner boulier réel → yeux fermés → doigts dans l'air, même "
+             "produit."),
+        ]
+    if S == 4:
+        return [
+            ("L'élève additionne les nombres de l'histoire sans chercher "
+             "les groupes.",
+             "The pupil adds the story numbers without finding groups.",
+             "Questions : « combien de groupes ? combien dans chaque ? » "
+             "avant tout calcul."),
+            ("Le facteur « nombre de groupes » est mis à la mauvaise place.",
+             "The group-count factor placed in the wrong slot.",
+             "Au boulier les deux placements donnent le même total ; "
+             "verbaliser les deux lectures."),
+            ("Étape 2 oubliée dans les problèmes « puis… ».",
+             "Step 2 forgotten in « then… » problems.",
+             "Souligner « puis » au crayon ; deux gestes = deux étapes."),
+            ("Image mentale floue : l'élève lâche le boulier trop tôt.",
+             "Blurry mental image: the pupil drops the abacus too soon.",
+             "Alterner boulier réel → yeux fermés → doigts dans l'air, même "
+             "problème."),
+        ]
+    if S == 5:
+        return [
+            ("Case en début de ligne : l'élève écrit le total au lieu du "
+             "facteur.",
+             "Leading box: the pupil writes the total instead of the factor.",
+             "Lire la ligne à voix haute : « quoi fois 2 fait 8 ? »"),
+            ("Confusion addition/multiplication sur les items mixtes.",
+             "Addition/multiplication confusion on mixed items.",
+             "Chercher le signe AVANT de calculer ; geste du signe."),
+            ("Tables 2–4 non automatisées : comptage doigt par doigt.",
+             "Tables 2–4 not automatic: finger counting.",
+             "Retour aux groupes égaux du bloc A, puis récitation rapide."),
+            ("Image mentale floue : l'élève lâche le boulier trop tôt.",
+             "Blurry mental image: the pupil drops the abacus too soon.",
+             "Alterner boulier réel → yeux fermés → doigts dans l'air, même "
+             "calcul."),
+        ]
+    if S == 14:
+        return [
+            ("L'élève multiplie 12 par 3 chiffre par chiffre sans "
+             "décomposer.",
+             "The pupil multiplies 12 by 3 digit-wise without splitting.",
+             "Revenir au bloc A : 10 × 3 puis 2 × 3, chaque produit à sa "
+             "place."),
+            ("Le produit des unités (2 × 3 = 6) est écrit côté dizaines.",
+             "The ones product (2 × 3 = 6) written in the tens column.",
+             "Case par case : une colonne = une place ; vérifier au boulier "
+             "(30 puis 6)."),
+            ("L'élève pose 30 ET 6 puis additionne mal (30+6 = 9).",
+             "The pupil sets 30 AND 6 but adds wrongly (30+6 = 9).",
+             "Au boulier : poser 30, PUIS ajouter 6 ; lire le résultat "
+             "final seulement."),
+            ("Vérification sautée : le boulier n'est pas utilisé.",
+             "Check skipped: the abacus is not used.",
+             "Protocole : chaque posée se vérifie au boulier avant de "
+             "passer."),
+        ]
+    if S == 15:
+        return [
+            ("La retenue 8+1 est notée au-dessus et oubliée.",
+             "The carry 8+1 is written above and forgotten.",
+             "Méthode UCMAS : pas de retenue écrite — ajouter +1 dizaine "
+             "directement à sa place."),
+            ("20 × 5 = 10 : l'élève oublie la case des centaines.",
+             "20 × 5 = 10: the pupil forgets the hundreds box.",
+             "Au boulier : 2 dizaines × 5 = 10 dizaines = 1 centaine → "
+             "trois cases."),
+            ("23 × 4 : l'élève pose 80 puis 12 et lit « 8012 ».",
+             "23 × 4: the pupil sets 80 then 12 and reads « 8012 ».",
+             "Ajouter 12 à sa place : 2 unités puis +1 dizaine — lire "
+             "92."),
+            ("Vérification sautée sur les zéros : 20 × □ = 100.",
+             "Check skipped on zeros: 20 × □ = 100.",
+             "Montrer 100 au boulier avant d'écrire."),
+        ]
+    return [  # 16
+        ("L'élève récite au lieu de décomposer : 31 × 3 = 93 raté.",
+         "The pupil recites instead of splitting: 31 × 3 = 93 missed.",
+         "Protocole : dizaines d'abord, unités ensuite, chaque produit à "
+         "sa place."),
+        ("Produit partiel posé dans la mauvaise colonne.",
+         "Partial product placed in the wrong column.",
+         "Nommer la place à voix haute : « 90 dizaines, 3 unités »."),
+        ("Temps de l'évaluation mal géré : items laissés vides.",
+         "Assessment time mismanaged: items left blank.",
+         "1 min par ligne de 4 items ; revenir sur les vides."),
+        ("Vérification au boulier sautée par excès de confiance.",
+         "Abacus check skipped out of overconfidence.",
+         "Chaque réponse se montre au boulier — sans exception."),
+    ]
+
+# ------------------------------------------------------------------ geste
+GESTE = {
+    1: dict(vals=[(23, "23 : 2 dizaines, 3 unités"),
+                  (47, "47 : 4 dizaines, 7 unités"),
+                  (81, "81 : 8 dizaines, 1 unité")], chips=None,
+            l1="Perle du ciel = 5, perles de la terre = 1. On lit les "
+               "dizaines d'abord, puis les unités.",
+            l2="Heaven bead = 5, earth beads = 1. Read tens first, then "
+               "ones.",
+            l3="Pouce : terre vers le haut · Index : terre vers le bas et "
+               "perle du ciel."),
+    2: dict(vals=[(8, "8 : perles à moitié"), (10, "10 : amis → 1 dizaine"),
+                  (18, "18 : 10 + 8")],
+            chips=["+2 (ami)", "+8"],
+            l1="Quand la tige est pleine, les amis échangent : 10 unités "
+               "= 1 dizaine (−8 +10 pour +2).",
+            l2="When the rod is full, friends trade: 10 ones = 1 ten "
+               "(−8 +10 for +2).",
+            l3="Geste : prendre l'ami en retour, donner une dizaine au "
+               "voisin de gauche."),
+    3: dict(vals=[(4, "4 : un groupe"), (8, "8 : deux groupes"),
+                  (12, "12 : trois groupes")],
+            chips=["+4", "+4"],
+            l1="3 × 4 : on ajoute 4 à chaque groupe — l'addition répétée "
+               "devient multiplication.",
+            l2="3 × 4: add 4 per group — repeated addition becomes "
+               "multiplication.",
+            l3="Geste : compter les groupes d'abord, les perles ensuite."),
+    4: dict(vals=[(6, "6 : un carton"), (12, "12 : deux cartons")],
+            chips=["+6"],
+            l1="L'histoire donne les groupes : 2 cartons de 6 → 6 + 6 = "
+               "12 au boulier.",
+            l2="The story gives the groups: 2 cartons of 6 → 6 + 6 = 12 "
+               "on the abacus.",
+            l3="Geste : qui ? combien de groupes ? combien dans chaque ? "
+               "puis multiplier."),
+    5: dict(vals=[(5, "5 : un groupe"), (10, "10 : deux groupes"),
+                  (15, "15 : trois groupes")],
+            chips=["+5", "+5"],
+            l1="5 × 3 : compter les groupes d'abord, puis les perles ; "
+               "cases en tête de ligne = chercher le facteur.",
+            l2="5 × 3: count groups first, then beads; a leading box means "
+               "find the factor.",
+            l3="Geste : montrer chaque groupe au boulier avant d'écrire."),
+    14: dict(vals=[(30, "30 : 10 × 3 — d'abord"),
+                   (36, "36 : + 2 × 3 — ensuite")],
+             chips=["+6"],
+             l1="12 × 3 : poser les dizaines (10 × 3 = 30), ajouter les "
+                "unités (2 × 3 = 6) — chaque produit à sa place.",
+             l2="12 × 3: set the tens (10 × 3 = 30), add the ones "
+                "(2 × 3 = 6) — each product in its place.",
+             l3="Geste : poser 30, PUIS ajouter 6 ; lire le produit final."),
+    15: dict(vals=[(80, "80 : 20 × 4 — d'abord"),
+                   (92, "92 : + 3 × 4 — ensuite")],
+             chips=["+12"],
+             l1="23 × 4 : poser 80, ajouter 12 → 2 unités puis +1 dizaine "
+                "(8+1 : direct, pas de retenue écrite).",
+             l2="23 × 4: set 80, add 12 → 2 ones then +1 ten (8+1: direct, "
+                "no written carry).",
+             l3="20 × 5 = 100 → 10 dizaines = 1 centaine : trois cases."),
+    16: dict(vals=[(40, "40 : 20 × 2 — d'abord"),
+                   (48, "48 : + 4 × 2 — ensuite")],
+             chips=["+8"],
+             l1="24 × 2 : décomposer, chaque produit à sa place — le "
+                "protocole de l'évaluation.",
+             l2="24 × 2: split, each product in its place — the assessment "
+                "routine.",
+             l3="Geste : chaque réponse d'évaluation se montre au boulier."),
+}
+
+# ------------------------------------------------------------------ cadre
+def entete_manuel(c, sp, sous_fr, sous_en):
+    y = H - M_H
+    r = 8.5 * mm
+    circle(c, M_G + r, y - r, r, fill=ACC)
+    text(c, M_G + r, y - r - 2.3 * mm, f"S{sp['S']}", "Baloo2-ExtraBold",
+         13, BLANC, align="c")
+    tx = M_G + 2 * r + 5 * mm
+    text(c, tx, y - 7.2 * mm, sous_fr, "Baloo2-ExtraBold", 18, INK)
+    text(c, tx, y - 12.4 * mm, sous_en, "Nunito-Bold", 10.5, OAK_DARK)
+    x1 = W - M_D
+    label = "Manuel · Teacher's Guide"
+    lw_ = tw(label, "Nunito-Bold", 9) + 8 * mm
+    etiquette(c, x1 - lw_, y - 9.4 * mm, lw_, 6.4 * mm, label, OAK,
+              couleur_texte=BLANC, taille=9)
+    line(c, M_G, y - 16.4 * mm, x1, y - 16.4 * mm, LINE, 0.8)
+    return y - 18.5 * mm
+
+def pied_manuel(c):
+    yb = M_B - 6 * mm
+    line(c, M_G, yb + 6 * mm, W - M_D, yb + 6 * mm, LINE, 0.7)
+    text(c, (M_G + W - M_D) / 2, yb,
+         "Abacus · Manuel de l'enseignant · CE2 — AICB · Oak International "
+         "School", "Nunito", 8.2, MUTED, align="c")
+
+def croix(c, x, y, s=3.2 * mm):
+    line(c, x, y, x + s, y + s, RED, 1.5)
+    line(c, x, y + s, x + s, y, RED, 1.5)
+
+def cle(sp):
+    """Corrigé complet : 3 lignes vérifiées."""
+    S = sp["S"]
+    if S == 1:
+        b = " · ".join(str(v) for v in sp["b1"])
+        p1 = " ; ".join(f"{lbl}{v}" for lbl, v in sp["p1"]["rows"])
+    elif S == 2:
+        b = " · ".join(str(a) for _, _, a in sp["b_amis"])
+        f0, f1_ = sp["p1"]["beads"]
+        p1 = f"{f0}+{f1_}={f0 + f1_}"
+    elif S == 3:
+        b = " · ".join(str(v) for _, _, v in sp["b_groupes"])
+        nb, g1, g2, _c = sp["p1"]["boxes"]
+        p1 = f"{nb}×{g1}={nb * g1} ; {nb}×{g2}={nb * g2}"
+    elif S == 4:
+        b = " · ".join(str(v) for _, _, _, v in sp["b_minis"])
+        nb, g1, g2, _c = sp["p1"]["boxes"]
+        p1 = f"{nb}×{g1}={nb * g1} ; {nb}×{g2}={nb * g2}"
+    elif S == 5:
+        b = " · ".join(str(v) for _, _, v in sp["b_mixte"])
+        nb, g1, g2, _c = sp["p1"]["boxes"]
+        p1 = f"{nb}×{g1}={nb * g1} ; {nb}×{g2}={nb * g2}"
+    else:
+        b = " · ".join(str(int(a) * int(c)) for a, c in sp["b"])
+        nb, g1, g2 = sp["p1"]
+        p1 = f"{nb}×{g1}={nb * g1} ; {nb}×{g2}={nb * g2}"
+    c_ans = " · ".join(str(v) for v in sp["ans_c"])
+    d_ans = " · ".join(str(v) for _, _, v in dictee_items(sp))
+    e_ans = " · ".join(str(p[4]) for p in sp["problemes"])
+    defi = sp["defi"][3] if S <= 5 else sp["defi_ans"]
+    hw = " ".join(str(v) for _, v in sp["hw"])
+    hpb = sp["h_pb"][3]
+    cor1 = f"B : {b}  ·  C : {c_ans}  ·  D : {d_ans}"
+    cor2 = (f"E : {p1} · {e_ans}  ·  Défi : {defi}  ·  Devoirs : {hw} "
+            f"et {hpb}")
+    if sp.get("f") is None:
+        if S <= 5:
+            ev = " · ".join(str(v) for _, v in sp["eval"])
+            cor3 = f"Éval /8 : {ev} (1 pt/item)  ·  {phases(S)[-1][0] and ''}"
+            cor3 = f"Éval /8 : {ev} (1 pt/item)  ·  Oral : {oral_line(S)}"
+        else:
+            ev = " · ".join(str(v) for _, v in sp["eval"])
+            cor3 = f"Éval /8 : {ev} (1 pt/item)  ·  Oral : {oral_line(S)}"
+    else:
+        cor3 = f"Oral : {oral_line(S)}"
+    return cor1, cor2, cor3
+
+def oral_line(S):
+    return {
+        1: "montre 47 → 47 ; perle du ciel → 5 ; lis 50 → 5 dizaines",
+        2: "l'ami de 8 → 2 ; 6+4 → 10 (dizaine pleine) ; 4+1 → 5",
+        3: "3 × 4 → 3 groupes de 4 ; montre 12 au boulier",
+        4: "2 × 8 → 8 + 8 = 16 ; trouve les groupes avant de multiplier",
+        5: "5 × 3 → 5 + 5 + 5 = 15 ; 2 + 2 + 2 → 3 × 2",
+        14: "12 × 3 → pose 30, ajoute 6 = 36 ; vérifie au boulier",
+        15: "23 × 4 → pose 80, +12 (8 unités, +1 dizaine) = 92",
+        16: "décompose, chaque produit à sa place ; vise 8/8",
+    }[S]
+
+OBJECTIFS = {
+    1: ("Every pupil reads and shows 2-digit numbers on the soroban, "
+        "tens first, then uses them in word problems.",
+        "L'élève lit et montre des nombres à 2 chiffres au soroban, "
+        "dizaines d'abord, puis les utilise dans des problèmes."),
+    2: ("Every pupil masters friends of 5 and 10 and trades a full rod "
+        "for a ten (−friend +10).",
+        "L'élève maîtrise les amis de 5 et 10 et échange une tige pleine "
+        "contre une dizaine (−ami +10)."),
+    3: ("Every pupil reads n × m as n equal groups of m and shows it on "
+        "the abacus by repeated addition.",
+        "L'élève lit n × m comme n groupes égaux de m et le montre au "
+        "boulier par addition répétée."),
+    4: ("Every pupil finds equal groups inside a story, multiplies, and "
+        "handles two-step problems.",
+        "L'élève trouve les groupes égaux dans une histoire, multiplie, "
+        "et traite les problèmes à deux étapes."),
+    5: ("Every pupil completes additions and multiplications mixed, "
+        "including missing factors, then takes the scored check-up.",
+        "L'élève complète additions et multiplications mixtes, facteurs "
+        "manquants inclus, puis passe l'évaluation notée."),
+    14: ("Every pupil works 2-digit × 1-digit in columns, tens product "
+         "first, ones product added in its place.",
+         "L'élève pose 2 chiffres × 1 chiffre, dizaines d'abord, produit "
+         "des unités ajouté à sa place."),
+    15: ("Every pupil handles carrying without written carries (UCMAS "
+         "direct +1 ten) and zeros, then checks on the abacus.",
+         "L'élève traite la retenue sans marque écrite (UCMAS : +1 "
+         "dizaine direct) et les zéros, puis vérifie au boulier."),
+    16: ("Every pupil runs the full written-multiplication routine "
+         "without error and takes the scored assessment /8.",
+         "L'élève applique la routine complète de la posée sans erreur "
+         "et passe l'évaluation notée /8."),
+}
+
+# ------------------------------------------------------------------ page 1
+def page_vue(c, sp):
+    S = sp["S"]
+    rect(c, 0, 0, W, H, fill=PAPER)
+    rect(c, 0, H - 2.2 * mm, W, 2.2 * mm, fill=ACC)
+    x0, x1 = M_G, W - M_D
+    largeur = x1 - x0
+    y = entete_manuel(c, sp, f"Guide — {sp['titre'][0]}",
+                      f"Teacher's Guide — {sp['titre'][1]}")
+
+    # ---------------- O · Objectif
+    y = bande_bloc(c, x0, y, largeur, "O", "Objectif de la séance",
+                   "Learning objective", ACC)
+    y -= 1.5 * mm
+    y = consigne(c, x0, y, OBJECTIFS[S][0], OBJECTIFS[S][1], largeur,
+                 taille=10.5)
+    y -= 1.8 * mm
+    text(c, x0, y, "Matériel · Materials :", "Nunito-Bold", 9.5, INK_SOFT)
+    chips = ["Boulier 1:4 par élève", "Tableau", "Cartes-numéros",
+             "Images de groupes"]
+    cxp = x0 + 30 * mm
+    for ch in chips:
+        cwp = tw(ch, "Nunito", 8.5) + 5 * mm
+        if cxp + cwp > x1:
+            break
+        rrect(c, cxp, y - 2.2 * mm, cwp, 5.6 * mm, 2.8 * mm, fill=ACC_P)
+        text(c, cxp + cwp / 2, y - 0.3 * mm, ch, "Nunito", 8.5, INK,
+             align="c")
+        cxp += cwp + 2.5 * mm
+    y -= 7.2 * mm
+
+    # ---------------- G · Le geste du boulier
+    y = bande_bloc(c, x0, y, largeur, "G", "Le geste du boulier",
+                   "The abacus gesture — teacher demonstration", ACC)
+    y -= 1.5 * mm
+    g = GESTE[S]
+    n = len(g["vals"])
+    sb_w, sb_h = (36 * mm if n == 3 else 44 * mm), 13.5 * mm
+    gapx = (largeur - n * sb_w) / (n - 1)
+    y_sor = y - sb_h
+    for i, (v, lab) in enumerate(g["vals"]):
+        sx = x0 + i * (sb_w + gapx)
+        dessiner_soroban(c, sx, y_sor, sb_w, sb_h, 3, nombre=v, fleches=True)
+        text(c, sx + sb_w / 2, y_sor - 3.8 * mm, lab, "Nunito-Bold", 10,
+             INK, align="c")
+        if i > 0 and g["chips"]:
+            ax = sx - gapx / 2
+            chip_formule(c, ax, y_sor + sb_h / 2, g["chips"][i - 1], ACC)
+    y = y_sor - 6.6 * mm
+    text(c, x0, y, g["l1"], "Nunito-Bold", 9.5, INK)
+    text(c, x0, y - 3.9 * mm, g["l2"], "Nunito", 8.8, OAK_DARK)
+    text(c, x0, y - 7.8 * mm, g["l3"], "Nunito-SemiBold", 9.2, INK_SOFT)
+    y -= 11.2 * mm
+
+    # ---------------- P · Déroulement de 45 minutes
+    y = bande_bloc(c, x0, y, largeur, "P", "Déroulement de 45 minutes",
+                   "45-minute lesson plan — exact bead moves per block", ACC)
+    y -= 1.5 * mm
+    row_h = 11 * mm
+    ph_list = phases(S)
+    assert sum(p[3] for p in ph_list) == 45
+    for i, (lettre, nom, minute, _m, desc, perles) in enumerate(ph_list):
+        ry = y - 2 * mm - i * row_h
+        if i % 2 == 0:
+            rect(c, x0, ry - row_h + 3.2 * mm, largeur, row_h - 1.2 * mm,
+                 fill=ACC_P)
+        num_item(c, x0 + 1.5 * mm, ry - 5.6 * mm, lettre, ACC, r=2.9 * mm)
+        text(c, x0 + 10 * mm, ry - 2.9 * mm, nom, "Nunito-Bold", 10, INK)
+        mw = tw(minute, "Nunito-Bold", 9) + 6 * mm
+        rrect(c, x1 - mw - 2 * mm, ry - 5 * mm, mw, 5.2 * mm, 2.6 * mm,
+              fill=BLANC, stroke=ACC, lw=0.7)
+        text(c, x1 - 2 * mm - mw / 2, ry - 3.3 * mm, minute, "Nunito-Bold",
+             9, ACC, align="c")
+        text(c, x0 + 10 * mm, ry - 5.8 * mm, desc, "Nunito", 8.3, INK_SOFT)
+        text(c, x0 + 10 * mm, ry - 8.8 * mm, perles, "Nunito-SemiBold", 8.5,
+             OAK_DARK)
+    y = y - 2 * mm - len(ph_list) * row_h
+    pill = "Total : 45 min"
+    mw = tw(pill, "Nunito-Bold", 9.5) + 8 * mm
+    rrect(c, x0, y - 6.4 * mm, mw, 6 * mm, 3 * mm, fill=OAK)
+    text(c, x0 + mw / 2, y - 4.7 * mm, pill, "Nunito-Bold", 9.5, BLANC,
+         align="c")
+    y -= 8.6 * mm
+
+    # ---------------- X · Erreurs fréquentes
+    y = bande_bloc(c, x0, y, largeur, "X", "Erreurs fréquentes",
+                   "Common errors", ACC)
+    y -= 2 * mm
+    errs = erreurs(S)
+    for i, (fr_e, en_e, fix) in enumerate(errs):
+        yy = y - 5.0 * mm - i * 9.6 * mm
+        croix(c, x0 + 0.5 * mm, yy - 0.4 * mm)
+        text(c, x0 + 7 * mm, yy, fr_e, "Nunito-Bold", 9.5, INK)
+        text(c, x0 + 7 * mm, yy - 3.2 * mm, en_e, "Nunito", 8, MUTED)
+        text(c, x0 + 7 * mm, yy - 6.1 * mm, f"Remède · Fix : {fix}",
+             "Nunito", 8.5, OAK_DARK)
+    y = y - 5.0 * mm - len(errs) * 9.6 * mm
+    pied_manuel(c)
+    assert y > 16 * mm, f"manuel S{S} p1 : contenu trop bas ({y/mm:.1f} mm)"
+    c.showPage()
+
+# ------------------------------------------------------------------ page 2
+def page_miroir(c, sp):
+    S = sp["S"]
+    pg, pd = PAGES[MODULES[S]]
+    rect(c, 0, 0, W, H, fill=PAPER)
+    rect(c, 0, H - 2.2 * mm, W, 2.2 * mm, fill=ACC)
+    x0, x1 = M_G, W - M_D
+    largeur = x1 - x0
+    y = entete_manuel(c, sp, "Pages élève — réponses en rouge",
+                      "Pupil pages — answers in red")
+    red_pill = "Réponses en rouge · Answers in red"
+    pw = tw(red_pill, "Nunito-Bold", 8.5) + 8 * mm
+    rrect(c, x1 - pw, y - 2.5 * mm, pw, 5.6 * mm, 2.8 * mm, fill=RED)
+    text(c, x1 - pw / 2, y - 0.7 * mm, red_pill, "Nunito-Bold", 8.5, BLANC,
+         align="c")
+    y -= 5 * mm
+    carte_w = 88 * mm
+    carte_h = carte_w * H / W
+    gap = largeur - 2 * carte_w
+    y_carte = y - carte_h
+    for i, fn in enumerate([pg, pd]):
+        cx = x0 + i * (carte_w + gap)
+        rrect(c, cx - 0.8 * mm, y_carte - 0.8 * mm, carte_w + 1.6 * mm,
+              carte_h + 1.6 * mm, 2, fill=BLANC, stroke=LINE, lw=0.8)
+        c.saveState()
+        c.translate(cx, y_carte)
+        c.scale(carte_w / W, carte_w / W)
+        fn(c, sp, corrige=True)
+        c.restoreState()
+        cap = f"page {sp['pages'][i]}"
+        cw_ = tw(cap, "Nunito-Bold", 9) + 7 * mm
+        rrect(c, cx + carte_w / 2 - cw_ / 2, y_carte - 6.2 * mm, cw_, 5 * mm,
+              2.5 * mm, fill=ACC)
+        text(c, cx + carte_w / 2, y_carte - 4.5 * mm, cap, "Nunito-Bold",
+             9, BLANC, align="c")
+    y = y_carte - 10.5 * mm
+
+    # ---------------- texte de la dictée
+    y = bande_bloc(c, x0, y, largeur, "D", "Texte de la dictée",
+                   "Dictation script — read each item twice, 20 s per item",
+                   ACC)
+    y -= 1.8 * mm
+    intro_fr = ("« Sortez votre boulier. Écoutez le calcul, montrez-le, "
+                "écrivez la réponse, puis refaites-le dans la tête. »")
+    y = consigne(c, x0, y,
+                 "Take out your abacus. Listen, show it, write it, redo it "
+                 "in your head.", intro_fr, largeur, taille=9.5)
+    y -= 1.5 * mm
+    items = dictee_items(sp)
+    for i, (fr_d, en_d, val) in enumerate(items):
+        yy = y - 6.0 * mm - i * 7.6 * mm
+        if i % 2 == 0:
+            rect(c, x0, yy - 3.2 * mm, largeur, 7.4 * mm, fill=ACC_P)
+        num_item(c, x0 + 1.5 * mm, yy - 2.0 * mm, str(i + 1), ACC, r=2.7 * mm)
+        text(c, x0 + 10 * mm, yy, f"« {fr_d} »", "Nunito-Bold", 10.5, INK)
+        text(c, x0 + 10 * mm + tw(f"« {fr_d} »", "Nunito-Bold", 10.5) + 3 * mm,
+             yy, en_d, "Nunito", 9.5, MUTED)
+        fleche_droite(c, x1 - 17.5 * mm, yy - 0.9 * mm, 4.5 * mm, 2.2 * mm,
+                      ACC, 1.0)
+        rep_w = 12 * mm
+        boite_reponse(c, x1 - rep_w, yy - 2.2 * mm, rep_w, 6.8 * mm)
+        text(c, x1 - rep_w / 2, yy + 0.2 * mm, str(val), "Nunito-ExtraBold",
+             11, RED, align="c")
+    y = y - 6.0 * mm - len(items) * 7.6 * mm - 2 * mm
+
+    # ---------------- corrigé complet pleine taille
+    h_cor = 21 * mm
+    rrect(c, x0, y - h_cor, largeur, h_cor, 2.5, fill=PAPER_2, stroke=LINE,
+          lw=0.7)
+    text(c, x0 + 4 * mm, y - 5.0 * mm, "Corrigé · Answer key", "Baloo2-Bold",
+         10, INK)
+    cor1, cor2, cor3 = cle(sp)
+    text(c, x0 + 4 * mm, y - 9.6 * mm, cor1, "Nunito", 9, INK_SOFT)
+    text(c, x0 + 4 * mm, y - 13.6 * mm, cor2, "Nunito", 9, INK_SOFT)
+    text(c, x0 + 4 * mm, y - 17.6 * mm, cor3, "Nunito", 9, OAK_DARK)
+    assert tw(cor1, "Nunito", 9) < largeur - 8 * mm, cor1
+    assert tw(cor2, "Nunito", 9) < largeur - 8 * mm, cor2
+    assert tw(cor3, "Nunito", 9) < largeur - 8 * mm, cor3
+    y -= h_cor + 2.5 * mm
+
+    # ---------------- références
+    h_ref = 14.5 * mm
+    rrect(c, x0, y - h_ref, largeur, h_ref, 2.5, fill=PAPER_2, stroke=LINE,
+          lw=0.7)
+    text(c, x0 + 4 * mm, y - 5.0 * mm, "Références · References",
+         "Baloo2-Bold", 10, INK)
+    text(c, x0 + 4 * mm, y - 9.6 * mm,
+         "FR (provisoire) : cycle 2, arrêté du 22 octobre 2024 (BO n°41 du "
+         "31 octobre 2024) — en attente du programme béninois.",
+         "Nunito", 8.8, INK_SOFT)
+    text(c, x0 + 4 * mm, y - 13.4 * mm,
+         f"EN : NCERT Class 4, Maths Mela (NCF-SE 2023) — {REF_EN[S]}",
+         "Nunito", 8.8, INK_SOFT)
+    y -= h_ref + 2 * mm
+    pied_manuel(c)
+    assert y > 16 * mm, f"manuel S{S} p2 : contenu trop bas ({y/mm:.1f} mm)"
+    c.showPage()
+
+# ------------------------------------------------------------------ génération
+def generer_manuel(sp):
+    S = sp["S"]
+    ph = phases(S)
+    assert sum(p[3] for p in ph) == 45
+    path = os.path.join(OUT, f"CE2_S{S:02d}_manuel.pdf")
+    c = canvas.Canvas(path, pagesize=(W, H))
+    c.setTitle(f"AICB · CE2 · Manuel S{S} — {sp['titre'][0]} "
+               "(guide + pages corrigées)")
+    c.setAuthor("Abacus International Center of Benin")
+    page_vue(c, sp)
+    page_miroir(c, sp)
+    c.save()
+    print("->", os.path.basename(path))
+
+def main():
+    for S in (1, 2, 3, 4, 5, 14, 15, 16):
+        generer_manuel(SEANCES[S])
+
+if __name__ == "__main__":
+    main()
