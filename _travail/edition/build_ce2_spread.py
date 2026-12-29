@@ -37,7 +37,23 @@ MENTAL = ["4 × 3", "4 × 5", "5 × 4", "4 × 7", "4 × 9", "10 − 4"]
 ANS_C = [12, 20, 20, 28, 36, 6]
 DICTEE = ["4 × 4", "4 × 6", "7 × 4", "4 × 8"]
 ANS_D = [16, 24, 28, 32]
-ANS_E = [24, 32]                            # 4 × 6 et 4 × 8
+ANS_E = [24, 32]                            # 4 × 6 et 4 × 8 (groupes égaux)
+# Problèmes variés : (type, FR, EN, unité, réponse)
+PROBLEMES = [
+    ("Comparaison",
+     "Le collier de Mimi a 9 perles. Celui d'Aïcha a 4 fois plus de perles.",
+     "Mimi's necklace has 9 beads. Aïcha's has 4 times more beads.",
+     "perles", 36),
+    ("Monnaie",
+     "Une gomme coûte 7 FCFA. Yao achète 4 gommes. Combien paie-t-il ?",
+     "An eraser costs 7 FCFA. Yao buys 4 erasers. How much does he pay?",
+     "FCFA", 28),
+    ("Deux étapes",
+     "Il y a 3 bouliers dans chacune des 4 cases. On ajoute 2 bouliers du maître.",
+     "There are 3 abacuses in each of 4 boxes. Then 2 more are added.",
+     "bouliers", 14),
+]
+ANS_E2 = [p[4] for p in PROBLEMES]
 ANS_DEFI = 7                                # 4 × □ = 28
 # --- vérification de chaque calcul ---
 for _i, _v in enumerate(ANS_SUITE):
@@ -59,6 +75,7 @@ for _lbl, _v in zip(DICTEE, ANS_D):
     _a, _b = _lbl.split("×")
     assert int(_a.strip()) * int(_b.strip()) == _v, _lbl
 assert ANS_E == [4 * 6, 4 * 8] and ANS_DEFI * 4 == 28
+assert ANS_E2 == [9 * 4, 7 * 4, 3 * 4 + 2]
 # ------------------------------------------------------------------ fin corrigés
 
 def rep(c, x, y, s, size=10, align="c"):
@@ -257,7 +274,7 @@ def page_droite(c, corrige=False):
     y -= 2 * mm
     col_w = largeur / 4
     sb_w3 = 30 * mm
-    sb_h3 = 20 * mm
+    sb_h3 = 17 * mm
     y_sor3 = y - sb_h3
     for i, d in enumerate(DICTEE):
         cx = x0 + i * col_w
@@ -266,24 +283,37 @@ def page_droite(c, corrige=False):
                          couleur_active=ACC)
         text(c, cx + col_w / 2, y_sor3 - 4.2 * mm, d, "Nunito-Bold", 12, INK,
              align="c")
-        boite_reponse_centree(c, cx + col_w / 2, y_sor3 - 15 * mm, 12 * mm, 8.5 * mm)
+        boite_reponse_centree(c, cx + col_w / 2, y_sor3 - 14 * mm, 12 * mm, 8.5 * mm)
         if corrige:
-            rep(c, cx + col_w / 2, y_sor3 - 12.6 * mm, str(ANS_D[i]), 10.5)
-    y = y_sor3 - 25 * mm
+            rep(c, cx + col_w / 2, y_sor3 - 11.6 * mm, str(ANS_D[i]), 10.5)
+    y = y_sor3 - 22 * mm
 
-    # ---------------- Bloc E · Je résous
-    y = bande_bloc(c, x0, y, largeur, "E", "Je résous", "Solve — word problem", ACC)
+    # ---------------- Bloc E · Je résous (4 problèmes variés)
+    y = bande_bloc(c, x0, y, largeur, "E", "Je résous", "Solve — word problems",
+                   ACC)
     y -= 2 * mm
     y = consigne(c, x0, y,
-                 "Each basket holds 4 mangoes. How many mangoes in 6 baskets? "
-                 "Draw, then write the sentence.",
-                 "Chaque panier contient 4 mangues. Combien de mangues dans "
-                 "6 paniers ? Dessine, puis écris la phrase.", largeur,
-                 taille=11.5)
-    y -= 2.5 * mm
-    # 6 paniers de 4 mangues
+                 "Read each problem. Show it on the abacus or draw, then write "
+                 "the answer.",
+                 "Lis chaque problème. Montre-le au boulier ou dessine, puis "
+                 "écris la réponse.", largeur, taille=11)
+    y -= 1.5 * mm
+    # --- Problème 1 · Groupes égaux (paniers de mangues, avec dessin)
+    ch1 = "Problème 1 · Groupes égaux"
+    cw1 = tw(ch1, "Nunito-Bold", 8) + 5 * mm
+    rrect(c, x0, y - 7.6 * mm, cw1, 4.8 * mm, 2.4 * mm, fill=ACC_P)
+    text(c, x0 + cw1 / 2, y - 6.2 * mm, ch1, "Nunito-Bold", 8, OAK_DARK,
+         align="c")
+    qx = x0 + cw1 + 3 * mm
+    text(c, qx, y - 3.4 * mm,
+         "Each basket holds 4 mangoes. How many in 6 baskets? in 8 baskets?",
+         "Nunito", 9, INK_SOFT)
+    text(c, qx, y - 7.0 * mm,
+         "Chaque panier contient 4 mangues. Combien dans 6 paniers ? "
+         "dans 8 paniers ?", "Nunito-Bold", 9, INK)
+    y -= 10.5 * mm
     pw = (largeur - 5 * 6 * mm) / 6
-    ph = 15 * mm
+    ph = 12 * mm
     y_p = y - ph
     for i in range(6):
         px = x0 + i * (pw + 6 * mm)
@@ -291,36 +321,55 @@ def page_droite(c, corrige=False):
         for j in range(4):
             circle(c, px + pw * (0.22 + j * 0.19), y_p + ph * 0.74, pw * 0.085,
                    fill=HexColor("#E2725B"))
-        text(c, px + pw / 2, y_p - 4.4 * mm, "4 mangues", "Nunito", 8.2, MUTED,
+        text(c, px + pw / 2, y_p - 4.0 * mm, "4 mangues", "Nunito", 8, MUTED,
              align="c")
-    y = y_p - 13 * mm
-    # phrase à compléter
-    text(c, x0, y, "4 × 6 =", "Nunito-Bold", 14, INK)
-    bxr = x0 + tw("4 × 6 =", "Nunito-Bold", 14) + 4 * mm
-    boite_reponse(c, bxr, y - 2 * mm, 14 * mm, 9 * mm)
-    if corrige:
-        rep(c, bxr + 7 * mm, y + 0.8 * mm, str(ANS_E[0]), 11)
-    text(c, bxr + 18 * mm, y, "mangues · mangoes", "Nunito", 11, OAK_DARK)
-    y -= 7.5 * mm
-    y = consigne(c, x0, y,
-                 "Now 8 baskets — how many mangoes?",
-                 "Et maintenant 8 paniers — combien de mangues ?", largeur,
-                 taille=11)
-    y -= 5.5 * mm
-    text(c, x0, y, "4 × 8 =", "Nunito-Bold", 14, INK)
-    bxr = x0 + tw("4 × 8 =", "Nunito-Bold", 14) + 4 * mm
-    boite_reponse(c, bxr, y - 2 * mm, 14 * mm, 9 * mm)
-    if corrige:
-        rep(c, bxr + 7 * mm, y + 0.8 * mm, str(ANS_E[1]), 11)
-    text(c, bxr + 18 * mm, y, "mangues · mangoes", "Nunito", 11, OAK_DARK)
-    y -= 7 * mm
+    y = y_p - 10.5 * mm
+    # les deux phrases à compléter sur une seule rangée
+    yy = y
+    bx = x0 + 2 * mm
+    for k, (lbl, valeur) in enumerate(zip(["4 × 6 =", "4 × 8 ="], ANS_E)):
+        text(c, bx, yy, lbl, "Nunito-Bold", 12.5, INK)
+        bxr = bx + tw(lbl, "Nunito-Bold", 12.5) + 3 * mm
+        boite_reponse(c, bxr, yy - 1.6 * mm, 13 * mm, 8.5 * mm)
+        if corrige:
+            rep(c, bxr + 6.5 * mm, yy + 0.7 * mm, str(valeur), 10)
+        bx = bxr + 16.5 * mm + tw("mangues", "Nunito", 9.5) + 7 * mm
+        text(c, bxr + 16.5 * mm, yy, "mangues", "Nunito", 9.5, MUTED)
+    y = yy - 9 * mm
+    # --- Problèmes 2 à 4 : comparaison, monnaie, deux étapes
+    for k, (chip, fr_p, en_p, unite, valeur) in enumerate(PROBLEMES):
+        zone_txt = largeur - 34 * mm
+        lignes = wrap(fr_p, "Nunito-Bold", 10, zone_txt)
+        lh = 4.4 * mm
+        y_fr0 = y - 3.8 * mm
+        num_item(c, x0, y_fr0 + 0.5 * mm, str(k + 2), ACC, r=2.7 * mm)
+        for i, ln in enumerate(lignes):
+            text(c, x0 + 9 * mm, y_fr0 - i * lh, ln, "Nunito-Bold", 10, INK)
+        y_en = y_fr0 - (len(lignes) - 1) * lh - 4.8 * mm
+        text(c, x0 + 9 * mm, y_en, en_p, "Nunito", 8.5, OAK_DARK)
+        # chip du type, à droite de la ligne EN
+        chw = tw(chip, "Nunito-Bold", 8) + 5 * mm
+        chx = x0 + 9 * mm + tw(en_p, "Nunito", 8.5) + 3 * mm
+        rrect(c, chx, y_en - 1.6 * mm, chw, 4.8 * mm, 2.4 * mm, fill=ACC_P)
+        text(c, chx + chw / 2, y_en - 0.2 * mm, chip, "Nunito-Bold", 8,
+             OAK_DARK, align="c")
+        # boîte réponse + unité, centrées sur le bloc
+        centre = (y - 1.5 * mm + y_en) / 2
+        boite_reponse(c, x1 - 13 * mm, centre - 4 * mm + 1.5 * mm, 13 * mm,
+                      8 * mm)
+        if corrige:
+            rep(c, x1 - 6.5 * mm, centre - 4 * mm + 1.5 * mm + 1.9 * mm,
+                str(valeur), 9.5)
+        text(c, x1 - 15.5 * mm, centre - 1.5 * mm, unite, "Nunito", 9, MUTED,
+             align="r")
+        y = y_en - 4.6 * mm
 
     # ---------------- Défi
-    rrect(c, x0, y - 9.5 * mm, largeur, 9.5 * mm, 2, fill=HexColor("#FFF7E6"),
+    rrect(c, x0, y - 9 * mm, largeur, 9 * mm, 2, fill=HexColor("#FFF7E6"),
           stroke=GOLD, lw=0.8)
-    etoile(c, x0 + 6 * mm, y - 4.75 * mm, 3.0 * mm, fill=GOLD)
+    etoile(c, x0 + 6 * mm, y - 4.5 * mm, 3.0 * mm, fill=GOLD)
     label = "Défi · Challenge"
-    text(c, x0 + 12 * mm, y - 6.4 * mm, label, "Baloo2-Bold", 10.5,
+    text(c, x0 + 12 * mm, y - 6.2 * mm, label, "Baloo2-Bold", 10.5,
          HexColor("#8A5A16"))
     dtx = x0 + 12 * mm + tw(label, "Baloo2-Bold", 10.5) + 5 * mm
     text(c, dtx, y - 6.4 * mm, "4 ×", "Nunito-Bold", 13, INK)
@@ -333,7 +382,7 @@ def page_droite(c, corrige=False):
     text(c, tx2, y - 6.4 * mm, "= 28", "Nunito-Bold", 13, INK)
     text(c, tx2 + tw("= 28", "Nunito-Bold", 13) + 4 * mm, y - 6.2 * mm,
          "Quel nombre manque ? · Which number is missing?", "Nunito", 10, OAK_DARK)
-    y -= 13 * mm
+    y -= 12 * mm
 
     # ---------------- Bloc F · Je fais le point
     y = bande_bloc(c, x0, y, largeur, "F", "Je fais le point",
@@ -345,11 +394,11 @@ def page_droite(c, corrige=False):
         ("Je résous un problème avec la table de 4.", "I can solve a problem using the 4s."),
     ]
     for i, (fr_s, en_s) in enumerate(items):
-        yy = y - 8.5 * mm - i * 10 * mm
+        yy = y - 8 * mm - i * 9 * mm
         case_cocher(c, x0, yy - 1.2 * mm)
         text(c, x0 + 8 * mm, yy, fr_s, "Nunito-Bold", 12, INK)
         text(c, x0 + 8 * mm, yy - 4.6 * mm, en_s, "Nunito", 9.5, OAK_DARK)
-    y = y - 2 * 10 * mm - 8.5 * mm - 7 * mm
+    y = y - 2 * 9 * mm - 8 * mm - 6 * mm
     # autographie
     ligne_points(c, x0, y, 60 * mm, couleur=ACC)
     text(c, x0 + 64 * mm, y, "Ma signature · My signature",
