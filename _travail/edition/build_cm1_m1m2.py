@@ -953,7 +953,8 @@ def e_block(c, sp, corrige, x0, x1, y):
         if "rows" in p1:
             rows = p1["rows"]
             for _lbl, _v in rows:
-                assert eval(_lbl.replace("×", "*").replace("=", "")
+                assert eval(_lbl.replace("×", "*").replace("÷", "/")
+                            .replace("\u2212", "-").replace("=", "")
                             .replace(" ", "").strip()) == _v, _lbl
         else:
             rows = [(f"{fmt(nb)} × {g1} =", nb * g1),

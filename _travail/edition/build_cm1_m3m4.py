@@ -801,12 +801,12 @@ def d_block(c, sp, corrige, x0, x1, y):
     y = bande_bloc(c, x0, y, largeur, "D", "J'écoute",
                    "Listen — abacus dictation", ACC)
     y -= 0.8 * mm
-    y = consigne(c, x0, y,
-                 "Divide on your abacus: set it, × table, quotient left, "
-                 "subtract.",
-                 "Fais la division au boulier : pose, table de ×, quotient "
-                 "à gauche, soustrais.",
-                 largeur, taille=10.5)
+    d_en, d_fr = sp.get("d_consigne",
+                        ("Divide on your abacus: set it, × table, quotient "
+                         "left, subtract.",
+                         "Fais la division au boulier : pose, table de ×, "
+                         "quotient à gauche, soustrais."))
+    y = consigne(c, x0, y, d_en, d_fr, largeur, taille=10.5)
     y -= 1.0 * mm
     col_w = largeur / 4
     sb_w3, sb_h3 = 32 * mm, 12.8 * mm
