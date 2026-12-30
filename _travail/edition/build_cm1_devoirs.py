@@ -17,6 +17,7 @@ import build_cm1_m3m4 as m34
 import build_cm1_m5m6 as m56
 import build_cm1_m7m8 as m78
 import build_cm1_m9m10 as m9m10
+import build_cm1_m11 as m11
 from build_cm1_m1m2 import rep, fmt, W, H, ACC, ACC_P
 from reportlab.pdfgen import canvas
 from reportlab.lib.units import mm
@@ -30,7 +31,8 @@ SEANCES.update(m34.SEANCES)
 SEANCES.update(m56.SEANCES)
 SEANCES.update(m78.SEANCES)
 SEANCES.update(m9m10.SEANCES)
-assert sorted(SEANCES) == list(range(1, 30))
+SEANCES.update(m11.SEANCES)
+assert sorted(SEANCES) == list(range(1, 36))
 
 
 def _texte_avec_case(c, x, y, fr, taille, maxw, cw=6.5,
