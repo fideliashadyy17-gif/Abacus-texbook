@@ -98,8 +98,29 @@ def make_spec(S):
                     ("7 × 7", 49), ("6 × 9", 54), ("8 × 8", 64),
                     ("9 × 6", 54), ("7 × 8", 56), ("9 × 9", 81),
                     ("6 × 6", 36), ("8 × 7", 56), ("9 × 5", 45)]
-        sp["h_pb"] = ("6 paniers de 8 mangues. Combien ?",
-                      "6 baskets of 8 mangoes.", "mangues", 6 * 8)
+        sp["h_pb"] = [
+            ("Tables", "7 sacs de 8 billes. Combien de billes ?",
+             "7 bags of 8 marbles.", "billes", 56),
+            ("Monnaie", "9 tickets à 50 FCFA. Combien ?",
+             "9 tickets at 50 FCFA.", "FCFA", 450),
+            ("Deux étapes", "8 groupes de 6, puis 5 de plus. Combien ?",
+             "8 groups of 6, then 5 more.", "perles", 53),
+            ("Comparaison", "Fati a 3 fois les 7 cartes d'Ali.",
+             "3 times Ali's 7 cards.", "cartes", 21),
+            ("Facteur manquant", "□ × 6 = 54. Quel est le facteur ?",
+             "□ × 6 = 54. Find the factor.", "facteur", 9),
+            ("Partage", "20 craies en 4 boîtes égales : par boîte ?",
+             "20 chalks into 4 equal boxes.", "craies", 5),
+            ("Partage", "45 mangues en 9 paniers : par panier ?",
+             "45 mangoes into 9 baskets.", "mangues", 5),
+            ("Monnaie", "6 billets de 1 000 FCFA. Combien ?",
+             "6 notes of 1 000 FCFA.", "FCFA", 6000),
+            ("Deux étapes", "3 × 40, puis − 25. Combien ?",
+             "3 × 40, then take off 25.", "FCFA", 95),
+            ("Périmètre", "Un carré a un périmètre de 20 cm : côté ?",
+             "Square, perimeter 20 cm.", "cm", 5),
+        ]
+        assert 20 // 4 == 5 and 3 * 40 - 25 == 95 and 45 // 9 == 5
         sp["f"] = [("Je lis 2 037 au boulier.",
                     "I read 2 037 on the abacus."),
                    ("Je connais mes tables de 6 à 9.",
@@ -160,8 +181,29 @@ def make_spec(S):
                     ("6 + 5", 11), ("9 + 3", 12), ("8 + 6", 14),
                     ("13 − 9", 4), ("11 − 8", 3), ("14 − 6", 8),
                     ("12 − 7", 5), ("15 − 9", 6), ("16 − 8", 8)]
-        sp["h_pb"] = ("Yao a 14 billes et en perd 6.",
-                      "14 marbles, loses 6.", "billes", 14 - 6)
+        sp["h_pb"] = [
+            ("Complément", "Fati a 9 cartes, puis 4 cartes. Combien ?",
+             "9 cards, then 4 cards.", "cartes", 13),
+            ("Monnaie", "Yao a 15 FCFA et dépense 8 FCFA.",
+             "Yao has 15 FCFA, spends 8 FCFA.", "FCFA", 7),
+            ("Deux étapes", "7 + 8, puis − 5. Combien ?",
+             "7 + 8, then take off 5.", "perles", 10),
+            ("Complément", "14 cartes ; combien pour en avoir 20 ?",
+             "14 cards; how many to make 20?", "cartes", 6),
+            ("Monnaie", "Achète à 9 FCFA et 5 FCFA. Total ?",
+             "Buy at 9 FCFA and 5 FCFA. Total?", "FCFA", 14),
+            ("Partage", "18 billes en 2 sacs égaux : par sac ?",
+             "18 marbles into 2 equal bags.", "billes", 9),
+            ("Complément", "11 perles ; combien pour en avoir 20 ?",
+             "11 beads; how many to make 20?", "perles", 9),
+            ("Deux étapes", "13 − 9, puis + 6. Combien ?",
+             "13 − 9, then add 6.", "cartes", 10),
+            ("Manquant", "□ + 4 = 13. Quel est le nombre ?",
+             "□ + 4 = 13. Find the number.", "nombre", 9),
+            ("Monnaie", "20 FCFA − 12 FCFA. Reste ?",
+             "20 FCFA − 12 FCFA. Left?", "FCFA", 8),
+        ]
+        assert 20 - 14 == 6 and 13 - 9 + 6 == 10 and 9 + 4 == 13
         sp["f"] = None
         sp["f_tag"] = "Compléments et révisions · 1 pt each"
         sp["eval"] = [("9 + 4", 13), ("8 + 3", 11), ("13 − 9", 4),
@@ -224,8 +266,29 @@ def make_spec(S):
                     ("7 000 + 300", 7300), ("2 000 + 400", 2400),
                     ("6 000 + 800", 6800), ("9 000 + 100", 9100),
                     ("5 000 + 500", 5500), ("80 000 + 1 000", 81000)]
-        sp["h_pb"] = ("Une caisse de 10 000 et 5 caisses de 100.",
-                      "One box of 10 000, five of 100.", "feuilles", 10500)
+        sp["h_pb"] = [
+            ("Grands nombres", "5 dizaines de milliers : quel nombre ?",
+             "5 ten-thousands: which number?", "nombre", 50000),
+            ("Monnaie", "2 billets de 10 000 FCFA. Combien ?",
+             "2 notes of 10 000 FCFA.", "FCFA", 20000),
+            ("Deux étapes", "3 × 10 000, puis − 5 000. Combien ?",
+             "3 × 10 000, then take off 5 000.", "feuilles", 25000),
+            ("Décomposition", "20 000 + 4 000 + 60 : quel nombre ?",
+             "20 000 + 4 000 + 60: which number?", "nombre", 24060),
+            ("Monnaie", "1 billet de 10 000 et 3 de 1 000.",
+             "1 note of 10 000 and 3 of 1 000.", "FCFA", 13000),
+            ("Grands nombres", "7 milliers et 90 : quel nombre ?",
+             "7 thousands and 90: which number?", "nombre", 7090),
+            ("Deux étapes", "45 000 + 500, puis − 300. Combien ?",
+             "45 000 + 500, then take off 300.", "craies", 45200),
+            ("Tables", "7 sacs de 8 billes. Combien ?",
+             "7 bags of 8 marbles.", "billes", 56),
+            ("Partage", "24 craies en 4 boîtes égales : par boîte ?",
+             "24 chalks into 4 equal boxes.", "craies", 6),
+            ("Grands nombres", "10 000 + 2 000 + 300 : quel nombre ?",
+             "10 000 + 2 000 + 300: which number?", "nombre", 12300),
+        ]
+        assert 3 * 10000 - 5000 == 25000 and 45500 - 300 == 45200
         sp["f"] = [("Je lis 45 230 au boulier.",
                     "I read 45 230 on the abacus."),
                    ("Je sais combien vaut la 5e tige.",
@@ -298,8 +361,29 @@ def make_spec(S):
                     ("70 000 + 500", 70500), ("10 000 + 230", 10230),
                     ("4 000 + 60", 4060), ("45 000 + 200", 45200),
                     ("6 000 + 800", 6800), ("90 000 + 1 000", 91000)]
-        sp["h_pb"] = ("2 billets de 10 000 et 4 de 500.",
-                      "2 notes of 10 000 and 4 of 500.", "FCFA", 22000)
+        sp["h_pb"] = [
+            ("Décomposition", "20 000 + 4 000 + 60 : quel nombre ?",
+             "20 000 + 4 000 + 60: which number?", "nombre", 24060),
+            ("Monnaie", "1 billet de 10 000 et 3 de 1 000.",
+             "1 note of 10 000 and 3 of 1 000.", "FCFA", 13000),
+            ("Deux étapes", "45 000 + 500, puis − 300. Combien ?",
+             "45 000 + 500, then take off 300.", "craies", 45200),
+            ("Décomposition", "60 000 + 340 : quel nombre ?",
+             "60 000 + 340: which number?", "nombre", 60340),
+            ("Monnaie", "4 billets de 5 000 FCFA. Combien ?",
+             "4 notes of 5 000 FCFA.", "FCFA", 20000),
+            ("Décomposition", "9 000 + 800 + 7 : quel nombre ?",
+             "9 000 + 800 + 7: which number?", "nombre", 9807),
+            ("Deux étapes", "30 000 + 4 000, puis − 2 000. Combien ?",
+             "30 000 + 4 000, then take off 2 000.", "feuilles", 32000),
+            ("Grands nombres", "7 milliers, 5 centaines, 2 dizaines ?",
+             "7 thousands, 5 hundreds, 2 tens?", "nombre", 7520),
+            ("Partage", "36 craies en 4 boîtes égales : par boîte ?",
+             "36 chalks into 4 equal boxes.", "craies", 9),
+            ("Monnaie", "2 billets de 10 000 et 4 de 500.",
+             "2 notes of 10 000 and 4 of 500.", "FCFA", 22000),
+        ]
+        assert 30000 + 4000 - 2000 == 32000 and 36 // 4 == 9
         sp["f"] = [("Je décompose 56 070.", "I decompose 56 070."),
                    ("Je trouve le chiffre des milliers.",
                     "I find the thousands digit."),
@@ -362,8 +446,29 @@ def make_spec(S):
                     ("20 000 + 4 000", 24000), ("5 000 + 600", 5600),
                     ("90 000 + 500", 90500), ("70 000 + 2 000", 72000),
                     ("3 000 + 70", 3070), ("50 000 + 40", 50040)]
-        sp["h_pb"] = ("3 billets de 10 000 et 2 de 1 000.",
-                      "3 notes of 10 000 and 2 of 1 000.", "FCFA", 32000)
+        sp["h_pb"] = [
+            ("Décomposition", "23 400 = 20 000 + ? Complète.",
+             "23 400 = 20 000 + ? Complete.", "nombre", 3400),
+            ("Monnaie", "4 billets de 10 000 et 1 de 2 000.",
+             "4 notes of 10 000 and 1 of 2 000.", "FCFA", 42000),
+            ("Deux étapes", "50 000 + 4 000, puis − 6 000.",
+             "50 000 + 4 000, then take off 6 000.", "feuilles", 48000),
+            ("Décomposition", "87 000 + 640 : quel nombre ?",
+             "87 000 + 640: which number?", "nombre", 87640),
+            ("Grands nombres", "9 milliers, 8 centaines, 7 unités ?",
+             "9 thousands, 8 hundreds, 7 ones?", "nombre", 9807),
+            ("Monnaie", "3 billets de 10 000 et 2 de 1 000.",
+             "3 notes of 10 000 and 2 of 1 000.", "FCFA", 32000),
+            ("Deux étapes", "60 000 + 5 000, puis − 7 000.",
+             "60 000 + 5 000, then take off 7 000.", "feuilles", 58000),
+            ("Partage", "48 craies en 6 boîtes égales : par boîte ?",
+             "48 chalks into 6 equal boxes.", "craies", 8),
+            ("Décomposition", "10 000 + 230 : quel nombre ?",
+             "10 000 + 230: which number?", "nombre", 10230),
+            ("Grands nombres", "5 dizaines de milliers et 4 milliers ?",
+             "5 ten-thousands and 4 thousands?", "nombre", 54000),
+        ]
+        assert 50000 + 4000 - 6000 == 48000 and 48 // 6 == 8
         sp["f"] = None
         sp["f_tag"] = "Grands nombres · Big numbers · 1 pt each"
         sp["eval"] = [("87 000 + 640", 87640), ("45 000 + 200", 45200),
@@ -433,7 +538,7 @@ def entete(c, sp):
     etiquette(c, x1 - lw_, y - 9.4 * mm, lw_, 6.4 * mm, sp["tag"], ACC_P,
               couleur_texte=OAK_DARK, taille=9)
     line(c, M_G, y - 16.4 * mm, x1, y - 16.4 * mm, LINE, 0.8)
-    return y - 18.5 * mm
+    return y - 17.2 * mm
 
 # ------------------------------------------------------------------ bloc A
 def a_block(c, sp, corrige, x0, x1, y):
@@ -774,12 +879,12 @@ def d_block(c, sp, corrige, x0, x1, y):
     largeur = x1 - x0
     y = bande_bloc(c, x0, y, largeur, "D", "J'écoute",
                    "Listen — abacus dictation", ACC)
-    y -= 1.4 * mm
+    y -= 1.0 * mm
     y = consigne(c, x0, y,
                  "Show it on your abacus, write the answer.",
                  "Montre-le au boulier, écris, puis refais-le dans ta tête.",
                  largeur, taille=10.5)
-    y -= 1.4 * mm
+    y -= 1.0 * mm
     col_w = largeur / 4
     t = sp["tiges"]
     sb_w3 = (34 if t == 4 else 38) * mm
@@ -792,23 +897,23 @@ def d_block(c, sp, corrige, x0, x1, y):
                          couleur_active=ACC)
         assert tw(f"« {fr_d} »", "Nunito-Bold", 10) < col_w - 2 * mm, \
             f"dictée trop large S{sp['S']} : {fr_d}"
-        text(c, cx + col_w / 2, y_sor3 - 4.0 * mm, f"« {fr_d} »",
+        text(c, cx + col_w / 2, y_sor3 - 3.4 * mm, f"« {fr_d} »",
              "Nunito-Bold", 10, INK, align="c")
         assert tw(en_d, "Nunito", 8.5) < col_w - 2 * mm, \
             f"dictée EN trop large S{sp['S']} : {en_d}"
-        text(c, cx + col_w / 2, y_sor3 - 7.2 * mm, en_d, "Nunito", 8.5,
+        text(c, cx + col_w / 2, y_sor3 - 6.4 * mm, en_d, "Nunito", 8.5,
              MUTED, align="c")
-        boite_reponse_centree(c, cx + col_w / 2, y_sor3 - 17.2 * mm,
+        boite_reponse_centree(c, cx + col_w / 2, y_sor3 - 16.6 * mm,
                               14 * mm, 8.5 * mm)
         if corrige:
-            rep(c, cx + col_w / 2, y_sor3 - 15.0 * mm, fmt(val), 10.5)
-    return y_sor3 - 27.0 * mm
+            rep(c, cx + col_w / 2, y_sor3 - 13.6 * mm, fmt(val), 10.5)
+    return y_sor3 - 17.4 * mm
 
 def e_block(c, sp, corrige, x0, x1, y):
     largeur = x1 - x0
     y = bande_bloc(c, x0, y, largeur, "E", "Je résous",
                    "Solve — word problems", ACC)
-    y -= 1.3 * mm
+    y -= 1.0 * mm
     y = consigne(c, x0, y,
                  "Show each problem on the abacus, then write the answer.",
                  "Montre chaque problème au boulier, puis écris la réponse.",
@@ -823,12 +928,12 @@ def e_block(c, sp, corrige, x0, x1, y):
     qx = x0 + cw1 + 3 * mm
     text(c, qx, y - 3.4 * mm, p1["q_en"], "Nunito", 9.5, INK_SOFT)
     text(c, qx, y - 7.4 * mm, p1["q_fr"], "Nunito-Bold", 9.5, INK)
-    y -= 9.8 * mm
+    y -= 8.6 * mm
     if "boxes" in p1:
         nb, g1, g2, cap = p1["boxes"]
         nbox = max(g1, g2)
         pw = (largeur - 5 * 6 * mm) / nbox
-        ph = 8.2 * mm
+        ph = 7.2 * mm
         y_p = y - ph
         for i in range(nbox):
             px = x0 + i * (pw + 6 * mm)
@@ -844,7 +949,7 @@ def e_block(c, sp, corrige, x0, x1, y):
                  "Nunito-ExtraBold", 9, INK, align="c")
             text(c, px + pw / 2, y_p - 4.0 * mm, f"{nb_s} {cap}", "Nunito",
                  8.5, MUTED, align="c")
-        y = y_p - 11.8 * mm
+        y = y_p - 10.4 * mm
         if "rows" in p1:
             rows = p1["rows"]
             for _lbl, _v in rows:
@@ -866,7 +971,7 @@ def e_block(c, sp, corrige, x0, x1, y):
         text(c, x0 + 3 * mm + (filled + empty) * 7 * mm + 4 * mm,
              y - 6.6 * mm, f"{filled} + {empty} perles · beads",
              "Nunito", 9, MUTED)
-        y = y - 11.8 * mm
+        y = y - 10.4 * mm
         rows = [(f"{filled} + {empty} =", filled + empty)]
     yy = y
     bx = x0 + 2 * mm
@@ -879,15 +984,15 @@ def e_block(c, sp, corrige, x0, x1, y):
         text(c, bxr + 16.5 * mm, yy, p1["unite"], "Nunito", 9.5, MUTED)
         bx = bxr + 16.5 * mm + tw(p1["unite"], "Nunito", 9.5) + 7 * mm
         assert bx < x1, f"rows E trop larges S{sp['S']}"
-    y = yy - 7.8 * mm
+    y = yy - 7.0 * mm
     for k, (chip, fr_p, en_p, unite, valeur) in enumerate(sp["problemes"]):
         zone_txt = largeur - 34 * mm
         lignes = wrap(fr_p, "Nunito-Bold", 10.5, zone_txt)
         assert len(lignes) == 1, fr_p
-        y_fr0 = y - 3.9 * mm
+        y_fr0 = y - 3.3 * mm
         num_item(c, x0, y_fr0 + 0.5 * mm, str(k + 2), ACC, r=2.7 * mm)
         text(c, x0 + 9 * mm, y_fr0, lignes[0], "Nunito-Bold", 10.5, INK)
-        y_en = y_fr0 - 4.7 * mm
+        y_en = y_fr0 - 4.1 * mm
         text(c, x0 + 9 * mm, y_en, en_p, "Nunito", 9.5, OAK_DARK)
         chw = tw(chip, "Nunito-Bold", 8.5) + 5 * mm
         chx = x0 + 9 * mm + tw(en_p, "Nunito", 9.5) + 3 * mm
@@ -899,7 +1004,7 @@ def e_block(c, sp, corrige, x0, x1, y):
              OAK_DARK, align="c")
         assert tw(sp["aide234"][k], "Nunito-SemiBold", 9) < \
             largeur - 44 * mm, f"aide trop large S{sp['S']}"
-        text(c, x0 + 9 * mm, y_en - 4.1 * mm, sp["aide234"][k],
+        text(c, x0 + 9 * mm, y_en - 3.5 * mm, sp["aide234"][k],
              "Nunito-SemiBold", 9, OAK_DARK)
         centre = (y - 1.5 * mm + y_en - 3.6 * mm) / 2
         boite_reponse(c, x1 - 13 * mm, centre - 4 * mm + 1.5 * mm, 13 * mm,
@@ -909,34 +1014,34 @@ def e_block(c, sp, corrige, x0, x1, y):
                 fmt(valeur), 9.5)
         text(c, x1 - 15.5 * mm, centre - 1.5 * mm, unite, "Nunito", 9, MUTED,
              align="r")
-        y = y_en - 7.0 * mm
+        y = y_en - 5.4 * mm
     return y
 
 def defi_block(c, sp, corrige, x0, x1, y):
     largeur = x1 - x0
     before, after, prod, ans = sp["defi"]
-    rrect(c, x0, y - 8.8 * mm, largeur, 8.8 * mm, 2, fill=HexColor("#FFF7E6"),
+    rrect(c, x0, y - 7.8 * mm, largeur, 7.8 * mm, 2, fill=HexColor("#FFF7E6"),
           stroke=GOLD, lw=0.8)
-    etoile(c, x0 + 6 * mm, y - 4.4 * mm, 3.0 * mm, fill=GOLD)
+    etoile(c, x0 + 6 * mm, y - 3.9 * mm, 3.0 * mm, fill=GOLD)
     label = "Défi · Challenge"
-    text(c, x0 + 12 * mm, y - 5.9 * mm, label, "Baloo2-Bold", 10.5,
+    text(c, x0 + 12 * mm, y - 5.2 * mm, label, "Baloo2-Bold", 10.5,
          HexColor("#8A5A16"))
     dtx = x0 + 12 * mm + tw(label, "Baloo2-Bold", 10.5) + 5 * mm
-    text(c, dtx, y - 6.0 * mm, before, "Nunito-Bold", 13, INK)
+    text(c, dtx, y - 5.3 * mm, before, "Nunito-Bold", 13, INK)
     bx = dtx + tw(before, "Nunito-Bold", 13) + 2 * mm
-    boite_reponse(c, bx, y - 7.2 * mm, 13 * mm, 7.8 * mm)
+    boite_reponse(c, bx, y - 6.5 * mm, 13 * mm, 7.4 * mm)
     if corrige:
-        rep(c, bx + 6.5 * mm, y - 4.7 * mm, fmt(ans), 10.5)
+        rep(c, bx + 6.5 * mm, y - 4.1 * mm, fmt(ans), 10.5)
     tx2 = bx + 13 * mm + 2 * mm
     if after:
-        text(c, tx2, y - 6.0 * mm, after, "Nunito-Bold", 13, INK)
+        text(c, tx2, y - 5.3 * mm, after, "Nunito-Bold", 13, INK)
         tx2 += tw(after, "Nunito-Bold", 13) + 2 * mm
-    text(c, tx2, y - 6.0 * mm, f"= {fmt(prod)}", "Nunito-Bold", 13, INK)
+    text(c, tx2, y - 5.3 * mm, f"= {fmt(prod)}", "Nunito-Bold", 13, INK)
     tx3 = tx2 + tw(f"= {fmt(prod)}", "Nunito-Bold", 13) + 4 * mm
     expl = "Quel nombre manque ? · Which number?"
-    text(c, tx3, y - 5.9 * mm, expl, "Nunito", 10, OAK_DARK)
+    text(c, tx3, y - 5.2 * mm, expl, "Nunito", 10, OAK_DARK)
     assert tx3 + tw(expl, "Nunito", 10) < x1, f"défi trop large S{sp['S']}"
-    return y - 9.0 * mm
+    return y - 8.0 * mm
 
 def h_block(c, sp, corrige, x0, x1, y):
     largeur = x1 - x0
@@ -953,34 +1058,50 @@ def h_block(c, sp, corrige, x0, x1, y):
     if tx3 + tw("· homework sheet", "Nunito", 9) <= x1:
         text(c, tx3, y - 4.4 * mm, "· homework sheet", "Nunito", 9, OAK_DARK)
     assert tx3 <= x1, f"tâches H trop larges S{sp['S']}"
-    y -= 4.8 * mm
+    y -= 4.2 * mm
     col4 = largeur / 4
-    row1 = y - 6.8 * mm
+    row1 = y - 6.0 * mm
     for i, (lbl, v) in enumerate(sp["hw"]):
         cxx = x0 + (i % 4) * col4
-        yy = row1 - (i // 4) * 8.2 * mm
+        yy = row1 - (i // 4) * 7.6 * mm
         text(c, cxx, yy, lbl, "Nunito-Bold", 10.5, INK)
         text(c, cxx + tw(lbl, "Nunito-Bold", 10.5) + 1.5 * mm, yy, "=",
              "Nunito-Bold", 10.5, INK)
         bxr = cxx + tw(lbl, "Nunito-Bold", 10.5) + 4.5 * mm
         assert bxr + 9.5 * mm <= cxx + col4, f"hw déborde S{sp['S']} : {lbl}"
-        boite_reponse(c, bxr, yy - 0.8 * mm, 9.5 * mm, 6.2 * mm)
+        boite_reponse(c, bxr, yy - 0.8 * mm, 9.5 * mm, 5.8 * mm)
         if corrige:
             rep(c, bxr + 4.75 * mm, yy + 0.9 * mm, fmt(v), 9.5)
-    grid_bottom = row1 - 2 * 8.2 * mm - 0.8 * mm
-    pb_y = grid_bottom - 3.4 * mm
-    fr_h, en_h, unite_h, ans_h = sp["h_pb"]
-    text(c, x0, pb_y, f"3 · {fr_h}", "Nunito-Bold", 10, INK)
-    tx_en = x0 + tw(f"3 · {fr_h}", "Nunito-Bold", 10) + 2.5 * mm
-    text(c, tx_en, pb_y + 0.4 * mm, en_h, "Nunito", 8, OAK_DARK)
-    bw_h = 14 * mm
-    boite_reponse(c, x1 - bw_h, pb_y - 0.6 * mm, bw_h, 7.2 * mm)
-    if corrige:
-        rep(c, x1 - bw_h / 2, pb_y + 1.9 * mm, fmt(ans_h), 10)
-    text(c, x1 - bw_h - tw(unite_h, "Nunito", 9) - 2.5 * mm, pb_y,
-         unite_h, "Nunito", 9, MUTED, align="r")
-    assert tw(en_h, "Nunito", 8) + (tx_en - x0) < x1 - bw_h - 16 * mm
-    y = pb_y - 0.6 * mm
+    grid_bottom = row1 - 2 * 7.6 * mm - 0.6 * mm
+    lab_y = grid_bottom - 3.0 * mm
+    text(c, x0, lab_y, "3 · Problèmes · Word problems",
+         "Nunito-ExtraBold", 9.5, OAK)
+    rows_top = lab_y - 4.4 * mm
+    pitch = 4.35 * mm
+    colw = largeur / 2
+    for i, (_ty, fr, en, unite, val) in enumerate(sp["h_pb"]):
+        cx = x0 + (i % 2) * colw
+        yy = rows_top - (i // 2) * pitch
+        text(c, cx, yy, f"{i + 1}", "Nunito-ExtraBold", 8.5, OAK)
+        parts = fr.split("□")
+        txx = cx + 5.5 * mm
+        for j, seg in enumerate(parts):
+            if j:
+                rrect(c, txx, yy - 0.9 * mm, 3.2 * mm, 2.9 * mm, 0.8,
+                      fill=BLANC, stroke=INK_SOFT, lw=0.6)
+                txx += 3.9 * mm
+            if seg:
+                text(c, txx, yy, seg, "Nunito-Bold", 8.3, INK)
+                txx += tw(seg, "Nunito-Bold", 8.3)
+        assert txx - cx <= colw - 7 * mm - tw(unite, "Nunito", 7.5) - \
+            4.5 * mm, f"problème trop long : {fr}"
+        bw = 7 * mm
+        boite_reponse(c, cx + colw - bw, yy - 0.3 * mm, bw, 4.3 * mm)
+        if corrige:
+            rep(c, cx + colw - bw / 2, yy + 1.5 * mm, fmt(val), 8.5)
+        text(c, cx + colw - bw - tw(unite, "Nunito", 7.5) - 2 * mm, yy,
+             unite, "Nunito", 7.5, MUTED, align="r")
+    y = rows_top - 4 * pitch - 4.0 * mm
     assert y > 16 * mm, f"S{sp['S']} p2 : contenu trop bas ({y/mm:.1f} mm)"
 
 def page_droite(c, sp, corrige=False):

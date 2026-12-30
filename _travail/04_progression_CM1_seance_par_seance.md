@@ -74,6 +74,12 @@ Table complète = fichier `03_progression_10_niveaux_seance_par_seance.md` (Nive
 - **Défi** : □ + 5 000 = 45 000. **H** : 12 sommes ; problème 3×10 000 + 2×1 000 = 32 000.
 - **F** : évaluation /8 (87 000+640, 45 000+200, 10 000+230, 60 000+340, 9 000+807, 70 000+90, 23 000+400, 56 000+70).
 
+## RÈGLE UCMAS (directive utilisateur — toutes les opérations)
+**Addition / Soustraction** : toujours par formules de perles — **DIRECT** (perles libres), **C5 / copains de 5** (+1=+5−4 … +4=+5−1 ; −1=−5+4 …), **C10 / copains de 10** (+1=−9+10 … +9=−1+10 ; −1=−10+9 …), combinaison C10+C5 si besoin. Jamais de calcul posé scolaire comme méthode primaire.
+**Multiplication au boulier** : produits partiels accumulés — chaque chiffre du multiplicande × multiplicateur, le produit est **ajouté une tige à gauche**, puis le chiffre traité est **effacé** (le boulier CALCULE).
+**Division au boulier = warizan UCMAS** : **poser le dividende à droite** ; la **table de × du diviseur** donne le chiffre du quotient ; **poser ce chiffre à gauche** (tige voisine) ; **soustraire** le produit du dividende. Le boulier CALCULE la division.
+Les lignes « COMMENT ? » et les aides des problèmes citent ces formules exactes (ex. « + 4 = + 10 − 6 », « table de 3 : 4 ; pose 4 à gauche, soustrais 12 »).
+
 ## Règles de mise en page CM1 (héritées CE2 + adaptations)
 - **Accent niveau 6** : `#8250BE` (pâle `#EFE6F7`), pieds de page « Livre de l'élève · CM1 » (paramètre `footer` de `carte_page`).
 - **Grille H 4×3** (12 calculs) au lieu de 6×2 : étiquettes de grands nombres plus larges.

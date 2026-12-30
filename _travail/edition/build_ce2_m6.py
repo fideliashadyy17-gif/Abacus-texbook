@@ -564,11 +564,15 @@ def e_block(c, sp, corrige, x0, x1, y):
         total, groups = p1["share"]
         quot = total // groups
         assert total % groups == 0
-        pw = (largeur - 5 * 6 * mm) / groups
+        lab_w = (16 if groups >= 5 else 10) * mm
+        gap_g = (5 if groups <= 4 else 4) * mm
+        pw = (largeur - lab_w - (groups - 1) * gap_g) / groups
         ph = 7.6 * mm
         y_p = y - ph
+        text(c, x0 + 1 * mm, y_p + ph / 2 - 1.4 * mm, f"{total}",
+             "Nunito-ExtraBold", 11, INK)
         for i in range(groups):
-            px = x0 + i * (pw + 6 * mm)
+            px = x0 + lab_w + i * (pw + gap_g)
             rrect(c, px, y_p, pw, ph * 0.72, 1.5, fill=HexColor("#E8C99A"),
                   stroke=HexColor("#B97745"), lw=0.6)
             arc(c, px, y_p + ph * 0.45, pw, ph * 0.75, 0, 180,
@@ -580,7 +584,6 @@ def e_block(c, sp, corrige, x0, x1, y):
                  "Nunito-ExtraBold", 9, INK, align="c")
             text(c, px + pw / 2, y_p - 4.0 * mm, "égaux · equal", "Nunito",
                  8.5, MUTED, align="c")
-        text(c, x0, y_p + ph / 2, f"{total}", "Nunito-ExtraBold", 11, INK)
         y = y_p - 10.0 * mm
         rows = [(f"{total} ÷ {groups} =", quot), (f"{total} ÷ {quot} =", groups)]
         assert quot * groups == total
