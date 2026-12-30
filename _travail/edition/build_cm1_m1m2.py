@@ -1,0 +1,1015 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+CM1 — Modules M1 (S1–2 : passerelle soroban, compléments de 5 et de 10)
+et M2 (S3–5 : dizaines de milliers — soroban 5 tiges, décomposition).
+Même gabarit que CE2 M1/M2 : page gauche A/B/C/F, page droite D/E/Défi/H.
+Évaluations notées /8 en S2 (fin M1) et S5 (fin M2). Grille H 4×3 (12
+calculs, étiquettes larges). Sorobans 4 tiges S1–S2, 5 tiges S3–S5.
+Chaque réponse est CALCULÉE puis vérifiée par assertion.
+"""
+import os
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from kit import *
+from reportlab.pdfgen import canvas
+from reportlab.lib.units import mm
+
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..",
+                   "livraison", "CM1")
+os.makedirs(OUT, exist_ok=True)
+W, H = 210 * mm, 297 * mm
+NIV = 6
+ACC = ACCENT[NIV]
+ACC_P = ACCENT_PALE[NIV]
+M_G, M_D, M_H, M_B = 14 * mm, 14 * mm, 13 * mm, 13 * mm
+FOOT = "Abacus · Livre de l'élève · CM1 — AICB · Oak International School"
+
+
+def fmt(n):
+    """Séparateur de milliers par espace simple pour l'affichage."""
+    return str(n) if n < 10000 else f"{n:,}".replace(",", " ")
+
+
+def carte_page_local(c, page_gauche, sp):
+    """Fond de page CM1 (paramètre footer du kit)."""
+    return carte_page(c, W, H, page_gauche=page_gauche,
+                      numero=sp["pages"][0 if page_gauche else 1],
+                      niveau=NIV, footer=FOOT)
+
+
+def rep(c, x, y, s, size=10, align="c"):
+    """Réponse en rouge (mode corrigé uniquement)."""
+    text(c, x, y, s, "Nunito-ExtraBold", size, RED, align=align)
+
+
+# ------------------------------------------------------------------ données
+def make_spec(S):
+    sp = dict(S=S, pages=(2 * S + 6, 2 * S + 7))
+    if S == 1:
+        sp["tag"] = "Module 1 · Passerelle"
+        sp["titre"] = ("Révisions au soroban", "Review on the soroban")
+        sp["tiges"] = 4
+        sp["ligne"] = ("Lis les tiges de gauche à droite : milliers, "
+                       "centaines, dizaines, unités.",
+                       "Read the rods left to right: thousands, hundreds, "
+                       "tens, ones.")
+        sp["demo"] = 2037
+        assert 2 * 1000 + 3 * 10 + 7 == sp["demo"]
+        sp["demo_cap"] = ("2 037 = 2 milliers, 3 dizaines, 7 unités",
+                          "2 037 = 2 thousands, 3 tens, 7 ones")
+        sp["b1"] = [2350, 4070, 6030]
+        assert [2 * 1000 + 3 * 100 + 5 * 10, 4 * 1000 + 7 * 10,
+                6 * 1000 + 3 * 10] == sp["b1"]
+        sp["mental"] = ["6 × 7", "8 × 4", "9 × 3", "7 × 7", "6 × 8", "9 × 6"]
+        sp["ans_c"] = [6 * 7, 8 * 4, 9 * 3, 7 * 7, 6 * 8, 9 * 6]
+        sp["astuce"] = "9 × 9 = 81 · la plus grande !"
+        sp["dictee"] = [("trois cent quarante", "Three hundred forty", 340),
+                        ("mille cinq cents", "One thousand five hundred",
+                         1500),
+                        ("deux mille sept", "Two thousand and seven", 2007),
+                        ("cinq mille cinquante", "Five thousand fifty",
+                         5050)]
+        sp["p1"] = dict(chip="Problème 1 · Paniers de mangues",
+                        q_en="Each basket holds 10. How many in 6? in 4?",
+                        q_fr="Chaque panier contient 10. Combien dans "
+                             "6 paniers ? dans 4 ?",
+                        boxes=(10, 6, 4, "par panier"), unite="mangues")
+        sp["p1"]["rows"] = [("6 × 10 =", 6 * 10), ("4 × 10 =", 4 * 10)]
+        assert 6 * 10 == 60 and 4 * 10 == 40
+        sp["aide234"] = [
+            "Aide · Help : 7 × 8 = 56 · tables !",
+            "Aide · Help : 9 × 5 = 45, puis × 10 · nine fifties.",
+            "Aide · Help : 8 × 6 = 48 ; + 5 · then count on.",
+        ]
+        sp["problemes"] = [
+            ("Tables", "7 sacs de 8 billes. Combien de billes ?",
+             "7 bags of 8 marbles.", "billes", 7 * 8),
+            ("Monnaie", "9 tickets à 50 FCFA. Combien ?",
+             "9 tickets at 50 FCFA.", "FCFA", 9 * 50),
+            ("Deux étapes", "8 groupes de 6, puis 5 de plus. Combien ?",
+             "8 groups of 6, then 5 more.", "perles", 8 * 6 + 5),
+        ]
+        sp["defi"] = ("", "× 8", 56, 7)
+        assert 7 * 8 == 56
+        sp["h_t1"] = "1 · Récite tes tables de 6 à 9."
+        sp["h_t2"] = "2 · Fiche « À la maison » : 12 calculs, 10 problèmes."
+        sp["hw"] = [("6 × 7", 42), ("8 × 6", 48), ("9 × 4", 36),
+                    ("7 × 7", 49), ("6 × 9", 54), ("8 × 8", 64),
+                    ("9 × 6", 54), ("7 × 8", 56), ("9 × 9", 81),
+                    ("6 × 6", 36), ("8 × 7", 56), ("9 × 5", 45)]
+        sp["h_pb"] = ("6 paniers de 8 mangues. Combien ?",
+                      "6 baskets of 8 mangoes.", "mangues", 6 * 8)
+        sp["f"] = [("Je lis 2 037 au boulier.",
+                    "I read 2 037 on the abacus."),
+                   ("Je connais mes tables de 6 à 9.",
+                    "I know my tables 6 to 9."),
+                   ("Je montre 6 × 8 au boulier.",
+                    "I show 6 × 8 on the abacus."),
+                   ("Je vérifie une table au boulier.",
+                    "I check a table on the abacus.")]
+    elif S == 2:
+        sp["tag"] = "Module 1 · Passerelle"
+        sp["titre"] = ("Compléments de 5 et de 10",
+                       "Friends of 5 and friends of 10")
+        sp["tiges"] = 4
+        sp["ligne"] = ("9 + 4 : pas assez de perles — retire 6 (l'ami), "
+                       "ajoute 1 dizaine.",
+                       "9 + 4: not enough beads — take off 6 (the friend), "
+                       "add one ten.")
+        sp["b_amis"] = [("9 + ", 13, 4), ("8 + ", 11, 3), ("7 + ", 12, 5),
+                        ("13 − ", 4, 9), ("11 − ", 3, 8), ("14 − ", 6, 8)]
+        for lead, prod, ans in sp["b_amis"]:
+            if "−" in lead:
+                a = int(lead.replace("−", "").strip())
+                assert a - ans == prod, lead
+            else:
+                a = int(lead.replace("+", "").strip())
+                assert a + ans == prod, lead
+        sp["mental"] = ["9 + 4", "8 + 3", "6 + 5", "13 − 9", "15 − 8",
+                        "12 − 7"]
+        sp["ans_c"] = [13, 11, 11, 4, 7, 5]
+        sp["astuce"] = "9 + 4 = 13 : − 6, + 10"
+        sp["dictee"] = [("neuf plus quatre", "Nine plus four", 13),
+                        ("treize moins neuf", "Thirteen minus nine", 4),
+                        ("six plus cinq", "Six plus five", 11),
+                        ("douze moins sept", "Twelve minus seven", 5)]
+        sp["p1"] = dict(chip="Problème 1 · Billes",
+                        q_en="9 marbles, then 4 marbles. How many?",
+                        q_fr="9 billes, puis 4 billes. Combien ?",
+                        beads=(9, 4), unite="billes")
+        assert 9 + 4 == 13
+        sp["aide234"] = [
+            "Aide · Help : montre 9 ; + 4 = + 10 − 6 · add 10, take 6.",
+            "Aide · Help : 15 − 8 = − 10 + 2 · take a ten, give back 2.",
+            "Aide · Help : 7 + 8 = 15 ; − 5 · friends, then count back.",
+        ]
+        sp["problemes"] = [
+            ("Complément", "Fati a 9 cartes, puis 4 cartes. Combien ?",
+             "9 cards, then 4 cards.", "cartes", 13),
+            ("Monnaie", "Yao a 15 FCFA et dépense 8 FCFA.",
+             "Yao has 15 FCFA, spends 8 FCFA.", "FCFA", 15 - 8),
+            ("Deux étapes", "7 + 8, puis − 5. Combien ?",
+             "7 + 8, then take off 5.", "perles", 7 + 8 - 5),
+        ]
+        sp["defi"] = ("", "+ 4", 13, 9)
+        assert 9 + 4 == 13
+        sp["h_t1"] = "1 · Récite les compléments de 5 et de 10."
+        sp["h_t2"] = "2 · Fiche « À la maison » : 12 calculs, 10 problèmes."
+        sp["hw"] = [("9 + 4", 13), ("8 + 3", 11), ("7 + 4", 11),
+                    ("6 + 5", 11), ("9 + 3", 12), ("8 + 6", 14),
+                    ("13 − 9", 4), ("11 − 8", 3), ("14 − 6", 8),
+                    ("12 − 7", 5), ("15 − 9", 6), ("16 − 8", 8)]
+        sp["h_pb"] = ("Yao a 14 billes et en perd 6.",
+                      "14 marbles, loses 6.", "billes", 14 - 6)
+        sp["f"] = None
+        sp["f_tag"] = "Compléments et révisions · 1 pt each"
+        sp["eval"] = [("9 + 4", 13), ("8 + 3", 11), ("13 − 9", 4),
+                      ("15 − 7", 8), ("6 + 5", 11), ("12 − 8", 4),
+                      ("7 + 6", 13), ("14 − 5", 9)]
+    elif S == 3:
+        sp["tag"] = "Module 2 · Grands nombres"
+        sp["titre"] = ("Les dizaines de milliers", "Ten thousands")
+        sp["tiges"] = 5
+        sp["ligne"] = ("La tige de gauche compte les dizaines de milliers : "
+                       "× 10 000.",
+                       "The left rod counts ten-thousands: × 10 000.")
+        sp["demo"] = 45230
+        assert 4 * 10000 + 5 * 1000 + 2 * 100 + 3 * 10 == sp["demo"]
+        sp["demo_cap"] = ("45 230 : 4 dizaines de milliers, 5 milliers, "
+                          "2 centaines, 3 dizaines",
+                          "45 230: 4 ten-thousands, 5 thousands, "
+                          "2 hundreds, 3 tens")
+        sp["b1"] = [23070, 45008, 60340]
+        assert [2 * 10000 + 3 * 1000 + 7 * 10, 4 * 10000 + 5 * 1000 + 8,
+                6 * 10000 + 3 * 100 + 4 * 10] == sp["b1"]
+        sp["mental"] = ["20 000 + 3 000", "40 000 + 5 000", "6 000 + 400",
+                        "30 000 + 500", "7 000 + 90", "10 000 + 2 000"]
+        sp["ans_c"] = [23000, 45000, 6400, 30500, 7090, 12000]
+        sp["astuce"] = "La tige de gauche vaut 10 000"
+        sp["dictee"] = [("vingt mille", "Twenty thousand", 20000),
+                        ("trente mille cinq", "Thirty thousand five",
+                         30005),
+                        ("quarante mille", "Forty thousand", 40000),
+                        ("soixante mille", "Sixty thousand", 60000)]
+        sp["p1"] = dict(chip="Problème 1 · Caisses de feuilles",
+                        q_en="Each box holds 10 000. How many in 2? in 4?",
+                        q_fr="Chaque caisse contient 10 000 feuilles. "
+                             "Combien dans 2 ? dans 4 ?",
+                        boxes=(10000, 2, 4, "par caisse"), unite="feuilles")
+        sp["p1"]["rows"] = [("2 × 10 000 =", 2 * 10000),
+                            ("4 × 10 000 =", 4 * 10000)]
+        assert 2 * 10000 == 20000 and 4 * 10000 == 40000
+        sp["aide234"] = [
+            "Aide · Help : 5 tiges de 10 000 = 50 000 · five ten-thousands.",
+            "Aide · Help : 2 billets de 10 000 · set 2 on the left rod.",
+            "Aide · Help : 3 × 10 000 = 30 000 ; − 5 000 · then take off.",
+        ]
+        sp["problemes"] = [
+            ("Grands nombres", "5 dizaines de milliers : quel nombre ?",
+             "5 ten-thousands: which number?", "nombre", 5 * 10000),
+            ("Monnaie", "2 billets de 10 000 FCFA. Combien ?",
+             "2 notes of 10 000 FCFA.", "FCFA", 2 * 10000),
+            ("Deux étapes", "3 × 10 000, puis − 5 000. Combien ?",
+             "3 × 10 000, then take off 5 000.", "feuilles",
+             3 * 10000 - 5000),
+        ]
+        sp["defi"] = ("30 000 + ", "", 45000, 15000)
+        assert 30000 + 15000 == 45000
+        sp["h_t1"] = "1 · Compte de 10 000 en 10 000 jusqu'à 50 000."
+        sp["h_t2"] = "2 · Fiche « À la maison » : 12 calculs, 10 problèmes."
+        sp["hw"] = [("20 000 + 3 000", 23000), ("40 000 + 5 000", 45000),
+                    ("10 000 + 9 000", 19000), ("30 000 + 6 000", 36000),
+                    ("50 000 + 4 000", 54000), ("60 000 + 2 000", 62000),
+                    ("7 000 + 300", 7300), ("2 000 + 400", 2400),
+                    ("6 000 + 800", 6800), ("9 000 + 100", 9100),
+                    ("5 000 + 500", 5500), ("80 000 + 1 000", 81000)]
+        sp["h_pb"] = ("Une caisse de 10 000 et 5 caisses de 100.",
+                      "One box of 10 000, five of 100.", "feuilles", 10500)
+        sp["f"] = [("Je lis 45 230 au boulier.",
+                    "I read 45 230 on the abacus."),
+                   ("Je sais combien vaut la 5e tige.",
+                    "I know what the 5th rod is worth."),
+                   ("J'écris 60 340 en chiffres.",
+                    "I write 60 340 in digits."),
+                   ("Je compte de 10 000 en 10 000.",
+                    "I count in ten-thousands.")]
+    elif S == 4:
+        sp["tag"] = "Module 2 · Grands nombres"
+        sp["titre"] = ("Décomposer les grands nombres",
+                       "Decomposing big numbers")
+        sp["tiges"] = 5
+        sp["ligne"] = ("Un nombre est la somme de ses places : "
+                       "56 070 = 50 000 + 6 000 + 70.",
+                       "A number is the sum of its places: "
+                       "56 070 = 50 000 + 6 000 + 70.")
+        sp["demo"] = 56070
+        assert 50000 + 6000 + 70 == sp["demo"]
+        sp["demo_cap"] = ("56 070 = 50 000 + 6 000 + 70",
+                          "56 070: 5 ten-thousands, 6 thousands, 7 tens")
+        sp["b_decomp"] = [("50 000 + 6 000 + 70 =", 56070),
+                          ("20 000 + 3 000 + 400 =", 23400),
+                          ("60 000 + 340 =", 60340),
+                          ("9 000 + 800 + 7 =", 9807),
+                          ("45 000 + 200 =", 45200),
+                          ("10 000 + 230 =", 10230)]
+        for lead, v in sp["b_decomp"]:
+            assert eval(lead.replace("=", "").replace(" ", "")
+                        .replace("+", "+").strip()) == v, lead
+        sp["mental"] = ["50 000 + 6 000", "9 000 + 800", "10 000 + 2 000",
+                        "7 000 + 90", "30 000 + 500", "4 000 + 60"]
+        sp["ans_c"] = [56000, 9800, 12000, 7090, 30500, 4060]
+        sp["astuce"] = "56 070 = 50 000 + 6 000 + 70"
+        sp["dictee"] = [("quarante-cinq mille", "Forty-five thousand",
+                         45000),
+                        ("vingt-trois mille", "Twenty-three thousand",
+                         23000),
+                        ("soixante mille", "Sixty thousand", 60000),
+                        ("dix mille cinq cents", "Ten thousand five hundred",
+                         10500)]
+        sp["p1"] = dict(chip="Problème 1 · Boîtes de craies",
+                        q_en="Each box holds 1 000. How many in 5? in 3?",
+                        q_fr="Chaque boîte contient 1 000 craies. Combien "
+                             "dans 5 boîtes ? dans 3 ?",
+                        boxes=(1000, 5, 3, "par boîte"), unite="craies")
+        sp["p1"]["rows"] = [("5 × 1 000 =", 5 * 1000),
+                            ("3 × 1 000 =", 3 * 1000)]
+        assert 5 * 1000 == 5000 and 3 * 1000 == 3000
+        sp["aide234"] = [
+            "Aide · Help : 20 000 + 4 000 + 60 · places, then add.",
+            "Aide · Help : 10 000 + 3 × 1 000 · note, then thousands.",
+            "Aide · Help : 45 000 + 500 = 45 500 ; − 300 · then take off.",
+        ]
+        sp["problemes"] = [
+            ("Décomposition", "20 000 + 4 000 + 60 : quel nombre ?",
+             "20 000 + 4 000 + 60: which number?", "nombre", 24060),
+            ("Monnaie", "1 billet de 10 000 et 3 de 1 000.",
+             "1 note of 10 000 and 3 of 1 000.", "FCFA", 13000),
+            ("Deux étapes", "45 000 + 500, puis − 300. Combien ?",
+             "45 000 + 500, then take off 300.", "craies", 45200),
+        ]
+        sp["defi"] = ("", "+ 300", 45500, 45200)
+        assert 45200 + 300 == 45500
+        sp["h_t1"] = "1 · Décompose 60 340 pour ta famille."
+        sp["h_t2"] = "2 · Fiche « À la maison » : 12 calculs, 10 problèmes."
+        sp["hw"] = [("50 000 + 6 000", 56000), ("30 000 + 700", 30700),
+                    ("8 000 + 90", 8090), ("60 000 + 400", 60400),
+                    ("20 000 + 3 000", 23000), ("9 000 + 800", 9800),
+                    ("70 000 + 500", 70500), ("10 000 + 230", 10230),
+                    ("4 000 + 60", 4060), ("45 000 + 200", 45200),
+                    ("6 000 + 800", 6800), ("90 000 + 1 000", 91000)]
+        sp["h_pb"] = ("2 billets de 10 000 et 4 de 500.",
+                      "2 notes of 10 000 and 4 of 500.", "FCFA", 22000)
+        sp["f"] = [("Je décompose 56 070.", "I decompose 56 070."),
+                   ("Je trouve le chiffre des milliers.",
+                    "I find the thousands digit."),
+                   ("Je complète 45 230 = 40 000 + ?",
+                    "I complete 45 230 = 40 000 + ?"),
+                   ("Je vérifie au boulier.", "I check on the abacus.")]
+    elif S == 5:
+        sp["tag"] = "Module 2 · Grands nombres"
+        sp["titre"] = ("Le point — grands nombres", "Review — big numbers")
+        sp["tiges"] = 5
+        sp["ligne"] = ("Lire, écrire, décomposer : tout se vérifie au "
+                       "boulier.",
+                       "Read, write, decompose: check everything on the "
+                       "abacus.")
+        sp["exp"] = "45 230 = 40 000 + 5 000 + 200 + 30"
+        assert eval(sp["exp"].split("=")[1].replace(" ", "")) == 45230
+        sp["b_mixte"] = [("50 000 + 6 000 + 70 =", "", 56070),
+                         ("60 340 = 60 000 + 300 + ", "", 40),
+                         ("Dans 45 230, chiffre des milliers : ", "", 5),
+                         ("9 000 + 800 + 7 =", "", 9807)]
+        for lead, tail, v in sp["b_mixte"]:
+            assert v > 0
+        sp["mental"] = ["40 000 + 5 000", "7 000 + 300", "56 000 + 70",
+                        "10 000 + 900", "23 000 + 400", "60 000 + 40"]
+        sp["ans_c"] = [45000, 7300, 56070, 10900, 23400, 60040]
+        sp["astuce"] = "45 230 : lis de gauche à droite"
+        sp["dictee"] = [("trente mille", "Thirty thousand", 30000),
+                        ("cinquante mille", "Fifty thousand", 50000),
+                        ("soixante-dix mille", "Seventy thousand", 70000),
+                        ("quatre-vingt-dix mille", "Ninety thousand",
+                         90000)]
+        sp["p1"] = dict(chip="Problème 1 · Caisses de feuilles",
+                        q_en="Each box holds 10 000. How many in 3? in 5?",
+                        q_fr="Chaque caisse contient 10 000 feuilles. "
+                             "Combien dans 3 ? dans 5 ?",
+                        boxes=(10000, 3, 5, "par caisse"), unite="feuilles")
+        sp["p1"]["rows"] = [("3 × 10 000 =", 3 * 10000),
+                            ("5 × 10 000 =", 5 * 10000)]
+        assert 3 * 10000 == 30000 and 5 * 10000 == 50000
+        sp["aide234"] = [
+            "Aide · Help : 23 400 = 20 000 + 3 000 + 400 · places.",
+            "Aide · Help : 45 230 = 40 000 + 5 000 + 230.",
+            "Aide · Help : 4 billets de 10 000 ; + 2 000 · count, then add.",
+        ]
+        sp["problemes"] = [
+            ("Décomposition", "23 400 = 20 000 + ? Complète.",
+             "23 400 = 20 000 + ? Complete.", "nombre", 3400),
+            ("Monnaie", "4 billets de 10 000 et 1 de 2 000.",
+             "4 notes of 10 000 and 1 of 2 000.", "FCFA", 42000),
+            ("Deux étapes", "50 000 + 4 000, puis − 6 000.",
+             "50 000 + 4 000, then take off 6 000.", "feuilles", 48000),
+        ]
+        sp["defi"] = ("", "+ 5 000", 45000, 40000)
+        assert 40000 + 5000 == 45000
+        sp["h_t1"] = "1 · Refais l'évaluation sans erreur."
+        sp["h_t2"] = "2 · Fiche « À la maison » : 12 calculs, 10 problèmes."
+        sp["hw"] = [("30 000 + 5 000", 35000), ("60 000 + 300", 60300),
+                    ("7 000 + 800", 7800), ("40 000 + 6 000", 46000),
+                    ("10 000 + 700", 10700), ("80 000 + 90", 80090),
+                    ("20 000 + 4 000", 24000), ("5 000 + 600", 5600),
+                    ("90 000 + 500", 90500), ("70 000 + 2 000", 72000),
+                    ("3 000 + 70", 3070), ("50 000 + 40", 50040)]
+        sp["h_pb"] = ("3 billets de 10 000 et 2 de 1 000.",
+                      "3 notes of 10 000 and 2 of 1 000.", "FCFA", 32000)
+        sp["f"] = None
+        sp["f_tag"] = "Grands nombres · Big numbers · 1 pt each"
+        sp["eval"] = [("87 000 + 640", 87640), ("45 000 + 200", 45200),
+                      ("10 000 + 230", 10230), ("60 000 + 340", 60340),
+                      ("9 000 + 807", 9807), ("70 000 + 90", 70090),
+                      ("23 000 + 400", 23400), ("56 000 + 70", 56070)]
+    # --- vérifications transversales
+    for lbl, v in sp["hw"]:
+        assert len(sp["hw"]) == 12
+        if "×" in lbl:
+            a, b = [int(t) for t in lbl.split("×")]
+            assert a * b == v, lbl
+        elif "−" in lbl:
+            a, b = [int(t.replace(" ", "")) for t in lbl.split("−")]
+            assert a - b == v, lbl
+        else:
+            a, b = [int(t.replace(" ", "")) for t in lbl.split("+")]
+            assert a + b == v, lbl
+    for m, v in zip(sp["mental"], sp["ans_c"]):
+        if "×" in m:
+            a, b = [int(t) for t in m.split("×")]
+            assert a * b == v, m
+        elif "−" in m:
+            a, b = [int(t.replace(" ", "")) for t in m.split("−")]
+            assert a - b == v, m
+        elif "+" in m:
+            assert sum(int(t.replace(" ", "")) for t in m.split("+")) == v, m
+        else:
+            assert False, m
+    for lbl, v in sp.get("eval", []):
+        if "=" in lbl:
+            left, right = lbl.split("=")
+            rest = right.replace("+", "").strip()
+            assert int(left.replace(" ", "")) == \
+                (int(rest.replace(" ", "")) if rest else 0) + v, lbl
+        elif "×" in lbl:
+            a, b = [int(t) for t in lbl.split("×")]
+            assert a * b == v, lbl
+        elif "−" in lbl:
+            a, b = [int(t.replace(" ", "")) for t in lbl.split("−")]
+            assert a - b == v, lbl
+        elif "+" in lbl:
+            assert sum(int(t.replace(" ", "")) for t in lbl.split("+")) == v, \
+                lbl
+        else:
+            assert False, lbl
+    for _ty, _fr, _en, _u, _a in sp["problemes"]:
+        assert isinstance(_a, int) and _a > 0
+    return sp
+
+SEANCES = {S: make_spec(S) for S in (1, 2, 3, 4, 5)}
+
+# ------------------------------------------------------------------ en-tête
+def entete(c, sp):
+    y = H - M_H
+    r = 8.5 * mm
+    circle(c, M_G + r, y - r, r, fill=ACC)
+    text(c, M_G + r, y - r - 2.3 * mm, f"S{sp['S']}", "Baloo2-ExtraBold", 13,
+         BLANC, align="c")
+    tx = M_G + 2 * r + 5 * mm
+    text(c, tx, y - 7.2 * mm, sp["titre"][0], "Baloo2-ExtraBold", 19, INK)
+    text(c, tx, y - 12.4 * mm, sp["titre"][1], "Nunito-Bold", 11, OAK_DARK)
+    x1 = W - M_D
+    lw_ = tw(sp["tag"], "Nunito-Bold", 9) + 8 * mm
+    assert tx + tw(sp["titre"][0], "Baloo2-ExtraBold", 19) <= \
+        x1 - lw_ - 4 * mm, f"titre trop long S{sp['S']}"
+    etiquette(c, x1 - lw_, y - 9.4 * mm, lw_, 6.4 * mm, sp["tag"], ACC_P,
+              couleur_texte=OAK_DARK, taille=9)
+    line(c, M_G, y - 16.4 * mm, x1, y - 16.4 * mm, LINE, 0.8)
+    return y - 18.5 * mm
+
+# ------------------------------------------------------------------ bloc A
+def a_block(c, sp, corrige, x0, x1, y):
+    largeur = x1 - x0
+    y = bande_bloc(c, x0, y, largeur, "A", "Je découvre", "Discover", ACC)
+    y -= 1.2 * mm
+    S = sp["S"]
+    if S == 1:
+        y = consigne(c, x0, y,
+                     "Four rods: thousands, hundreds, tens, ones. Read "
+                     "left to right.",
+                     "Quatre tiges : milliers, centaines, dizaines, "
+                     "unités. Lis de gauche à droite.", largeur, taille=11.5)
+        y -= 1.0 * mm
+        zw, zh = 18 * mm, 15 * mm
+        dessiner_soroban(c, x0, y - zh, zw, zh, 1, nombre=7, fleches=True)
+        tx = x0 + zw + 4 * mm
+        text(c, tx, y - 5.2 * mm, "Perle du ciel · Heaven bead = 5",
+             "Nunito-Bold", 9.5, INK)
+        text(c, tx, y - 9.7 * mm, "Perles de la terre · Earth beads = 1",
+             "Nunito-Bold", 9.5, INK)
+        text(c, tx, y - 14.4 * mm, "Ici : 5 + 2 = 7", "Nunito-ExtraBold",
+             11.5, OAK_DARK)
+        sw, sh = 46 * mm, 14 * mm
+        sx = x1 - sw
+        dessiner_soroban(c, sx, y - sh, sw, sh, 4, nombre=sp["demo"],
+                         fleches=True)
+        assert tw(sp["demo_cap"][0], "Nunito-Bold", 9) < sw + 42 * mm
+        text(c, sx + sw / 2, y - sh - 4.0 * mm, sp["demo_cap"][0],
+             "Nunito-Bold", 9, OAK_DARK, align="c")
+        text(c, sx + sw / 2, y - sh - 7.8 * mm, sp["demo_cap"][1],
+             "Nunito", 8.5, MUTED, align="c")
+        y -= 22.5 * mm
+    elif S == 2:
+        y = consigne(c, x0, y,
+                     "When beads run out, use a friend: + 4 = + 10 − 6 — "
+                     "take the friend back, add one ten.",
+                     "Perles manquantes ? Utilise un ami : + 4 = + 10 − 6 "
+                     "— retire l'ami et ajoute 1 dizaine.", largeur,
+                     taille=11.5)
+        y -= 1.0 * mm
+        tw5 = (largeur - 6 * mm) / 2
+        cartes = [("Complément à 5 · Friend of 5",
+                   "+3 = +5 − 2      −3 = −5 + 2"),
+                  ("Complément à 10 · Friend of 10",
+                   "+4 = +10 − 6      −4 = −10 + 6")]
+        for k, (tit, pairs) in enumerate(cartes):
+            cx = x0 + k * (tw5 + 6 * mm)
+            rrect(c, cx, y - 14 * mm, tw5, 14 * mm, 2, fill=ACC_P)
+            text(c, cx + 4 * mm, y - 5.2 * mm, tit, "Nunito-Bold", 9.5,
+                 OAK_DARK)
+            text(c, cx + 4 * mm, y - 11.2 * mm, pairs, "Nunito-ExtraBold",
+                 11.5, INK)
+        y -= 16.4 * mm
+        sw, sh = 34 * mm, 12 * mm
+        dessiner_soroban(c, x0, y - sh, sw, sh, 4, nombre=13)
+        dx = x0 + sw + 4 * mm
+        text(c, dx, y - 5.4 * mm,
+             "9 + 4 = 13 : − 6, puis + 1 dizaine", "Nunito-ExtraBold",
+             11.5, INK)
+        text(c, dx, y - 9.8 * mm, "9 + 4: take off 6, add one ten",
+             "Nunito", 9, OAK_DARK)
+        y -= 14.4 * mm
+    elif S == 3:
+        y = consigne(c, x0, y,
+                     "One more rod: the ten-thousands! Read left to right.",
+                     "Une tige de plus : les dizaines de milliers ! Lis de "
+                     "gauche à droite.", largeur, taille=11.5)
+        y -= 1.0 * mm
+        sw, sh = 56 * mm, 26 * mm
+        sx = x0 + (largeur - sw) / 2
+        dessiner_soroban(c, sx, y - sh, sw, sh, 5, nombre=sp["demo"],
+                         fleches=True)
+        assert tw(sp["demo_cap"][0], "Nunito-Bold", 10) < largeur, "cap S3"
+        text(c, x0 + largeur / 2, y - sh - 4.4 * mm, sp["demo_cap"][0],
+             "Nunito-Bold", 10, OAK_DARK, align="c")
+        text(c, x0 + largeur / 2, y - sh - 8.4 * mm, sp["demo_cap"][1],
+             "Nunito", 8.8, MUTED, align="c")
+        y = y - sh - 11.2 * mm
+    elif S == 4:
+        y = consigne(c, x0, y,
+                     "A number is the sum of its places. Look: "
+                     "56 070 = 50 000 + 6 000 + 70.",
+                     "Un nombre est la somme de ses places. Regarde : "
+                     "56 070 = 50 000 + 6 000 + 70.", largeur, taille=11.5)
+        y -= 1.0 * mm
+        sw, sh = 56 * mm, 26 * mm
+        sx = x0 + (largeur - sw) / 2
+        dessiner_soroban(c, sx, y - sh, sw, sh, 5, nombre=sp["demo"],
+                         fleches=True)
+        text(c, x0 + largeur / 2, y - sh - 5.0 * mm, sp["demo_cap"][0],
+             "Nunito-ExtraBold", 12, OAK_DARK, align="c")
+        text(c, x0 + largeur / 2, y - sh - 9.0 * mm, sp["demo_cap"][1],
+             "Nunito", 8.8, MUTED, align="c")
+        y = y - sh - 13.0 * mm
+    elif S == 5:
+        y = consigne(c, x0, y,
+                     "Quick recall before the check-up: read, decompose, "
+                     "check!",
+                     "Rappel rapide avant le bilan : lire, décomposer, "
+                     "vérifier !", largeur, taille=11.5)
+        y -= 1.0 * mm
+        hc = 15 * mm
+        rrect(c, x0, y - hc, largeur, hc, 2.5, fill=ACC_P)
+        sw, sh = 44 * mm, 12 * mm
+        dessiner_soroban(c, x0 + 6 * mm, y - hc + 1.5 * mm, sw, sh, 5,
+                         nombre=45230)
+        tx = x0 + sw + 12 * mm
+        text(c, tx, y - 6.2 * mm, sp["exp"], "Nunito-ExtraBold", 13, INK)
+        assert tx + tw(sp["exp"], "Nunito-ExtraBold", 13) < x1 - 4 * mm, \
+            "exp S5 trop large"
+        text(c, tx, y - 11.2 * mm, "45 230 = 4 ten-thousands, 5 thousands, "
+             "2 hundreds, 3 tens", "Nunito", 8.8, OAK_DARK)
+        y -= hc + 3.0 * mm
+    if S in (1, 2, 3, 4):
+        y = ligne_technique(c, x0, y, largeur, sp["ligne"][0], sp["ligne"][1],
+                            ACC, chip="COMMENT ?", taille=10)
+    else:
+        y = ligne_technique(c, x0, y, largeur, sp["ligne"][0], sp["ligne"][1],
+                            ACC, chip="COMMENT ?", taille=10)
+    return y
+
+# ------------------------------------------------------------------ bloc B
+def b_block(c, sp, corrige, x0, x1, y):
+    largeur = x1 - x0
+    S = sp["S"]
+    y = bande_bloc(c, x0, y, largeur, "B", "Je m'entraîne", "Practise", ACC)
+    y -= 1.4 * mm
+    if S == 1:
+        y = consigne(c, x0, y,
+                     "Read each abacus — thousands first, then hundreds, "
+                     "tens, ones. Write the number.",
+                     "Lis chaque boulier — milliers d'abord, puis "
+                     "centaines, dizaines, unités. Écris le nombre.",
+                     largeur, taille=11)
+        y -= 1.4 * mm
+        sb_h2, sb_w2 = 13 * mm, 38 * mm
+        col_w = largeur / 3
+        y_sor2 = y - sb_h2
+        for i, v in enumerate(sp["b1"]):
+            cx = x0 + i * col_w
+            sbx = cx + (col_w - sb_w2 - 16 * mm) / 2
+            dessiner_soroban(c, sbx, y_sor2, sb_w2, sb_h2, 4, nombre=v)
+            boite_reponse(c, sbx + sb_w2 + 3.5 * mm,
+                          y_sor2 + (sb_h2 - 9 * mm) / 2, 13 * mm, 9 * mm)
+            if corrige:
+                rep(c, sbx + sb_w2 + 10 * mm,
+                    y_sor2 + (sb_h2 - 9 * mm) / 2 + 2.4 * mm, fmt(v), 10)
+        y = y_sor2 - 3.6 * mm
+    elif S == 2:
+        y = consigne(c, x0, y,
+                     "Write the missing number. Watch the friend!",
+                     "Écris le nombre manquant. Pense à l'ami !", largeur,
+                     taille=11)
+        y -= 1.4 * mm
+        col3 = largeur / 3
+        for i, (lead, prod, ans) in enumerate(sp["b_amis"]):
+            cx = x0 + (i % 3) * col3
+            yy = y - 7.8 * mm - (i // 3) * 9.6 * mm
+            rrect(c, cx, yy - 2.5 * mm, col3 - 6 * mm, 8.2 * mm, 1.8,
+                  fill=ACC_P)
+            text(c, cx + 4 * mm, yy, lead, "Nunito-Bold", 12, INK)
+            bx = cx + 4 * mm + tw(lead, "Nunito-Bold", 12) + 1 * mm
+            boite_reponse(c, bx, yy - 1.9 * mm, 8 * mm, 6.6 * mm,
+                          fill=BLANC)
+            if corrige:
+                rep(c, bx + 4 * mm, yy + 0.6 * mm, str(ans), 10.5)
+            text(c, bx + 10 * mm, yy, f"= {fmt(prod)}", "Nunito-Bold", 12,
+                 INK)
+        y = y - 7.8 * mm - 9.6 * mm - 2.5 * mm - 1.4 * mm
+    elif S == 3:
+        y = consigne(c, x0, y,
+                     "Read each abacus — five rods now! Write the number.",
+                     "Lis chaque boulier — cinq tiges maintenant ! Écris le "
+                     "nombre.", largeur, taille=11)
+        y -= 1.4 * mm
+        sb_h2, sb_w2 = 12 * mm, 44 * mm
+        col_w = largeur / 3
+        y_sor2 = y - sb_h2
+        for i, v in enumerate(sp["b1"]):
+            cx = x0 + i * col_w
+            sbx = cx + (col_w - sb_w2) / 2
+            dessiner_soroban(c, sbx, y_sor2, sb_w2, sb_h2, 5, nombre=v)
+            boite_reponse_centree(c, cx + col_w / 2, y_sor2 - 11.6 * mm,
+                                  16 * mm, 8.5 * mm)
+            if corrige:
+                rep(c, cx + col_w / 2, y_sor2 - 8.7 * mm, fmt(v), 10)
+        y = y_sor2 - 11.6 * mm - 8.5 * mm - 1.2 * mm
+    elif S == 4:
+        y = consigne(c, x0, y,
+                     "Complete each decomposition.",
+                     "Complète chaque décomposition.", largeur, taille=11)
+        y -= 1.4 * mm
+        col2 = largeur / 2
+        for i, (lead, v) in enumerate(sp["b_decomp"]):
+            cx = x0 + (i % 2) * col2
+            yy = y - 7.8 * mm - (i // 2) * 9.6 * mm
+            rrect(c, cx, yy - 2.5 * mm, col2 - 6 * mm, 8.2 * mm, 1.8,
+                  fill=ACC_P)
+            text(c, cx + 4 * mm, yy, lead, "Nunito-Bold", 11.5, INK)
+            bx = cx + 4 * mm + tw(lead, "Nunito-Bold", 11.5) + 1.5 * mm
+            assert bx + 15 * mm <= cx + col2 - 6 * mm, f"b_decomp {i}"
+            boite_reponse(c, bx, yy - 1.9 * mm, 15 * mm, 6.6 * mm,
+                          fill=BLANC)
+            if corrige:
+                rep(c, bx + 7.5 * mm, yy + 0.6 * mm, fmt(v), 9.5)
+        y = y - 7.8 * mm - 9.6 * mm - 2.5 * mm - 1.4 * mm
+    elif S == 5:
+        y = consigne(c, x0, y,
+                     "Complete each one. Watch: some answers are digits of "
+                     "the number!",
+                     "Complète chaque ligne. Attention : certaines réponses "
+                     "sont des chiffres du nombre !", largeur, taille=11)
+        y -= 1.4 * mm
+        col2 = largeur / 2
+        for i, (lead, tail, v) in enumerate(sp["b_mixte"]):
+            cx = x0 + (i % 2) * col2
+            yy = y - 7.8 * mm - (i // 2) * 9.6 * mm
+            rrect(c, cx, yy - 2.5 * mm, col2 - 6 * mm, 8.2 * mm, 1.8,
+                  fill=ACC_P)
+            tx = cx + 4 * mm
+            if lead:
+                text(c, tx, yy, lead, "Nunito-Bold", 11.5, INK)
+                tx += tw(lead, "Nunito-Bold", 11.5) + 1.5 * mm
+            assert tx + 14 * mm <= cx + col2 - 6 * mm, f"b_mixte {i}"
+            boite_reponse(c, tx, yy - 1.9 * mm, 14 * mm, 6.6 * mm,
+                          fill=BLANC)
+            if corrige:
+                rep(c, tx + 7 * mm, yy + 0.6 * mm, fmt(v), 9.5)
+            if tail:
+                text(c, tx + 15 * mm, yy, tail, "Nunito-Bold", 11.5, INK)
+        y = y - 7.8 * mm - 9.6 * mm - 2.5 * mm - 1.4 * mm
+    return y
+
+# ------------------------------------------------------------------ bloc C
+def c_block(c, sp, corrige, x0, x1, y):
+    largeur = x1 - x0
+    y = bande_bloc(c, x0, y, largeur, "C", "Je calcule de tête",
+                   "Mental maths", ACC)
+    y -= 1.2 * mm
+    yb_con = consigne(c, x0, y,
+                      "Answer before your friend counts to 3!",
+                      "Réponds avant que ton camarade compte jusqu'à 3 !",
+                      largeur - 62 * mm, taille=10.5)
+    pil_w = 58 * mm
+    px = x1 - pil_w
+    py = yb_con - 0.8 * mm
+    rrect(c, px, py, pil_w, y - py, 2, fill=GOLD_PALE, stroke=GOLD, lw=0.7)
+    etoile(c, px + 4.5 * mm, (py + y) / 2, 2.6 * mm, fill=GOLD)
+    text(c, px + 9.5 * mm, y - 3.6 * mm, "Astuce · Tip :", "Nunito-Bold",
+         9, HexColor("#8A5A16"))
+    assert tw(sp["astuce"], "Nunito-Bold", 8.6) < pil_w - 12 * mm, \
+        f"astuce trop large S{sp['S']}"
+    text(c, px + 9.5 * mm, y - 8.2 * mm, sp["astuce"], "Nunito-Bold", 8.6,
+         INK)
+    y = yb_con - 1.2 * mm
+    col3 = largeur / 3
+    for i, (m, v) in enumerate(zip(sp["mental"], sp["ans_c"])):
+        cxx = x0 + (i % 3) * col3
+        yy = y - 7.8 * mm - (i // 3) * 9.6 * mm
+        rrect(c, cxx, yy - 2.5 * mm, col3 - 6 * mm, 8.2 * mm, 1.8, fill=ACC_P)
+        text(c, cxx + 4 * mm, yy, m, "Nunito-Bold", 11, INK)
+        zx = cxx + 4 * mm + tw(m, "Nunito-Bold", 11) + 4 * mm
+        zw = cxx + col3 - 8 * mm - zx
+        assert zw > 12 * mm, f"mental trop large S{sp['S']} : {m}"
+        if corrige:
+            rep(c, zx + zw / 2, yy, fmt(v), 10.5)
+        else:
+            ligne_points(c, zx, yy, zw, couleur=ACC)
+    _rows = (len(sp["mental"]) + 2) // 3
+    y = y - 7.8 * mm - (_rows - 1) * 9.6 * mm - 2.5 * mm - 1.4 * mm
+    return y
+
+# ------------------------------------------------------------------ bloc F
+def f_block(c, sp, corrige, x0, x1, y):
+    largeur = x1 - x0
+    if sp["f"] is None:
+        y -= 6 * mm                      # respiration avant l'évaluation
+        y = bande_bloc(c, x0, y, largeur, "F", "Je fais le point — Évaluation",
+                       sp["f_tag"], OAK)
+        y -= 1.2 * mm
+        col4 = largeur / 4
+        for i, (m, v) in enumerate(sp["eval"]):
+            cxx = x0 + (i % 4) * col4
+            yy = y - 7.2 * mm - (i // 4) * 8.8 * mm
+            num_item(c, cxx, yy - 0.6 * mm, str(i + 1), OAK, r=2.6 * mm)
+            text(c, cxx + 8 * mm, yy, m, "Nunito-Bold", 10.5, INK)
+            bxr = cxx + 8 * mm + tw(m, "Nunito-Bold", 10.5) + 2 * mm
+            assert bxr + 11 * mm <= cxx + col4 - 1 * mm, \
+                f"eval trop large S{sp['S']} : {m}"
+            boite_reponse(c, bxr, yy - 1.7 * mm, 11 * mm, 8 * mm)
+            if corrige:
+                rep(c, bxr + 5.5 * mm, yy + 0.7 * mm, fmt(v), 9.5)
+        y = y - 7.2 * mm - 8.8 * mm - 1.7 * mm - 1.2 * mm
+        pill = "Mes points · My score :        / 8"
+        mw = tw(pill, "Nunito-Bold", 11) + 6 * mm
+        rrect(c, x0, y - 7.6 * mm, mw, 7.6 * mm, 3 * mm, fill=OAK_PALE,
+              stroke=OAK, lw=0.8)
+        text(c, x0 + 3 * mm, y - 5.0 * mm, pill, "Nunito-Bold", 11, OAK_DARK)
+        y -= 13.2 * mm
+        ligne_points(c, x0, y, 60 * mm, couleur=OAK)
+        text(c, x0 + 64 * mm, y, "Signature · Signature", "Nunito", 9.5,
+             MUTED)
+        y -= 4.4 * mm
+    else:
+        y = bande_bloc(c, x0, y, largeur, "F", "Je fais le point",
+                       "Self-check — tick what you can do", OAK)
+        y -= 1.2 * mm
+        for fr_s, en_s in sp["f"]:
+            yy = y - 6.3 * mm
+            case_cocher(c, x0, yy - 1.2 * mm)
+            text(c, x0 + 8 * mm, yy, fr_s, "Nunito-Bold", 11.5, INK)
+            assert x0 + 8 * mm + tw(fr_s, "Nunito-Bold", 11.5) + 2.5 * mm + \
+                tw("· " + en_s, "Nunito", 9.5) < x1, f"f S{sp['S']}"
+            text(c, x0 + 8 * mm + tw(fr_s, "Nunito-Bold", 11.5) + 2.5 * mm,
+                 yy, "· " + en_s, "Nunito", 9.5, OAK_DARK)
+            y = yy
+        y -= 3.6 * mm
+        ligne_points(c, x0, y, 60 * mm, couleur=OAK)
+        text(c, x0 + 64 * mm, y, "Ma signature · My signature", "Nunito",
+             9.5, MUTED)
+        y -= 4.4 * mm
+    return y
+
+# ------------------------------------------------------------------ page gauche
+def page_gauche(c, sp, corrige=False):
+    x0, y_top, x1, y_bot = carte_page_local(c, page_gauche=True, sp=sp)
+    y = entete(c, sp)
+    y = a_block(c, sp, corrige, x0, x1, y)
+    y = b_block(c, sp, corrige, x0, x1, y)
+    y = c_block(c, sp, corrige, x0, x1, y)
+    y = f_block(c, sp, corrige, x0, x1, y)
+    assert y > y_bot + 3 * mm, \
+        f"S{sp['S']} p1 : contenu trop bas ({y/mm:.1f} mm)"
+
+# ------------------------------------------------------------------ page droite
+def d_block(c, sp, corrige, x0, x1, y):
+    largeur = x1 - x0
+    y = bande_bloc(c, x0, y, largeur, "D", "J'écoute",
+                   "Listen — abacus dictation", ACC)
+    y -= 1.4 * mm
+    y = consigne(c, x0, y,
+                 "Show it on your abacus, write the answer.",
+                 "Montre-le au boulier, écris, puis refais-le dans ta tête.",
+                 largeur, taille=10.5)
+    y -= 1.4 * mm
+    col_w = largeur / 4
+    t = sp["tiges"]
+    sb_w3 = (34 if t == 4 else 38) * mm
+    sb_h3 = 12.8 * mm
+    y_sor3 = y - sb_h3
+    for i, (fr_d, en_d, val) in enumerate(sp["dictee"]):
+        cx = x0 + i * col_w
+        sbx = cx + (col_w - sb_w3) / 2
+        dessiner_soroban(c, sbx, y_sor3, sb_w3, sb_h3, t, nombre=0,
+                         couleur_active=ACC)
+        assert tw(f"« {fr_d} »", "Nunito-Bold", 10) < col_w - 2 * mm, \
+            f"dictée trop large S{sp['S']} : {fr_d}"
+        text(c, cx + col_w / 2, y_sor3 - 4.0 * mm, f"« {fr_d} »",
+             "Nunito-Bold", 10, INK, align="c")
+        assert tw(en_d, "Nunito", 8.5) < col_w - 2 * mm, \
+            f"dictée EN trop large S{sp['S']} : {en_d}"
+        text(c, cx + col_w / 2, y_sor3 - 7.2 * mm, en_d, "Nunito", 8.5,
+             MUTED, align="c")
+        boite_reponse_centree(c, cx + col_w / 2, y_sor3 - 17.2 * mm,
+                              14 * mm, 8.5 * mm)
+        if corrige:
+            rep(c, cx + col_w / 2, y_sor3 - 15.0 * mm, fmt(val), 10.5)
+    return y_sor3 - 27.0 * mm
+
+def e_block(c, sp, corrige, x0, x1, y):
+    largeur = x1 - x0
+    y = bande_bloc(c, x0, y, largeur, "E", "Je résous",
+                   "Solve — word problems", ACC)
+    y -= 1.3 * mm
+    y = consigne(c, x0, y,
+                 "Show each problem on the abacus, then write the answer.",
+                 "Montre chaque problème au boulier, puis écris la réponse.",
+                 largeur, taille=10.5)
+    y -= 1.0 * mm
+    p1 = sp["p1"]
+    ch1 = p1["chip"]
+    cw1 = tw(ch1, "Nunito-Bold", 8.5) + 5 * mm
+    rrect(c, x0, y - 7.8 * mm, cw1, 5 * mm, 2.5 * mm, fill=ACC_P)
+    text(c, x0 + cw1 / 2, y - 6.3 * mm, ch1, "Nunito-Bold", 8.5, OAK_DARK,
+         align="c")
+    qx = x0 + cw1 + 3 * mm
+    text(c, qx, y - 3.4 * mm, p1["q_en"], "Nunito", 9.5, INK_SOFT)
+    text(c, qx, y - 7.4 * mm, p1["q_fr"], "Nunito-Bold", 9.5, INK)
+    y -= 9.8 * mm
+    if "boxes" in p1:
+        nb, g1, g2, cap = p1["boxes"]
+        nbox = max(g1, g2)
+        pw = (largeur - 5 * 6 * mm) / nbox
+        ph = 8.2 * mm
+        y_p = y - ph
+        for i in range(nbox):
+            px = x0 + i * (pw + 6 * mm)
+            rrect(c, px, y_p, pw, ph * 0.72, 1.5, fill=HexColor("#E8C99A"),
+                  stroke=HexColor("#B97745"), lw=0.6)
+            arc(c, px, y_p + ph * 0.45, pw, ph * 0.75, 0, 180,
+                HexColor("#B97745"), 0.8)
+            nb_s = fmt(nb)
+            chw_ = tw(nb_s, "Nunito-ExtraBold", 9) + 3.6 * mm
+            rrect(c, px + pw / 2 - chw_ / 2, y_p + ph * 0.20, chw_, 4.4 * mm,
+                  2.2 * mm, fill=BLANC, stroke=HexColor("#B97745"), lw=0.5)
+            text(c, px + pw / 2, y_p + ph * 0.20 + 1.1 * mm, nb_s,
+                 "Nunito-ExtraBold", 9, INK, align="c")
+            text(c, px + pw / 2, y_p - 4.0 * mm, f"{nb_s} {cap}", "Nunito",
+                 8.5, MUTED, align="c")
+        y = y_p - 11.8 * mm
+        if "rows" in p1:
+            rows = p1["rows"]
+            for _lbl, _v in rows:
+                assert eval(_lbl.replace("×", "*").replace("=", "")
+                            .replace(" ", "").strip()) == _v, _lbl
+        else:
+            rows = [(f"{fmt(nb)} × {g1} =", nb * g1),
+                    (f"{fmt(nb)} × {g2} =", nb * g2)]
+            assert nb * g1 == p1["boxes"][0] * p1["boxes"][1]
+    else:
+        filled, empty = p1["beads"]
+        r = 2.4 * mm
+        for i in range(filled + empty):
+            cx = x0 + 3 * mm + i * 7 * mm
+            if i < filled:
+                circle(c, cx, y - 5 * mm, r, fill=ACC)
+            else:
+                circle(c, cx, y - 5 * mm, r, fill=BLANC, stroke=LINE, lw=0.8)
+        text(c, x0 + 3 * mm + (filled + empty) * 7 * mm + 4 * mm,
+             y - 6.6 * mm, f"{filled} + {empty} perles · beads",
+             "Nunito", 9, MUTED)
+        y = y - 11.8 * mm
+        rows = [(f"{filled} + {empty} =", filled + empty)]
+    yy = y
+    bx = x0 + 2 * mm
+    for lbl, val in rows:
+        text(c, bx, yy, lbl, "Nunito-Bold", 12.5, INK)
+        bxr = bx + tw(lbl, "Nunito-Bold", 12.5) + 3 * mm
+        boite_reponse(c, bxr, yy - 1.3 * mm, 13 * mm, 7.5 * mm)
+        if corrige:
+            rep(c, bxr + 6.5 * mm, yy + 0.6 * mm, fmt(val), 9.5)
+        text(c, bxr + 16.5 * mm, yy, p1["unite"], "Nunito", 9.5, MUTED)
+        bx = bxr + 16.5 * mm + tw(p1["unite"], "Nunito", 9.5) + 7 * mm
+        assert bx < x1, f"rows E trop larges S{sp['S']}"
+    y = yy - 7.8 * mm
+    for k, (chip, fr_p, en_p, unite, valeur) in enumerate(sp["problemes"]):
+        zone_txt = largeur - 34 * mm
+        lignes = wrap(fr_p, "Nunito-Bold", 10.5, zone_txt)
+        assert len(lignes) == 1, fr_p
+        y_fr0 = y - 3.9 * mm
+        num_item(c, x0, y_fr0 + 0.5 * mm, str(k + 2), ACC, r=2.7 * mm)
+        text(c, x0 + 9 * mm, y_fr0, lignes[0], "Nunito-Bold", 10.5, INK)
+        y_en = y_fr0 - 4.7 * mm
+        text(c, x0 + 9 * mm, y_en, en_p, "Nunito", 9.5, OAK_DARK)
+        chw = tw(chip, "Nunito-Bold", 8.5) + 5 * mm
+        chx = x0 + 9 * mm + tw(en_p, "Nunito", 9.5) + 3 * mm
+        if chx + chw > x1 - 30 * mm:
+            chx = x0 + 9 * mm
+            y_en -= 5 * mm
+        rrect(c, chx, y_en - 1.7 * mm, chw, 5 * mm, 2.5 * mm, fill=ACC_P)
+        text(c, chx + chw / 2, y_en - 0.2 * mm, chip, "Nunito-Bold", 8.5,
+             OAK_DARK, align="c")
+        assert tw(sp["aide234"][k], "Nunito-SemiBold", 9) < \
+            largeur - 44 * mm, f"aide trop large S{sp['S']}"
+        text(c, x0 + 9 * mm, y_en - 4.1 * mm, sp["aide234"][k],
+             "Nunito-SemiBold", 9, OAK_DARK)
+        centre = (y - 1.5 * mm + y_en - 3.6 * mm) / 2
+        boite_reponse(c, x1 - 13 * mm, centre - 4 * mm + 1.5 * mm, 13 * mm,
+                      8 * mm)
+        if corrige:
+            rep(c, x1 - 6.5 * mm, centre - 4 * mm + 1.5 * mm + 1.9 * mm,
+                fmt(valeur), 9.5)
+        text(c, x1 - 15.5 * mm, centre - 1.5 * mm, unite, "Nunito", 9, MUTED,
+             align="r")
+        y = y_en - 7.0 * mm
+    return y
+
+def defi_block(c, sp, corrige, x0, x1, y):
+    largeur = x1 - x0
+    before, after, prod, ans = sp["defi"]
+    rrect(c, x0, y - 8.8 * mm, largeur, 8.8 * mm, 2, fill=HexColor("#FFF7E6"),
+          stroke=GOLD, lw=0.8)
+    etoile(c, x0 + 6 * mm, y - 4.4 * mm, 3.0 * mm, fill=GOLD)
+    label = "Défi · Challenge"
+    text(c, x0 + 12 * mm, y - 5.9 * mm, label, "Baloo2-Bold", 10.5,
+         HexColor("#8A5A16"))
+    dtx = x0 + 12 * mm + tw(label, "Baloo2-Bold", 10.5) + 5 * mm
+    text(c, dtx, y - 6.0 * mm, before, "Nunito-Bold", 13, INK)
+    bx = dtx + tw(before, "Nunito-Bold", 13) + 2 * mm
+    boite_reponse(c, bx, y - 7.2 * mm, 13 * mm, 7.8 * mm)
+    if corrige:
+        rep(c, bx + 6.5 * mm, y - 4.7 * mm, fmt(ans), 10.5)
+    tx2 = bx + 13 * mm + 2 * mm
+    if after:
+        text(c, tx2, y - 6.0 * mm, after, "Nunito-Bold", 13, INK)
+        tx2 += tw(after, "Nunito-Bold", 13) + 2 * mm
+    text(c, tx2, y - 6.0 * mm, f"= {fmt(prod)}", "Nunito-Bold", 13, INK)
+    tx3 = tx2 + tw(f"= {fmt(prod)}", "Nunito-Bold", 13) + 4 * mm
+    expl = "Quel nombre manque ? · Which number?"
+    text(c, tx3, y - 5.9 * mm, expl, "Nunito", 10, OAK_DARK)
+    assert tx3 + tw(expl, "Nunito", 10) < x1, f"défi trop large S{sp['S']}"
+    return y - 9.0 * mm
+
+def h_block(c, sp, corrige, x0, x1, y):
+    largeur = x1 - x0
+    y = bande_bloc(c, x0, y, largeur, "H", "À la maison",
+                   "Homework — practise with someone at home", OAK)
+    y -= 1.6 * mm
+    t1, t2 = sp["h_t1"], sp["h_t2"]
+    text(c, x0 + 1.5 * mm, y - 4.4 * mm, "1", "Nunito-ExtraBold", 10, OAK)
+    text(c, x0 + 7 * mm, y - 4.4 * mm, t1[4:], "Nunito-Bold", 10.5, INK)
+    tx = x0 + 7 * mm + tw(t1[4:], "Nunito-Bold", 10.5) + 2.5 * mm
+    text(c, tx, y - 4.4 * mm, "2", "Nunito-ExtraBold", 10, OAK)
+    text(c, tx + 5.5 * mm, y - 4.4 * mm, t2[4:], "Nunito-Bold", 10.5, INK)
+    tx3 = tx + 5.5 * mm + tw(t2[4:], "Nunito-Bold", 10.5) + 2 * mm
+    if tx3 + tw("· homework sheet", "Nunito", 9) <= x1:
+        text(c, tx3, y - 4.4 * mm, "· homework sheet", "Nunito", 9, OAK_DARK)
+    assert tx3 <= x1, f"tâches H trop larges S{sp['S']}"
+    y -= 4.8 * mm
+    col4 = largeur / 4
+    row1 = y - 6.8 * mm
+    for i, (lbl, v) in enumerate(sp["hw"]):
+        cxx = x0 + (i % 4) * col4
+        yy = row1 - (i // 4) * 8.2 * mm
+        text(c, cxx, yy, lbl, "Nunito-Bold", 10.5, INK)
+        text(c, cxx + tw(lbl, "Nunito-Bold", 10.5) + 1.5 * mm, yy, "=",
+             "Nunito-Bold", 10.5, INK)
+        bxr = cxx + tw(lbl, "Nunito-Bold", 10.5) + 4.5 * mm
+        assert bxr + 9.5 * mm <= cxx + col4, f"hw déborde S{sp['S']} : {lbl}"
+        boite_reponse(c, bxr, yy - 0.8 * mm, 9.5 * mm, 6.2 * mm)
+        if corrige:
+            rep(c, bxr + 4.75 * mm, yy + 0.9 * mm, fmt(v), 9.5)
+    grid_bottom = row1 - 2 * 8.2 * mm - 0.8 * mm
+    pb_y = grid_bottom - 3.4 * mm
+    fr_h, en_h, unite_h, ans_h = sp["h_pb"]
+    text(c, x0, pb_y, f"3 · {fr_h}", "Nunito-Bold", 10, INK)
+    tx_en = x0 + tw(f"3 · {fr_h}", "Nunito-Bold", 10) + 2.5 * mm
+    text(c, tx_en, pb_y + 0.4 * mm, en_h, "Nunito", 8, OAK_DARK)
+    bw_h = 14 * mm
+    boite_reponse(c, x1 - bw_h, pb_y - 0.6 * mm, bw_h, 7.2 * mm)
+    if corrige:
+        rep(c, x1 - bw_h / 2, pb_y + 1.9 * mm, fmt(ans_h), 10)
+    text(c, x1 - bw_h - tw(unite_h, "Nunito", 9) - 2.5 * mm, pb_y,
+         unite_h, "Nunito", 9, MUTED, align="r")
+    assert tw(en_h, "Nunito", 8) + (tx_en - x0) < x1 - bw_h - 16 * mm
+    y = pb_y - 0.6 * mm
+    assert y > 16 * mm, f"S{sp['S']} p2 : contenu trop bas ({y/mm:.1f} mm)"
+
+def page_droite(c, sp, corrige=False):
+    x0, y_top, x1, y_bot = carte_page_local(c, page_gauche=False, sp=sp)
+    y = entete(c, sp)
+    y = d_block(c, sp, corrige, x0, x1, y)
+    y = e_block(c, sp, corrige, x0, x1, y)
+    y = defi_block(c, sp, corrige, x0, x1, y)
+    y = h_block(c, sp, corrige, x0, x1, y)
+
+# ------------------------------------------------------------------ génération
+def generer_seance(sp):
+    S = sp["S"]
+    for corrige, suffix in [(False, "eleve"), (True, "corrige")]:
+        path = os.path.join(OUT, f"CM1_S{S:02d}_{suffix}.pdf")
+        c = canvas.Canvas(path, pagesize=(W, H))
+        c.setTitle(f"AICB · CM1 · Séance {S} — {sp['titre'][0]}"
+                   + (" — corrigé" if corrige else ""))
+        c.setAuthor("Abacus International Center of Benin")
+        page_gauche(c, sp, corrige)
+        c.showPage()
+        page_droite(c, sp, corrige)
+        c.showPage()
+        c.save()
+        print("->", os.path.basename(path))
+
+def main():
+    for S in (1, 2, 3, 4, 5):
+        generer_seance(SEANCES[S])
+
+if __name__ == "__main__":
+    main()

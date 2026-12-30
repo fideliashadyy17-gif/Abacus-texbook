@@ -693,7 +693,7 @@ def chip_formule(c, cx, cy, txt, fill, taille=7, txt_color=BLANC):
 
 def carte_page(c, w, h, page_gauche=True, numero=None, niveau=5, titre_sceance="",
                tag_module="", marge_g=14 * mm, marge_d=14 * mm, marge_h=14 * mm,
-               marge_b=14 * mm):
+               marge_b=14 * mm, footer=None):
     """Fond de page + en-tête + pied. Retourne la zone de contenu (x0, y_top,
     x1, y_bottom) et dessine l'en-tête."""
     acc = ACCENT[niveau]
@@ -712,7 +712,7 @@ def carte_page(c, w, h, page_gauche=True, numero=None, niveau=5, titre_sceance="
     tx0 = marge_g + (18 * mm if page_gauche else 0)
     tx1 = w - marge_d - (0 if page_gauche else 18 * mm)
     text(c, (tx0 + tx1) / 2, yb,
-         "Abacus · Livre de l'élève · CE2 — AICB · Oak International School",
+         footer or "Abacus · Livre de l'élève · CE2 — AICB · Oak International School",
          "Nunito", 8.2, MUTED, align="c")
     if numero is not None:
         px = marge_g if page_gauche else w - marge_d - 8 * mm
