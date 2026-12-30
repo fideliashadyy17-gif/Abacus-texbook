@@ -297,6 +297,126 @@ def page_utilisation(c):
     assert y > 22 * mm, f"utilisation : contenu trop bas ({y / mm:.1f} mm)"
 
 
+
+# ------------------------------------------------------------------ p5 MYP
+STRANDS = {
+    "M1": ("Number — review of × and ÷ facts",
+           "Nombres — révision des × et ÷", "A"),
+    "M2": ("Number — place value to 999 999",
+           "Nombres — valeur des chiffres jusqu'à 999 999", "A"),
+    "M3": ("Number — written multiplication, partial products",
+           "Nombres — multiplication posée, produits partiels", "A"),
+    "M4": ("Number — written division with remainders",
+           "Nombres — division posée avec reste", "A"),
+    "M5": ("Number — mental and written strategies",
+           "Nombres — stratégies mentales et écrites", "A · D"),
+    "M6": ("Number — fractions of a whole, equivalence",
+           "Nombres — fractions d'un tout, équivalences", "A · B"),
+    "M7": ("Measurement — units, perimeter, money",
+           "Mesures — unités, périmètre, monnaie", "D"),
+    "M8": ("Processes — mental strategies (anzan)",
+           "Processus — calcul mental (anzan)", "C"),
+    "M9": ("Number — multi-step real-life problems",
+           "Nombres — problèmes concrets à 2 étapes", "D"),
+    "M10": ("Statistics — tables and bar graphs",
+            "Statistiques — tableaux et graphiques à barres", "B · C"),
+    "M11": ("All strands — review and final check",
+            "Toutes les branches — révision et bilan", "A–D"),
+}
+
+
+def page_myp(c):
+    rect(c, 0, 0, W, H, fill=PAPER)
+    rect(c, 0, H - 2.2 * mm, W, 2.2 * mm, fill=ACC)
+    x0, x1 = 16 * mm, W - 16 * mm
+    largeur = x1 - x0
+    y = H - 30 * mm
+    text(c, x0, y, "Alignement IB MYP 1", "Baloo2-ExtraBold", 17, INK)
+    text(c, x0, y - 6.6 * mm,
+         "IB MYP 1 · Mathematics (Year 1) — CM2 / Grade 6",
+         "Nunito-Bold", 11, OAK_DARK)
+    line(c, x0, y - 10.4 * mm, x1, y - 10.4 * mm, ACC, 1.0)
+    y -= 18 * mm
+    y = bilingue(c, x0, y,
+                 "CM2 / Grade 6 is our IB MYP 1 year. Every exercise in "
+                 "this book is printed in English and in French — the "
+                 "English side follows MYP 1 wording, and the table "
+                 "below shows where each module fits.",
+                 "Le CM2 / Grade 6 est notre année IB MYP 1. Chaque "
+                 "exercice du livre est imprimé en anglais et en "
+                 "français — la version anglaise suit le vocabulaire "
+                 "MYP 1, et le tableau ci-dessous montre où se place "
+                 "chaque module.",
+                 size_en=10.5, size_fr=10.5, maxw=largeur)
+    y -= 3 * mm
+    text(c, x0 + 13 * mm, y, "Module", "Nunito-Bold", 8.5, MUTED)
+    text(c, x0 + 62 * mm, y, "Contenu MYP 1 · MYP 1 content",
+         "Nunito-Bold", 8.5, MUTED)
+    text(c, x1 - 2 * mm, y, "Critères", "Nunito-Bold", 8.5, MUTED,
+         align="r")
+    y -= 1.6 * mm
+    row_h = 13.2 * mm
+    for i, (mid, mfr, men, _sl) in enumerate(MODULES):
+        ry = y - i * row_h
+        if i % 2 == 0:
+            rect(c, x0, ry - row_h, largeur, row_h, fill=ACC_P)
+        rrect(c, x0 + 2 * mm, ry - row_h / 2 - 2.5 * mm, 9 * mm, 5 * mm,
+              2.5 * mm, fill=ACC)
+        text(c, x0 + 6.5 * mm, ry - row_h / 2 + 0.4 * mm, mid,
+             "Baloo2-ExtraBold", 9, BLANC, align="c")
+        strand_en, strand_fr, crit = STRANDS[mid]
+        assert tw(mfr, "Nunito-Bold", 9.5) + \
+            tw(" · " + men, "Nunito", 8) <= x1 - 13 * mm - 24 * mm \
+            - x0, mid
+        text(c, x0 + 13 * mm, ry - 4.2 * mm, mfr, "Nunito-Bold", 9.5,
+             INK)
+        text(c, x0 + 13 * mm + tw(mfr, "Nunito-Bold", 9.5) + 2 * mm,
+             ry - 4.2 * mm, "· " + men, "Nunito", 8, MUTED)
+        text(c, x0 + 62 * mm, ry - 8.0 * mm, strand_en, "Nunito", 8.2,
+             INK_SOFT)
+        text(c, x0 + 62 * mm, ry - 11.2 * mm, strand_fr, "Nunito", 8.2,
+             OAK_DARK)
+        pw = tw(crit, "Nunito-Bold", 8.5) + 6 * mm
+        rrect(c, x1 - pw - 3 * mm, ry - row_h / 2 - 2.3 * mm, pw,
+              4.6 * mm, 2.3 * mm, fill=BLANC, stroke=ACC, lw=0.6)
+        text(c, x1 - 3 * mm - pw / 2, ry - row_h / 2 + 0.5 * mm, crit,
+             "Nunito-Bold", 8.5, ACC, align="c")
+    y = y - len(MODULES) * row_h - 4 * mm
+    # critères d'évaluation MYP
+    hb = 36 * mm
+    rrect(c, x0, y - hb, largeur, hb, 2.5, fill=BLANC, stroke=GOLD,
+          lw=0.9)
+    etoile(c, x0 + 8 * mm, y - 6.2 * mm, 2.8 * mm, fill=GOLD)
+    text(c, x0 + 14 * mm, y - 7.2 * mm,
+         "Les 4 critères d'évaluation MYP · The 4 MYP assessment "
+         "criteria", "Baloo2-Bold", 11.5, INK)
+    crits = [
+        ("A · Knowing and understanding", "Savoir et comprendre"),
+        ("B · Investigating patterns", "Chercher des régularités"),
+        ("C · Communicating", "Communiquer"),
+        ("D · Applying in real-life contexts", "Appliquer au réel"),
+    ]
+    cw = (largeur - 8 * mm) / 2
+    for j, (en_c, fr_c) in enumerate(crits):
+        cx = x0 + 4 * mm + (j % 2) * (cw + 2 * mm)
+        cy = y - 11.5 * mm - (j // 2) * 9.6 * mm
+        circle(c, cx + 2.6 * mm, cy - 2.6 * mm, 2.6 * mm, fill=ACC)
+        text(c, cx + 2.6 * mm, cy - 3.8 * mm, en_c[0],
+             "Baloo2-ExtraBold", 9, BLANC, align="c")
+        text(c, cx + 8 * mm, cy - 3.4 * mm, en_c, "Nunito-Bold", 8.6,
+             INK)
+        text(c, cx + 8 * mm, cy - 7.0 * mm, fr_c, "Nunito", 8, MUTED)
+        right_c = x0 + 4 * mm + (j % 2) * (cw + 2 * mm) + cw
+        assert cx + 8 * mm + tw(en_c, "Nunito-Bold", 8.6) <= right_c \
+            + 2 * mm, en_c
+    text(c, x0 + 14 * mm, y - hb + 3.4 * mm,
+         "Les 12 pages « Je fais le point » (/8) nourrissent le "
+         "critère A · The twelve /8 check-ups feed criterion A.",
+         "Nunito", 8.6, OAK_DARK)
+    pied_garde(c)
+    assert y - hb > 20 * mm, f"MYP : contenu trop bas ({(y - hb) / mm:.1f} mm)"
+
+
 # ------------------------------------------------------------------ p5
 def page_boulier(c):
     rect(c, 0, 0, W, H, fill=PAPER)
@@ -471,6 +591,8 @@ def generer_garde(path):
     c.showPage()
     page_utilisation(c)
     c.showPage()
+    page_myp(c)
+    c.showPage()
     page_boulier(c)
     c.showPage()
     page_sommaire(c, MODULES[:6])
@@ -607,19 +729,20 @@ def assembler(out_path):
         doc.insert_pdf(pymupdf.open(os.path.join(
             OUT, f"CM2_S{S:02d}_manuel.pdf")))
     doc.insert_pdf(pymupdf.open(os.path.join(TMP, "back.pdf")))
-    assert len(doc) == 78, len(doc)
+    assert len(doc) == 79, len(doc)
     toc = [[1, "Couverture · Cover", 1],
            [1, "Page de titre · Title page", 2],
            [1, "Crédits · Credits", 3],
            [1, "Comment utiliser ce guide · How to use this guide", 4],
-           [1, "Le boulier en classe · The abacus in class", 5],
-           [1, "Sommaire · Contents", 6]]
+           [1, "Alignement IB MYP 1 · MYP 1 alignment", 5],
+           [1, "Le boulier en classe · The abacus in class", 6],
+           [1, "Sommaire · Contents", 7]]
     for mid, mfr, _men, sl in MODULES:
-        toc.append([1, f"{mid} · {mfr}", ALL[sl[0]]["pages"][0]])
+        toc.append([1, f"{mid} · {mfr}", ALL[sl[0]]["pages"][0] + 1])
         for S in sl:
             toc.append([2, f"S{S} · {ALL[S]['titre'][0]}",
-                        ALL[S]["pages"][0]])
-    toc.append([1, "Quatrième de couverture · Back cover", 78])
+                        ALL[S]["pages"][0] + 1])
+    toc.append([1, "Quatrième de couverture · Back cover", 79])
     doc.set_toc(toc)
     doc.set_metadata({"title": "AICB · CM2 · Manuel de l'enseignant "
                       "complet · Teacher's Guide — Édition 2027-2028",
@@ -634,7 +757,7 @@ def main():
     garde = os.path.join(TMP, "garde.pdf")
     back = os.path.join(TMP, "back.pdf")
     generer_garde(garde)
-    print("-> garde (7 pages)")
+    print("-> garde (8 pages)")
     generer_back(back)
     print("-> back cover")
     out = os.path.join(OUT, "CM2_manuel_enseignant_complet.pdf")
