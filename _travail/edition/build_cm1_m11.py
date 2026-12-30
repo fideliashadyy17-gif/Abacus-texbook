@@ -335,7 +335,7 @@ def make_spec(S):
              "One third of 24 FCFA.", "FCFA", 8),
         ]
         assert 205 // 5 + 3 == 44 and 24 // 3 == 8
-        sp["defi"] = ("", " × 7 = 1 638", "1 638", "234")
+        sp["defi"] = ("", " × 7", "1 638", "234")
         assert 234 * 7 == 1638
         sp["h_t1"] = "1 · Refais l'évaluation sans erreur."
         sp["h_t2"] = "2 · Fiche « À la maison » : 12 calculs, 10 problèmes."
@@ -428,7 +428,7 @@ def make_spec(S):
              "45 000, then minus 9 000.", "nombre", 36000),
         ]
         assert 45000 - 9000 == 36000
-        sp["defi"] = ("", " × 7 = 1 638", "1 638", "234")
+        sp["defi"] = ("", " × 7", "1 638", "234")
         assert 234 * 7 == 1638
         sp["h_t1"] = "1 · Écoute et pose 630."
         sp["h_t2"] = "2 · Fiche « À la maison » : 12 calculs, 10 problèmes."
@@ -521,7 +521,7 @@ def make_spec(S):
              "One quarter of 36 marbles.", "billes", 9),
         ]
         assert 455 // 5 - 4 == 87 and 36 // 4 == 9
-        sp["defi"] = ("", " × 6 = 3 600", "3 600", "600")
+        sp["defi"] = ("", " × 6", "3 600", "600")
         assert 600 * 6 == 3600
         sp["h_t1"] = "1 · Refais le bilan avec un camarade."
         sp["h_t2"] = "2 · Fiche « À la maison » : 12 calculs, 10 problèmes."

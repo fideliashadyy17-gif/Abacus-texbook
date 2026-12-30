@@ -548,7 +548,7 @@ def a_block(c, sp, corrige, x0, x1, y):
             text(c, cx, yb, ans, "Nunito-ExtraBold", 14, INK, align="c")
             text(c, cx, yb - 5.0 * mm, f"{en} · {fr}", "Nunito", 8.5,
                  MUTED, align="c")
-        y = y - 36.5 * mm
+        y = y - 35.5 * mm
     elif S == 23:
         bw = 74 * mm
         _parts_barre(c, x0, y - 9 * mm, bw, 9 * mm, 2, 1)
@@ -633,21 +633,23 @@ def b_block(c, sp, corrige, x0, x1, y):
         col3 = largeur / 3
         for i, (kind, n, k, ans) in enumerate(sp["b"]):
             cx = x0 + (i % 3) * col3
-            yy = y - 8.5 * mm - (i // 3) * 16.5 * mm
+            yy = y - 8.5 * mm - (i // 3) * 14.5 * mm
             if kind == "cercle":
-                _parts_cercle(c, cx + 11 * mm, yy - 3.5 * mm, 7 * mm, n, k)
+                _parts_cercle(c, cx + 11 * mm, yy - 3.5 * mm, 6.2 * mm,
+                              n, k)
             elif kind == "barre":
                 _parts_barre(c, cx + 3 * mm, yy - 6.5 * mm, 25 * mm,
                              7 * mm, n, k)
             else:
-                _parts_grille(c, cx + 5 * mm, yy - 12 * mm, 13 * mm,
-                              12 * mm, n, k)
+                _parts_grille(c, cx + 5 * mm, yy - 10.5 * mm, 12 * mm,
+                              10.5 * mm, n, k)
             bx = cx + col3 - 24 * mm
             boite_reponse(c, bx, yy - 6.2 * mm, 15 * mm, 8.2 * mm,
                           fill=BLANC)
             if corrige:
                 rep(c, bx + 7.5 * mm, yy - 3.0 * mm, ans, 10.5)
-        y = y - 8.5 * mm - 16.5 * mm - 6 * mm
+        _nr = (len(sp["b"]) + 2) // 3
+        y = y - 8.5 * mm - (_nr - 1) * 14.5 * mm - 11.2 * mm
     elif S == 23:
         y = consigne(c, x0, y, "Write the fraction of the coloured length.",
                      "Écris la fraction de la longueur colorée.", largeur,
@@ -664,7 +666,8 @@ def b_block(c, sp, corrige, x0, x1, y):
                           fill=BLANC)
             if corrige:
                 rep(c, bx + 7.5 * mm, yy - 3.0 * mm, ans, 10.5)
-        y = y - 8.5 * mm - 16.5 * mm - 6 * mm
+        _nr = (len(sp["b"]) + 2) // 3
+        y = y - 8.5 * mm - (_nr - 1) * 16.5 * mm - 8.5 * mm
     else:
         y = consigne(c, x0, y,
                      "Same denominator: add or subtract the top numbers."

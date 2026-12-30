@@ -142,7 +142,7 @@ def make_spec(S):
             "Une étape à la fois : d'abord × ou ÷, puis + ou -.")
         sp["demo_m9"] = ("4 boîtes de 310 perles, puis 12 en plus.",
                          "4 boxes of 310 beads, then 12 more.", 4, 310,
-                         "par boîte", "310 × 4 = 1 240", 1240,
+                         "par boîte", "310 × 4 =", 1240,
                          "+ 12 =", 1252, 1252, "Total = 1 252 perles")
         sp["ligne"] = ("Étape 1 : je multiplie ou je partage. Étape 2 : "
                        "j'ajoute ou je retire.",
@@ -248,7 +248,7 @@ def make_spec(S):
             "phrase.")
         sp["demo_m9"] = ("2 sacs de 45 billes, puis 6 mangées.",
                          "2 bags of 45 marbles, then 6 eaten.", 2, 45,
-                         "par sac", "45 × 2 = 90", 90,
+                         "par sac", "45 × 2 =", 90,
                          "- 6 =", 84, 84, "Reste = 84 billes")
         sp["ligne"] = ("Une étape à la fois : × ou ÷ d'abord, puis + "
                        "ou -.",
@@ -674,24 +674,26 @@ def a_block_m9(c, sp, corrige, x0, x1, y):
              "Nunito-Bold", 11, MUTED)
     sw, sh = 44 * mm, 13 * mm
     sx = x1 - sw
-    dessiner_soroban(c, sx, y_p + (ph * 0.72 - sh) / 2 + 1 * mm, sw, sh, 4,
+    dessiner_soroban(c, sx, y_p + (ph * 0.72 - sh) / 2 + 2.5 * mm, sw, sh, 4,
                      nombre=total, fleches=True)
-    text(c, sx + sw / 2, y_p - 3.6 * mm, cap_sb, "Nunito-Bold", 9,
+    text(c, sx + sw / 2, y_p - 5.6 * mm, cap_sb, "Nunito-Bold", 9,
          OAK_DARK, align="c")
     assert tw(cap_sb, "Nunito-Bold", 9) <= zone_sb + 4 * mm, \
         "caption soroban trop large"
-    y = y_p - 9.2 * mm
+    y = y_p - 10.4 * mm
     eq_x = x0 + 2 * mm
     text(c, eq_x, y, eq1, "Nunito-Bold", 12, INK)
-    eq_x += tw(eq1, "Nunito-Bold", 12) + 3 * mm
+    eq_x += tw(eq1, "Nunito-Bold", 12) + 1.8 * mm
     if v1 != "":
-        text(c, eq_x, y, str(v1), "Nunito-ExtraBold", 12.5, INK)
-        eq_x += tw(str(v1), "Nunito-ExtraBold", 12.5) + 5 * mm
+        v1s = fmt(v1) if isinstance(v1, int) else str(v1)
+        text(c, eq_x, y, v1s, "Nunito-ExtraBold", 12.5, INK)
+        eq_x += tw(v1s, "Nunito-ExtraBold", 12.5) + 5 * mm
     if eq2:
         text(c, eq_x, y, eq2, "Nunito-Bold", 12, INK)
         eq_x += tw(eq2, "Nunito-Bold", 12) + 3 * mm
-        text(c, eq_x, y, str(v2), "Nunito-ExtraBold", 12.5, INK)
-        eq_x += tw(str(v2), "Nunito-ExtraBold", 12.5) + 5 * mm
+        v2s = fmt(v2) if isinstance(v2, int) else str(v2)
+        text(c, eq_x, y, v2s, "Nunito-ExtraBold", 12.5, INK)
+        eq_x += tw(v2s, "Nunito-ExtraBold", 12.5) + 5 * mm
     assert eq_x <= x1 - 4 * mm, f"équations A trop larges S{sp['S']}"
     y -= 1.6 * mm
     y = ligne_technique(c, x0, y, largeur, sp["ligne"][0], sp["ligne"][1],

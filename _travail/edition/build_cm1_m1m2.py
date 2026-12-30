@@ -745,7 +745,8 @@ def b_block(c, sp, corrige, x0, x1, y):
                           fill=BLANC)
             if corrige:
                 rep(c, bx + 7.5 * mm, yy + 0.6 * mm, fmt(v), 9.5)
-        y = y - 7.8 * mm - 9.6 * mm - 2.5 * mm - 1.4 * mm
+        _nr = (len(sp["b_decomp"]) + 1) // 2
+        y = y - 7.8 * mm - (_nr - 1) * 9.6 * mm - 2.5 * mm - 1.4 * mm
     elif S == 5:
         y = consigne(c, x0, y,
                      "Complete each one. Watch: some answers are digits of "
