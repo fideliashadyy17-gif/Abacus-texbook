@@ -730,7 +730,12 @@ def c_block(c, sp, corrige, x0, x1, y):
 def f_block(c, sp, corrige, x0, x1, y):
     largeur = x1 - x0
     if sp["f"] is None:
-        y -= 6 * mm                      # respiration avant l'évaluation
+        # réglages par séance (défauts = disposition historique S5/S11)
+        ev_resp = sp.get("eval_resp", 6)        # mm avant la bande
+        ev_row = sp.get("eval_row", 8.8)        # mm entre rangées
+        ev_boxh = sp.get("eval_boxh", 8.0)      # mm hauteur des boîtes
+        ev_pill = sp.get("eval_pill_adv", 13.2)  # mm après le pill score
+        y -= ev_resp * mm
         y = bande_bloc(c, x0, y, largeur, "F", "Je fais le point — Évaluation",
                        sp["f_tag"], OAK)
         y -= 1.2 * mm
@@ -740,21 +745,21 @@ def f_block(c, sp, corrige, x0, x1, y):
         colw = largeur / ncols
         for i, (m, v) in enumerate(sp["eval"]):
             cxx = x0 + (i % ncols) * colw
-            yy = y - 7.2 * mm - (i // ncols) * 8.8 * mm
+            yy = y - 7.2 * mm - (i // ncols) * ev_row * mm
             num_item(c, cxx, yy - 0.6 * mm, str(i + 1), OAK, r=2.6 * mm)
             text(c, cxx + 8 * mm, yy, m, "Nunito-Bold", 12.5, INK)
             bxr = cxx + 8 * mm + tw(m, "Nunito-Bold", 12.5) + 2 * mm
-            boite_reponse(c, bxr, yy - 1.7 * mm, 11 * mm, 8 * mm)
+            boite_reponse(c, bxr, yy - 1.7 * mm, 11 * mm, ev_boxh * mm)
             assert bxr + 11 * mm <= x1, f"éval déborde S{sp['S']} : {m}"
             if corrige:
                 rep(c, bxr + 5.5 * mm, yy + 0.7 * mm, str(v), 10.5)
-        y = y - 7.2 * mm - (nrows - 1) * 8.8 * mm - 1.7 * mm - 1.2 * mm
+        y = y - 7.2 * mm - (nrows - 1) * ev_row * mm - 1.7 * mm - 1.2 * mm
         pill = "Mes points · My score :        / 8"
         mw = tw(pill, "Nunito-Bold", 11) + 6 * mm
         rrect(c, x0, y - 7.6 * mm, mw, 7.6 * mm, 3 * mm, fill=OAK_PALE,
               stroke=OAK, lw=0.8)
         text(c, x0 + 3 * mm, y - 5.0 * mm, pill, "Nunito-Bold", 11, OAK_DARK)
-        y -= 13.2 * mm
+        y -= ev_pill * mm
         ligne_points(c, x0, y, 60 * mm, couleur=OAK)
         text(c, x0 + 64 * mm, y, "Signature · Signature", "Nunito", 9.5,
              MUTED)
