@@ -835,12 +835,12 @@ def e_block(c, sp, corrige, x0, x1, y):
     y = bande_bloc(c, x0, y, largeur, "E", "Je résous",
                    "Solve — word problems", ACC)
     y -= 1.3 * mm
-    y = consigne(c, x0, y,
-                 "Do each division on your abacus first, then write the "
-                 "answer.",
-                 "Fais chaque division au boulier d'abord, puis écris la "
-                 "réponse.",
-                 largeur, taille=10.5)
+    e_en, e_fr = sp.get("e_consigne",
+                        ("Do each division on your abacus first, then "
+                         "write the answer.",
+                         "Fais chaque division au boulier d'abord, puis "
+                         "écris la réponse."))
+    y = consigne(c, x0, y, e_en, e_fr, largeur, taille=10.5)
     y -= 1.0 * mm
     p1 = sp["p1"]
     ch1 = p1["chip"]
