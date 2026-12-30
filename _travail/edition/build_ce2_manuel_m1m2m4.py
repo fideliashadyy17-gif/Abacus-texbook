@@ -27,6 +27,8 @@ from build_ce2_m8 import SEANCES as SE26, page_gauche as pg26, \
     page_droite as pd26
 from build_ce2_m9 import SEANCES as SE30, page_gauche as pg30, \
     page_droite as pd30
+from build_ce2_m10 import SEANCES as SE33, page_gauche as pg33, \
+    page_droite as pd33
 from reportlab.pdfgen import canvas
 from reportlab.lib.units import mm
 
@@ -41,7 +43,8 @@ MODULES = {1: "M1M2", 2: "M1M2", 3: "M1M2", 4: "M1M2", 5: "M1M2",
            17: "M5", 18: "M5", 19: "M5", 20: "M6", 21: "M6",
            22: "M7", 23: "M7", 24: "M7", 25: "M7",
            26: "M8", 27: "M8", 28: "M8", 29: "M8",
-           30: "M9", 31: "M9", 32: "M9"}
+           30: "M9", 31: "M9", 32: "M9",
+           33: "M10", 34: "M10", 35: "M10"}
 SEANCES = {}
 SEANCES.update(SE12)
 SEANCES.update(SE14)
@@ -50,9 +53,11 @@ SEANCES.update(SE20)
 SEANCES.update(SE22)
 SEANCES.update(SE26)
 SEANCES.update(SE30)
+SEANCES.update(SE33)
 PAGES = {"M1M2": (pg12, pd12), "M4": (pg14, pd14), "M5": (pg17, pd17),
          "M6": (pg20, pd20), "M7": (pg22, pd22),
-         "M8": (pg26, pd26), "M9": (pg30, pd30)}
+         "M8": (pg26, pd26), "M9": (pg30, pd30),
+         "M10": (pg33, pd33)}
 
 # ------------------------------------------------------------------ pédagogie
 def dictee_items(sp):
@@ -85,6 +90,9 @@ REF_EN = {
     30: "Telling time — hours and minutes.",
     31: "Elapsed time; days and weeks.",
     32: "Review — time.",
+    33: "Shapes around us; fun with symmetry.",
+    34: "3-D shapes; data handling.",
+    35: "Final review — the whole year.",
 }
 
 def phases(S):
@@ -281,6 +289,33 @@ def phases(S):
                     "au boulier.")
         desc_b = "Évaluation · Assessment"
         oral = "Oral : un item = une famille de 60 ; vise 8/8"
+    if S == 33:
+        perles_a = ("Perles : une perle par côté — pose 4 pour le "
+                    "carré, 3 pour le triangle.")
+        desc_a = ("Figures planes et symétrie · Flat shapes and "
+                  "symmetry")
+        perles_b = ("Perles : plier le losange — l'axe se vérifie "
+                    "sur papier.")
+        desc_b = "Axes de symétrie · Symmetry lines"
+        oral = ("Oral : carré : 4 côtés ; triangle : 3 ; cercle : "
+                "0 sommet")
+    if S == 34:
+        perles_a = ("Perles : toucher chaque face du cube — 6 "
+                    "faces, 12 arêtes, 8 sommets.")
+        desc_a = ("Solides : faces, arêtes, sommets · Solids: "
+                  "faces, edges, vertices")
+        perles_b = ("Perles : compter les solides de la classe au "
+                    "boulier, puis tableau.")
+        desc_b = "Tableau à double entrée · Two-way table"
+        oral = "Oral : cube : 6 faces, 12 arêtes, 8 sommets"
+    if S == 35:
+        perles_a = ("Perles : chaque famille revient — tables, "
+                    "conversions, monnaie, temps.")
+        desc_a = "Récap de l'année · Year recap"
+        perles_b = ("Perles : chaque item du bilan se montre au "
+                    "boulier avant d'écrire.")
+        desc_b = "Bilan final noté · Final scored assessment"
+        oral = "Oral : chaque réponse au boulier ; vise 8/8"
     common = [
         ("C", "Je calcule de tête — Mental maths", "6 min", 6,
          "Questions orales rapides, réponse avant 3 · Fast oral questions",
@@ -658,7 +693,62 @@ def erreurs(S):
              "sauter."),
             ("Rendu 500−350 F répondu 250 (billet−prix inversé).",
              "Change 500−350 answered 250 (reversed).",
-             "Billet d'abord : pose 500 ; vérifier 150 au boulier."),
+             "La PETITE dit les heures ; la GRANDE parcourt les "
+             "minutes."),
+        ]
+    if S == 33:
+        return [
+            ("Le losange appelé « carré penché » sans vérifier.",
+             "The diamond called a tilted square without checking.",
+             "4 côtés ÉGAUX sans angles droits : losange ; "
+             "mesurer pour prouver."),
+            ("Le cercle annoncé « 1 côté rond ».",
+             "The circle said to have 1 round side.",
+             "0 côté, 0 sommet : le cercle est une courbe "
+             "fermée."),
+            ("L'axe de symétrie tracé n'importe où.",
+             "The symmetry line drawn anywhere.",
+             "Plier la figure : l'axe fait coïncider les 2 "
+             "parts exactement."),
+            ("Un sommet oublié en comptant.",
+             "One vertex missed when counting.",
+             "Poser une perle par sommet au boulier, "
+             "recompter."),
+        ]
+    if S == 34:
+        return [
+            ("Arêtes confondues avec les faces (12 noté 6).",
+             "Edges confused with faces (12 noted 6).",
+             "Arête = la ligne ; face = la surface ; toucher "
+             "chacun sur le cube."),
+            ("Le cylindre annoncé « 0 arête ».",
+             "The cylinder said to have 0 edges.",
+             "2 arêtes rondes où les faces se rejoignent ; "
+             "tourner le cylindre."),
+            ("La sphère « 1 face plate ».",
+             "The sphere's face said flat.",
+             "1 face COURBE : rouler la sphère sur la table."),
+            ("Tableau : valeur mise dans la mauvaise colonne.",
+             "Table value in the wrong column.",
+             "Un doigt sur la ligne, un sur la colonne : "
+             "l'intersection."),
+        ]
+    if S == 35:
+        return [
+            ("Panique du bilan : l'élève oublie le boulier.",
+             "Assessment panic: the pupil skips the abacus.",
+             "Protocole : montrer, écrire, anzan — comme à "
+             "l'entraînement."),
+            ("Conversions croisées sous pression.",
+             "Conversions crossed under pressure.",
+             "Un item = une famille : lire l'unité AVANT de "
+             "calculer."),
+            ("Items laissés vides par manque de temps.",
+             "Items left blank for lack of time.",
+             "1 min par ligne de 4 ; revenir sur les vides."),
+            ("Rendu écrit sans l'unité F.",
+             "Change written without the F unit.",
+             "L'unité se dit et s'écrit — F, cm, min, g."),
         ]
     if S == 30:
         return [
@@ -936,8 +1026,38 @@ GESTE = {
                 "par 24.",
              l2="Recap: hours by 60s on the abacus; a day by "
                 "24.",
-             l3="Geste : chaque item d'évaluation se montre au "
-                "boulier."),
+             l3="Geste : les jours par 24, la semaine par 7 ; "
+                "durée = fin − départ."),
+    33: dict(vals=[(4, "carré : 4 côtés"),
+                   (3, "triangle : 3 côtés"),
+                   (0, "cercle : 0 sommet")],
+             chips=None,
+             l1="Les figures se comptent au boulier : une perle "
+                "par côté, par sommet.",
+             l2="Shapes are counted on the abacus: one bead per "
+                "side, per vertex.",
+             l3="Geste : tracer la figure en l'air en comptant à "
+                "voix haute."),
+    34: dict(vals=[(6, "cube : 6 faces"),
+                   (12, "cube : 12 arêtes"),
+                   (8, "cube : 8 sommets")],
+             chips=None,
+             l1="Le solide se pose au boulier : faces, arêtes, "
+                "sommets, un par un.",
+             l2="The solid is set on the abacus: faces, edges, "
+                "vertices, one by one.",
+             l3="Geste : toucher chaque face du cube en "
+                "comptant."),
+    35: dict(vals=[(42, "6×7 : 42"),
+                   (200, "2 m : 200 cm"),
+                   (150, "rendu : 150")],
+             chips=["×7", "−350"],
+             l1="Bilan : chaque famille au boulier — tables, "
+                "conversions, monnaie.",
+             l2="Final check: every family on the abacus — "
+                "tables, conversions, money.",
+             l3="Geste : chaque réponse se montre au boulier "
+                "avant d'écrire."),
     19: dict(vals=[(2000, "2000 : 2 milliers"),
                    (2500, "2500 : 25 centaines échangées")],
              chips=["+500"],
@@ -1011,7 +1131,12 @@ def cle(sp):
         b = " · ".join(f"{p}÷{a}={b_}" for a, b_, p in sp["b_fam"])
         total, groups = sp["p1"]["share"]
         p1 = f"{total}÷{groups}={total // groups} ; {total}÷{total // groups}={groups}"
-    elif S in (22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32):
+    elif S in (33, 34):
+        b = " ; ".join(
+            f"{it[1]} " + "·".join(str(x) for x in it[2:])
+            for it in sp["b"])
+        p1 = " ; ".join(f"{lbl} {v}" for lbl, v in sp["p1"]["rows"])
+    elif S in (22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 35):
         b = " · ".join(str(_item[-1]) for _item in sp["b"])
         p1 = " ; ".join(f"{lbl} {v}" for lbl, v in sp["p1"]["rows"])
     elif S in (17, 18, 19):
@@ -1028,7 +1153,12 @@ def cle(sp):
         nb, g1, g2 = sp["p1"]
         p1 = f"{nb}×{g1}={nb * g1} ; {nb}×{g2}={nb * g2}"
     c_ans = " · ".join(str(v) for v in sp["ans_c"])
-    d_ans = " · ".join(str(v) for _, _, v in dictee_items(sp))
+    if S == 33:
+        _noms = {"carre": "carré", "triangle": "triangle",
+                 "rectangle": "rectangle", "cercle": "cercle"}
+        d_ans = " · ".join(_noms[v] for _, _, v in dictee_items(sp))
+    else:
+        d_ans = " · ".join(str(v) for _, _, v in dictee_items(sp))
     e_ans = " · ".join(str(p[4]) for p in sp["problemes"])
     defi = sp["defi"][3] if S not in (14, 15, 16) else sp["defi_ans"]
     hw = " ".join(str(v) for _, v in sp["hw"])
@@ -1050,6 +1180,28 @@ def cle(sp):
     else:
         cor3 = f"Oral : {oral_line(S)}"
     return cor1, cor2, cor3
+
+def cle_m10(sp):
+    """Corrigé étendu 5 lignes pour les séances à tableau (S33–34)."""
+    S = sp["S"]
+    b = " ; ".join(f"{it[1]} " + "·".join(str(x) for x in it[2:])
+                   for it in sp["b"])
+    if S == 33:
+        _noms = {"carre": "carré", "triangle": "triangle",
+                 "rectangle": "rectangle", "cercle": "cercle"}
+        d_ans = " · ".join(_noms[v] for _, _, v in dictee_items(sp))
+    else:
+        d_ans = " · ".join(str(v) for _, _, v in dictee_items(sp))
+    c_ans = " · ".join(str(v) for v in sp["ans_c"])
+    p1 = " ; ".join(f"{lbl} {v}" for lbl, v in sp["p1"]["rows"])
+    e_ans = " · ".join(str(p[4]) for p in sp["problemes"])
+    defi = sp["defi"][3]
+    hw = " ".join(str(v) for _, v in sp["hw"])
+    hpb = " ".join(str(_v) for _t, _f, _e, _u, _v in sp["h_pb"])
+    return (f"B : {b}", f"C : {c_ans} · D : {d_ans}",
+            f"E : {p1} · {e_ans} · Défi : {defi}",
+            f"Devoirs : {hw} et {hpb}", f"Oral : {oral_line(S)}")
+
 
 def oral_line(S):
     return {
@@ -1078,6 +1230,9 @@ def oral_line(S):
         30: "1 h : 60 min ; 9 h 30 : la demi-heure",
         31: "48 h : 2 jours ; durée = fin − départ",
         32: "un item = une famille de 60 ; vise 8/8",
+        33: "carré : 4 côtés ; triangle : 3 ; cercle : 0 sommet",
+        34: "cube : 6 faces, 12 arêtes, 8 sommets",
+        35: "chaque réponse au boulier ; vise 8/8",
     }[S]
 
 OBJECTIFS = {
@@ -1185,6 +1340,18 @@ OBJECTIFS = {
          "assessment /8.",
          "L'élève consolide le temps et passe l'évaluation notée "
          "/8."),
+    33: ("Every pupil names flat shapes, counts sides and "
+         "vertices, and draws one symmetry line.",
+         "L'élève nomme les figures planes, compte côtés et "
+         "sommets et trace un axe de symétrie."),
+    34: ("Every pupil counts faces, edges and vertices of solids "
+         "and reads a two-way table.",
+         "L'élève compte faces, arêtes et sommets des solides et "
+         "lit un tableau à double entrée."),
+    35: ("Every pupil reviews the whole year and takes the final "
+         "scored assessment /8.",
+         "L'élève révise toute l'année et passe l'évaluation "
+         "finale notée /8."),
 }
 
 # ------------------------------------------------------------------ page 1
@@ -1332,68 +1499,104 @@ def page_miroir(c, sp):
                    "Dictation script — read each item twice, 20 s per item",
                    ACC)
     y -= 1.8 * mm
-    intro_fr = ("« Sortez votre boulier. Écoutez le calcul, montrez-le, "
-                "écrivez la réponse, puis refaites-le dans la tête. »")
-    y = consigne(c, x0, y,
-                 "Take out your abacus. Listen, show it, write it, redo it "
-                 "in your head.", intro_fr, largeur, taille=9.5)
+    if S == 33:
+        intro_fr = ("« Prenez votre crayon. Écoutez la description, "
+                    "dessinez la figure dans le cadre. »")
+        con_d_en = ("Take out your pencil. Listen to the description, "
+                    "draw the shape.")
+    else:
+        intro_fr = ("« Sortez votre boulier. Écoutez le calcul, "
+                    "montrez-le, écrivez la réponse, puis refaites-le "
+                    "dans la tête. »")
+        con_d_en = ("Take out your abacus. Listen, show it, write it, "
+                    "redo it in your head.")
+    y = consigne(c, x0, y, con_d_en, intro_fr, largeur, taille=9.5)
     y -= 1.5 * mm
     items = dictee_items(sp)
+    _noms33 = {"carre": "carré", "triangle": "triangle",
+               "rectangle": "rectangle", "cercle": "cercle"}
+    rep_w = 26 * mm if S == 33 else 12 * mm
     for i, (fr_d, en_d, val) in enumerate(items):
-        yy = y - 5.7 * mm - i * 7.3 * mm
+        yy = y - 5.7 * mm - i * 7.15 * mm
         if i % 2 == 0:
             rect(c, x0, yy - 3.2 * mm, largeur, 7.4 * mm, fill=ACC_P)
         num_item(c, x0 + 1.5 * mm, yy - 2.0 * mm, str(i + 1), ACC, r=2.7 * mm)
         text(c, x0 + 10 * mm, yy, f"« {fr_d} »", "Nunito-Bold", 10.5, INK)
         text(c, x0 + 10 * mm + tw(f"« {fr_d} »", "Nunito-Bold", 10.5) + 3 * mm,
              yy, en_d, "Nunito", 9.5, MUTED)
-        fleche_droite(c, x1 - 17.5 * mm, yy - 0.9 * mm, 4.5 * mm, 2.2 * mm,
-                      ACC, 1.0)
-        rep_w = 12 * mm
+        fleche_droite(c, x1 - 17.5 * mm - (rep_w - 12 * mm), yy - 0.9 * mm,
+                      4.5 * mm, 2.2 * mm, ACC, 1.0)
         boite_reponse(c, x1 - rep_w, yy - 2.2 * mm, rep_w, 6.8 * mm)
-        text(c, x1 - rep_w / 2, yy + 0.2 * mm, str(val), "Nunito-ExtraBold",
+        valtxt = _noms33[val] if S == 33 else str(val)
+        text(c, x1 - rep_w / 2, yy + 0.2 * mm, valtxt, "Nunito-ExtraBold",
              11, RED, align="c")
-    y = y - 5.7 * mm - len(items) * 7.3 * mm - 1.8 * mm
+    y = y - 5.7 * mm - len(items) * 7.15 * mm - 1.8 * mm
 
     # ---------------- corrigé complet pleine taille
-    cor1, cor2, cor3 = cle(sp)
-    split = tw(cor2, "Nunito", 9) >= largeur - 8 * mm
-    h_cor = (23.5 if split else 21) * mm
-    rrect(c, x0, y - h_cor, largeur, h_cor, 2.5, fill=PAPER_2, stroke=LINE,
-          lw=0.7)
-    text(c, x0 + 4 * mm, y - 5.0 * mm, "Corrigé · Answer key", "Baloo2-Bold",
-         10, INK)
-    if split:
-        # cor2 trop long : scinder sur 2 lignes (devoirs à part)
-        k = cor2.index("Devoirs :")
-        c2a, c2b = cor2[:k + 10], cor2[k + 10:]
-        text(c, x0 + 4 * mm, y - 9.2 * mm, cor1, "Nunito", 9, INK_SOFT)
-        text(c, x0 + 4 * mm, y - 12.9 * mm, c2a, "Nunito", 9, INK_SOFT)
-        text(c, x0 + 4 * mm, y - 16.6 * mm, c2b, "Nunito", 9, INK_SOFT)
-        text(c, x0 + 4 * mm, y - 20.4 * mm, cor3, "Nunito", 9, OAK_DARK)
-        assert tw(c2a, "Nunito", 9) < largeur - 8 * mm, c2a
-        assert tw(c2b, "Nunito", 9) < largeur - 8 * mm, c2b
-        assert tw(cor3, "Nunito", 9) < largeur - 8 * mm, cor3
+    if S in (33, 34):
+        cor1 = cor2 = cor3 = ""
     else:
-        text(c, x0 + 4 * mm, y - 9.6 * mm, cor1, "Nunito", 9, INK_SOFT)
-        text(c, x0 + 4 * mm, y - 13.6 * mm, cor2, "Nunito", 9, INK_SOFT)
-        text(c, x0 + 4 * mm, y - 17.6 * mm, cor3, "Nunito", 9, OAK_DARK)
-        assert tw(cor1, "Nunito", 9) < largeur - 8 * mm, cor1
-        assert tw(cor2, "Nunito", 9) < largeur - 8 * mm, cor2
-        assert tw(cor3, "Nunito", 9) < largeur - 8 * mm, cor3
-    y -= h_cor + 2.5 * mm
+        cor1, cor2, cor3 = cle(sp)
+    split = tw(cor2, "Nunito", 9) >= largeur - 8 * mm
+    if S in (33, 34):
+        # corrigé étendu 5 lignes (tableaux de données)
+        l1, l2, l3, l4, l5 = cle_m10(sp)
+        h_cor = 25.8 * mm
+        rrect(c, x0, y - h_cor, largeur, h_cor, 2.5, fill=PAPER_2,
+              stroke=LINE, lw=0.7)
+        text(c, x0 + 4 * mm, y - 5.0 * mm, "Corrigé · Answer key",
+             "Baloo2-Bold", 10, INK)
+        for i, ln in enumerate((l1, l2, l3, l4)):
+            text(c, x0 + 4 * mm, y - 9.2 * mm - i * 3.6 * mm, ln,
+                 "Nunito", 9, INK_SOFT)
+            assert tw(ln, "Nunito", 9) < largeur - 8 * mm, ln
+        text(c, x0 + 4 * mm, y - 23.3 * mm, l5, "Nunito", 9, OAK_DARK)
+        assert tw(l5, "Nunito", 9) < largeur - 8 * mm, l5
+        y -= h_cor + 2.5 * mm
+    else:
+        h_cor = (23.5 if split else 21) * mm
+        rrect(c, x0, y - h_cor, largeur, h_cor, 2.5, fill=PAPER_2,
+              stroke=LINE, lw=0.7)
+        text(c, x0 + 4 * mm, y - 5.0 * mm, "Corrigé · Answer key",
+             "Baloo2-Bold", 10, INK)
+        if split:
+            # cor2 trop long : scinder sur 2 lignes (devoirs à part)
+            k = cor2.index("Devoirs :")
+            c2a, c2b = cor2[:k + 10], cor2[k + 10:]
+            text(c, x0 + 4 * mm, y - 9.2 * mm, cor1, "Nunito", 9,
+                 INK_SOFT)
+            text(c, x0 + 4 * mm, y - 12.9 * mm, c2a, "Nunito", 9,
+                 INK_SOFT)
+            text(c, x0 + 4 * mm, y - 16.6 * mm, c2b, "Nunito", 9,
+                 INK_SOFT)
+            text(c, x0 + 4 * mm, y - 20.4 * mm, cor3, "Nunito", 9,
+                 OAK_DARK)
+            assert tw(c2a, "Nunito", 9) < largeur - 8 * mm, c2a
+            assert tw(c2b, "Nunito", 9) < largeur - 8 * mm, c2b
+            assert tw(cor3, "Nunito", 9) < largeur - 8 * mm, cor3
+        else:
+            text(c, x0 + 4 * mm, y - 9.6 * mm, cor1, "Nunito", 9,
+                 INK_SOFT)
+            text(c, x0 + 4 * mm, y - 13.6 * mm, cor2, "Nunito", 9,
+                 INK_SOFT)
+            text(c, x0 + 4 * mm, y - 17.6 * mm, cor3, "Nunito", 9,
+                 OAK_DARK)
+            assert tw(cor1, "Nunito", 9) < largeur - 8 * mm, cor1
+            assert tw(cor2, "Nunito", 9) < largeur - 8 * mm, cor2
+            assert tw(cor3, "Nunito", 9) < largeur - 8 * mm, cor3
+        y -= h_cor + 2.5 * mm
 
     # ---------------- références
-    h_ref = 14.5 * mm
+    h_ref = 13.8 * mm
     rrect(c, x0, y - h_ref, largeur, h_ref, 2.5, fill=PAPER_2, stroke=LINE,
           lw=0.7)
     text(c, x0 + 4 * mm, y - 5.0 * mm, "Références · References",
          "Baloo2-Bold", 10, INK)
-    text(c, x0 + 4 * mm, y - 9.6 * mm,
+    text(c, x0 + 4 * mm, y - 9.4 * mm,
          "FR (provisoire) : cycle 2, arrêté du 22 octobre 2024 (BO n°41 du "
          "31 octobre 2024) — en attente du programme béninois.",
          "Nunito", 8.8, INK_SOFT)
-    text(c, x0 + 4 * mm, y - 13.4 * mm,
+    text(c, x0 + 4 * mm, y - 13.0 * mm,
          f"EN : NCERT Class 4, Maths Mela (NCF-SE 2023) — {REF_EN[S]}",
          "Nunito", 8.8, INK_SOFT)
     y -= h_ref + 2 * mm
@@ -1418,7 +1621,7 @@ def generer_manuel(sp):
 
 def main():
     for S in (1, 2, 3, 4, 5, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24,
-              25, 26, 27, 28, 29, 30, 31, 32):
+              25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35):
         generer_manuel(SEANCES[S])
 
 if __name__ == "__main__":
