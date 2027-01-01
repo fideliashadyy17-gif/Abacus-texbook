@@ -182,7 +182,7 @@ BLOCS = [
     ("★", "Défi", "Challenge",
      "Quel nombre manque ?", GOLD),
     ("H", "À la maison", "Homework",
-     "La fiche à détacher : 8 calculs, 6 problèmes", OAK),
+     "La fiche à détacher : 8 calculs, 1 problème", OAK),
 ]
 
 
