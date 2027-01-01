@@ -368,56 +368,56 @@ Tableau complet dans `_travail/02_progression_CE2_seance_par_seance.md`.
 ---
 
 ## Niveau 8 — 6e (6e / G7)
-**Technique :** + **×3×2, ×4×1** + **÷ multi-chiffres** + **décimaux (+/−)**. **FR (provisoire) :** collège 6e — nombres relatifs intro, décimaux. **EN :** IB MYP 2.
+**Technique :** révision **DIRECT + C5 + C10 + tables ×/÷** puis nouveautés : **soroban 7 tiges (jusqu'au million)**, **division warizan multi-chiffres (÷3×1, ÷3×2, ÷4×1)**, **décimaux (virgule, +/− alignés)**, **relatifs (droite graduée)**, **×10/100/1000 (bonds de tiges)**, **fractions décimales**, **mesures (conversions, P/A)**. **FR (provisoire) :** collège 6e — million, division, décimaux, relatifs. **EN :** IB MYP 2.
 
 | Séance | Pages | Technique | Nombres | FR (provisoire) | EN |
 | --- | --- | --- | --- | --- | --- |
 | **M1 — Passerelle** | | | | | |
-| 1 | 8–9 | ×/÷ + DIRECT | Identiques | Découverte soroban, révision ×/÷ | Place value, review ×/÷ |
-| 2 | 10–11 | ×/÷ + DIRECT | Identiques | Révision ; **Je fais le point** | Review, self-check |
-| **M2 — ×3×2 et ×4×1** | | | | | |
-| 3 | 12–13 | ×3×2 | Identiques | × posée 3 ch. × 2 ch. | 3-digit × 2-digit |
-| 4 | 14–15 | ×4×1 | Identiques | × posée 4 ch. × 1 ch. | 4-digit × 1-digit |
-| 5 | 16–17 | ×3×2, ×4×1 | Identiques | **Je fais le point** | Self-check |
-| **M3 — ÷ multi-chiffres** | | | | | |
-| 6 | 18–19 | ÷3×1 | Identiques | Division posée 3 ch. ÷ 1 ch. | 3-digit ÷ 1-digit |
-| 7 | 20–21 | ÷3×2 | Identiques | Division posée 3 ch. ÷ 2 ch. | 3-digit ÷ 2-digit |
-| 8 | 22–23 | ÷ multi | Identiques | **Je fais le point** | Self-check |
-| **M4 — Décimaux (+/−)** | | | | | |
-| 9 | 24–25 | DIRECT+C5+C10 | Identiques | Décimaux : point décimal, écriture | Decimals: notation, place value |
-| 10 | 26–27 | DIRECT+C5+C10 | Identiques | Addition/soustraction décimaux | +/− decimals |
-| 11 | 28–29 | DIRECT+C5+C10 | Identiques | **Je fais le point** | Self-check |
-| **M5 — Grands nombres / entiers relatifs intro** | | | | | |
-| 12 | 30–31 | DIRECT+C5+C10 | **Différents** | Nombres relatifs (sens, abs) | Integers: meaning, absolute value |
-| 13 | 32–33 | DIRECT+C5+C10 | **Différents** | Repérage sur droite numérique | Number line |
-| 14 | 34–35 | DIRECT+C5+C10 | **Différents** | **Je fais le point** | Self-check |
-| **M6 — ×/÷ décimaux intro** | | | | | |
-| 15 | 36–37 | × par 10, 100 | Identiques | × 10, 100, 1000 (décimaux) | Multiplying by powers of 10 |
-| 16 | 38–39 | ÷ par 10, 100 | Identiques | ÷ 10, 100 (décimaux) | Dividing by powers of 10 |
-| 17 | 40–41 | ×/÷ décimaux | Identiques | **Je fais le point** | Self-check |
-| **M7 — Fractions/décimaux** | | | | | |
-| 18 | 42–43 | ×/÷ (liés) | **Différents** | Équivalences fractions/décimaux | Fraction-decimal equivalence |
-| 19 | 44–45 | ×/÷ (liés) | **Différents** | Fractions simples, opérations | Simple fraction operations |
-| 20 | 46–47 | ×/÷ (liés) | **Différents** | **Je fais le point** | Self-check |
-| **M8 — Écoute / dictation** | | | | | |
-| 21 | 48–49 | ×/÷ + DIRECT | Identiques | Dictation nombres décimaux | Listening: decimal numbers |
-| 22 | 50–51 | ×/÷ + DIRECT | Identiques | Dictation calculs, oral | Listening, oral arithmetic |
-| 23 | 52–53 | ×/÷ + DIRECT | Identiques | **Je fais le point** | Self-check |
-| **M9 — Problèmes** | | | | | |
-| 24 | 54–55 | ×/÷ + DIRECT | Identiques | Problèmes décimaux | Decimal word problems |
-| 25 | 56–57 | ×/÷ | Identiques | Problèmes ×/÷ multi-chiffres | Multi-digit ×/÷ problems |
-| 26 | 58–59 | ×/÷ | Identiques | **Je fais le point** | Self-check |
+| 1 | 8–9 | ×/÷ + DIRECT | Identiques | Révision ×/÷, soroban 4 tiges | Review × and ÷ |
+| 2 | 10–11 | C5 · C10 | Identiques | Compléments de 5 et de 10 ; **Je fais le point** | Friends of 5 and 10, self-check |
+| **M2 — Jusqu'au million** | | | | | |
+| 3 | 12–13 | lecture 7 tiges | **Différents** | Le million : 7e tige | One million: 7 rods |
+| 4 | 14–15 | lecture 7 tiges | **Différents** | Décomposer jusqu'au million | Decomposing to one million |
+| 5 | 16–17 | DIRECT | **Différents** | **Je fais le point** | Self-check |
+| **M3 — La division** | | | | | |
+| 6 | 18–19 | warizan ÷3×1 | Identiques | Diviser ÷3×1, tige par tige | Dividing ÷3×1 rod by rod |
+| 7 | 20–21 | warizan ÷3×2 | Identiques | Diviser ÷3×2, table du diviseur | Dividing ÷3×2 |
+| 8 | 22–23 | warizan ÷4×1 | Identiques | **Je fais le point** | Self-check |
+| **M4 — Les décimaux** | | | | | |
+| 9 | 24–25 | virgule (dessins) | **Différents** | Lire, écrire les décimaux | Reading, writing decimals |
+| 10 | 26–27 | DIRECT décimal | **Différents** | Additionner : virgules alignées | Adding decimals |
+| 11 | 28–29 | DIRECT décimal | **Différents** | **Je fais le point** | Self-check |
+| **M5 — Les relatifs** | | | | | |
+| 12 | 30–31 | droite graduée | **Différents** | Nombres relatifs, gauche de zéro | Signed numbers |
+| 13 | 32–33 | droite graduée | **Différents** | Valeur absolue et opposé | Absolute value, opposites |
+| 14 | 34–35 | droite graduée | **Différents** | **Je fais le point** | Self-check |
+| **M6 — ×10, ×100, ×1000** | | | | | |
+| 15 | 36–37 | bonds à droite | **Différents** | ×10, ×100, ×1000 : la virgule saute | Multiplying by powers of 10 |
+| 16 | 38–39 | bonds à gauche | **Différents** | ÷10, ÷100, ÷1000 | Dividing by powers of 10 |
+| 17 | 40–41 | bonds | **Différents** | **Je fais le point** | Self-check |
+| **M7 — Fractions et décimaux** | | | | | |
+| 18 | 42–43 | dessins | **Différents** | Fractions dixièmes = décimaux | Tenths as decimals |
+| 19 | 44–45 | dessins | **Différents** | Comparer fractions et décimaux | Comparing fractions, decimals |
+| 20 | 46–47 | dessins | **Différents** | **Je fais le point** | Self-check |
+| **M8 — J'entends, je pose** | | | | | |
+| 21 | 48–49 | anzan | **Différents** | Écoute : dictée de décimaux | Listening: decimals |
+| 22 | 50–51 | anzan | **Différents** | Écoute : compléments à 1 | Listening: complements to 1 |
+| 23 | 52–53 | anzan | **Différents** | **Je fais le point** | Self-check |
+| **M9 — Problèmes décimaux** | | | | | |
+| 24 | 54–55 | produits partiels | **Différents** | × décimal : 2,35 × 3 | Decimal multiplication |
+| 25 | 56–57 | warizan décimale | **Différents** | ÷ décimal : 875 ÷ 25 = 8,75 | Decimal division |
+| 26 | 58–59 | mixte | **Différents** | **Je fais le point** | Self-check |
 | **M10 — Mesures** | | | | | |
-| 27 | 60–61 | DIRECT+C5+C10 | Identiques | Longueurs, aires, périmètres | Length, area, perimeter |
-| 28 | 62–63 | DIRECT+C5+C10 | Identiques | Mesures décimales | Decimal measures |
-| 29 | 64–65 | DIRECT+C5+C10 | Identiques | **Je fais le point** | Self-check |
+| 27 | 60–61 | bonds de 100 | **Différents** | Longueurs : m, cm, mm | Length: m, cm, mm |
+| 28 | 62–63 | bonds de 10/100 | **Différents** | Aires et périmètres | Areas and perimeters |
+| 29 | 64–65 | bonds | **Différents** | **Je fais le point** | Self-check |
 | **M11 — Révision et bilan** | | | | | |
-| 30 | 66–67 | ×/÷ + DIRECT | Identiques | Révision ×/÷ | Review ×/÷ |
-| 31 | 68–69 | DIRECT+C5+C10 | Identiques | Révision décimaux | Review decimals |
-| 32 | 70–71 | ×/÷ + DIRECT | Identiques | Révision mesures | Review measures |
-| 33 | 72–73 | ×/÷ + DIRECT | Identiques | **Je fais le point** — révision | Self-check |
-| 34 | 74–75 | ×/÷ + DIRECT | Identiques | Dictation finale | Final listening |
-| 35 | 76–77 | ×/÷ + DIRECT | Identiques | **Bilan final — Je fais le point** | Final review |
+| 30 | 66–67 | warizan + lecture | **Différents** | Révision million et division | Review: million, division |
+| 31 | 68–69 | DIRECT décimal | **Différents** | Révision décimaux et relatifs | Review: decimals, signed |
+| 32 | 70–71 | bonds + dessins | **Différents** | Révision ×10 et fractions | Review: powers of 10, fractions |
+| 33 | 72–73 | mixte | **Différents** | **Je fais le point** — révision | Self-check |
+| 34 | 74–75 | anzan | **Différents** | Grande dictée de l'année | Final listening |
+| 35 | 76–77 | mixte | **Différents** | **Bilan final — Je fais le point** | Final review |
 
 **Points :** 2, 5, 8, 11, 14, 17, 20, 23, 26, 29, 33, 35. **Total = 35.**
 

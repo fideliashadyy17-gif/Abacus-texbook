@@ -1,61 +1,64 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Fiches « À la maison » CM2 — S1 à S35 (modules M1 à M11).
-Contenu IDENTIQUE au bloc H du livre (directive : fiche dédiée ET dans
-le livre) : 2 tâches, 12 calculs (grille 4×3, étiquettes de grands
-nombres), 10 problèmes mots. Données reprises des SEANCES des builds
-leçons ; réponses vérifiées par assertions arithmétiques inline.
+Fiches « À la maison » CM2 — S1 à S35. Contenu IDENTIQUE au bloc H du
+livre (directive : fiche dédiée ET dans le livre) : 8 compte-et-écris
+(grille 4×2, étiquettes op_affiche) + 1 problème mot. Données reprises
+des SEANCES des builds leçons CM2 (m1m4 / m5m8 / m9m11) ; réponses
+vérifiées par assertions arithmétiques inline.
 """
 import os
-import re as _re
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import *
-import build_cm2_m1m2 as m12
-import build_cm2_m3m4 as m34
-import build_cm2_m5m6 as m56
-import build_cm2_m7m8 as m78
-import build_cm2_m9m10 as m9m10
-import build_cm2_m11 as m11
-from build_cm2_m1m2 import rep, fmt, W, H, ACC, ACC_P
+import build_cm2_m1m4 as m14
+import build_cm2_m5m8 as m58
+import build_cm2_m9m11 as m911
+import build_kg_m1m2 as g
 from reportlab.pdfgen import canvas
 from reportlab.lib.units import mm
 
-OUT = m12.OUT
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..",
+                   "livraison", "CM2")
+os.makedirs(OUT, exist_ok=True)
+W, H = 210 * mm, 297 * mm
+NIV = 7
+ACC = ACCENT[NIV]
+ACC_P = ACCENT_PALE[NIV]
 M_G, M_D, M_H, M_B = 14 * mm, 14 * mm, 13 * mm, 13 * mm
 
 SEANCES = {}
-SEANCES.update(m12.SEANCES)
-SEANCES.update(m34.SEANCES)
-SEANCES.update(m56.SEANCES)
-SEANCES.update(m78.SEANCES)
-SEANCES.update(m9m10.SEANCES)
-SEANCES.update(m11.SEANCES)
+SEANCES.update(m14.SEANCES)
+SEANCES.update(m58.SEANCES)
+SEANCES.update(m911.SEANCES)
 assert sorted(SEANCES) == list(range(1, 36))
 
 
-def _texte_avec_case(c, x, y, fr, taille, maxw, cw=6.5,
-                     chh=4.6, font="Nunito-Bold", couleur=INK):
-    gauche, droite = fr.split("□")
-    wg = tw(gauche, font, taille)
-    wd = tw(droite, font, taille)
-    wcase = cw * mm
-    total = wg + wcase + wd
-    assert total <= maxw, f"ligne facteur manquant trop longue : {fr}"
-    text(c, x, y, gauche, font, taille, couleur)
-    rrect(c, x + wg + 0.8 * mm, y - chh * 0.25 * mm, wcase, chh * mm, 1.2,
-          fill=BLANC, stroke=ACC, lw=0.9)
-    text(c, x + wg + wcase + 1.6 * mm, y, droite, font, taille, couleur)
-    return total
+def fmt(n):
+    """Séparateur de milliers par espace simple pour l'affichage."""
+    return str(n) if not isinstance(n, int) or n < 10000 else \
+        f"{n:,}".replace(",", " ")
+
+
+def rep(c, x, y, s, size=10, align="c"):
+    """Réponse en rouge (mode corrigé uniquement)."""
+    text(c, x, y, s, "Nunito-ExtraBold", size, RED, align=align)
+
+
+def lbl_hw(item):
+    """Étiquette d'un item hw : (a, op, b) ou entier (dictée)."""
+    if isinstance(item, tuple):
+        a, op, b = item[1]
+        return f"{a} {g.op_affiche(op)} {b}"
+    return str(item)
 
 
 def entete_fiche(c, sp):
     y = H - M_H
     r = 8.5 * mm
     circle(c, M_G + r, y - r, r, fill=ACC)
-    text(c, M_G + r, y - r - 2.3 * mm, f"S{sp['S']}", "Baloo2-ExtraBold", 13,
-         BLANC, align="c")
+    text(c, M_G + r, y - r - 2.3 * mm, f"S{sp['S']}", "Baloo2-ExtraBold",
+         13, BLANC, align="c")
     tx = M_G + 2 * r + 5 * mm
     titre = f"À la maison — {sp['titre'][0]}"
     x1 = W - M_D
@@ -92,15 +95,16 @@ def page_fiche(c, sp, corrige=False):
     y = entete_fiche(c, sp)
     y -= 1.5 * mm
     y = consigne(c, x0, y,
-                 "Do this sheet with someone at home. Show each problem on "
-                 "your abacus first.",
-                 "Fais cette fiche avec quelqu'un à la maison. Montre chaque "
-                 "problème au boulier d'abord.", largeur, taille=11)
+                 "Do this sheet with someone at home. Show each problem "
+                 "on your abacus first.",
+                 "Fais cette fiche avec quelqu'un à la maison. Montre "
+                 "chaque problème au boulier d'abord.", largeur, taille=11)
     y -= 1.5 * mm
     y = bande_bloc(c, x0, y, largeur, "H", "Tâches maison",
                    "Homework tasks", OAK)
     y -= 2 * mm
-    t1, t2 = sp["h_t1"], sp["h_t2"]
+    t1 = sp["t1"]
+    t2 = "Fiche à la maison : 8 compte-et-écris, 1 problème."
     text(c, x0 + 1 * mm, y - 4.4 * mm, t1, "Nunito-Bold", 10.5, INK)
     cx = x0 + 1 * mm
     lab = "Coche chaque jour · Tick each day :"
@@ -115,7 +119,9 @@ def page_fiche(c, sp, corrige=False):
     text(c, x0, y, "Calculs · Calculations :", "Nunito-Bold", 10.5, INK)
     y -= 2.5 * mm
     col4 = largeur / 4
-    for i, (lbl, v) in enumerate(sp["hw"]):
+    for i, item in enumerate(sp["hw"]):
+        lbl = lbl_hw(item)
+        v = sp["hw_ans"][i]
         cxx = x0 + (i % 4) * col4
         yy = y - 8.2 * mm - (i // 4) * 9 * mm
         text(c, cxx, yy, lbl, "Nunito-Bold", 10, INK)
@@ -125,56 +131,44 @@ def page_fiche(c, sp, corrige=False):
         boite_reponse(c, bxr, yy - 1.0 * mm, 8 * mm, 7 * mm)
         assert bxr + 8 * mm <= cxx + col4 - 1 * mm, f"déborde : {lbl}"
         if corrige:
-            vs = fmt(v) if isinstance(v, int) else str(v)
-            rep(c, bxr + 4 * mm, yy + 0.9 * mm, vs, 10)
+            rep(c, bxr + 4 * mm, yy + 0.9 * mm, fmt(v), 10)
     y = y - 8.2 * mm - 2 * 9 * mm - 8 * mm
-    y = bande_bloc(c, x0, y, largeur, "P", "Problèmes — 10 problèmes mots",
-                   "Word problems — solve at home", ACC)
+    y = bande_bloc(c, x0, y, largeur, "P", "Problème — 1 problème mot",
+                   "Word problem — solve at home", ACC)
     y -= 2 * mm
-    probs = sp["h_pb"]
-    assert len(probs) == 10
-    for k, (ty, fr, en, unite, valeur) in enumerate(probs):
-        num_item(c, x0, y - 4.6 * mm, str(k + 1), ACC, r=2.7 * mm)
-        chw = tw(ty, "Nunito-Bold", 7.5) + 4.5 * mm
-        chx = x1 - 30 * mm - chw
-        rrect(c, chx, y - 5.8 * mm, chw, 4.6 * mm, 2.3 * mm, fill=ACC_P)
-        text(c, chx + chw / 2, y - 4.5 * mm, ty, "Nunito-Bold", 7.5,
-             OAK_DARK, align="c")
-        zone = (chx - x0) - 10 * mm
-        y_fr0 = y - 3.6 * mm
-        if "□" in fr:
-            _texte_avec_case(c, x0 + 9 * mm, y_fr0, fr, 10.5, zone)
-        else:
-            lignes = wrap(fr, "Nunito-Bold", 10.5, zone)
-            assert len(lignes) == 1, f"problème sur 2 lignes : {fr}"
-            text(c, x0 + 9 * mm, y_fr0, lignes[0], "Nunito-Bold", 10.5, INK)
-        y_en = y_fr0 - 4.5 * mm
-        if "□" in en:
-            _texte_avec_case(c, x0 + 9 * mm, y_en, en, 9, zone,
-                             cw=4.6, chh=3.4, font="Nunito",
-                             couleur=OAK_DARK)
-        else:
-            text(c, x0 + 9 * mm, y_en, en, "Nunito", 9, OAK_DARK)
-        boite_reponse(c, x1 - 13 * mm, y_en - 2.2 * mm, 13 * mm, 8 * mm)
-        if corrige:
-            vs = fmt(valeur) if isinstance(valeur, int) else str(valeur)
-            rep(c, x1 - 6.5 * mm, y_en + 0.2 * mm, vs, 10)
-        text(c, x1 - 15.5 * mm, y_en - 0.2 * mm, unite, "Nunito", 9, MUTED,
-             align="r")
-        assert y_en > 13 * mm
-        y = y_en - 5.6 * mm
-    assert y > 16 * mm, f"fiche S{S} : contenu trop bas ({y/mm:.1f} mm)"
+    fr, en, unite, valeur = sp["hw_pb"]
+    zone = largeur - 14 * mm
+    lignes = wrap(fr, "Nunito-Bold", 11, zone)
+    assert len(lignes) == 1, f"problème sur 2 lignes : {fr}"
+    text(c, x0 + 9 * mm, y - 3.6 * mm, lignes[0], "Nunito-Bold", 11, INK)
+    y_en = y - 3.6 * mm - 5.0 * mm
+    text(c, x0 + 9 * mm, y_en, en, "Nunito", 9.5, OAK_DARK)
+    boite_reponse(c, x1 - 13 * mm, y_en - 2.2 * mm, 13 * mm, 8 * mm)
+    if corrige:
+        rep(c, x1 - 6.5 * mm, y_en + 0.2 * mm, fmt(valeur), 10)
+    text(c, x1 - 15.5 * mm, y_en - 0.2 * mm, unite, "Nunito", 9, MUTED,
+         align="r")
+    y = y_en - 6.0 * mm
+    aide = sp["aides"][-1]
+    la = wrap(aide, "Nunito-SemiBold", 9, largeur - 14 * mm)
+    for i, ln in enumerate(la):
+        text(c, x0 + 9 * mm, y - i * 4.4 * mm, ln, "Nunito-SemiBold", 9,
+             OAK_DARK)
+    assert y - (len(la) - 1) * 4.4 * mm > 16 * mm, \
+        f"fiche S{S} : contenu trop bas ({y/mm:.1f} mm)"
     pied_fiche(c)
 
 
 def generer(S):
     sp = SEANCES[S]
-    assert len(sp["hw"]) == 12 and len(sp["h_pb"]) == 10
-    for corrige, suffix in [(False, "devoirs"), (True, "devoirs_corrige")]:
+    assert len(sp["hw"]) == 8
+    for corrige, suffix in [(False, "devoirs"), (True,
+                                                 "devoirs_corrige")]:
         path = os.path.join(OUT, f"CM2_S{S:02d}_{suffix}.pdf")
         c = canvas.Canvas(path, pagesize=(W, H))
         c.setTitle(f"AICB · CM2 · Séance {S} — Fiche à la maison "
-                   f"({sp['titre'][0]})" + (" — corrigé" if corrige else ""))
+                   f"({sp['titre'][0]})" + (" — corrigé" if corrige
+                                            else ""))
         c.setAuthor("Abacus International Center of Benin")
         page_fiche(c, sp, corrige)
         c.showPage()

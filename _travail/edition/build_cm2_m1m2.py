@@ -923,7 +923,7 @@ def d_block(c, sp, corrige, x0, x1, y):
     y -= 1.0 * mm
     col_w = largeur / 4
     t = sp["tiges"]
-    sb_w3 = (34 if t == 4 else (38 if t == 5 else 46)) * mm
+    sb_w3 = (34 if t == 4 else (38 if t == 5 else 43)) * mm
     sb_h3 = 12.8 * mm
     y_sor3 = y - sb_h3
     for i, (fr_d, en_d, val) in enumerate(sp["dictee"]):

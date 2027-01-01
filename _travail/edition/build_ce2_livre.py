@@ -6,29 +6,24 @@ CE2 — LIVRE COMPLET de l'élève : couverture + pages de garde
 séances (70 pages élève, pages 8–77) + quatrième de couverture (back
 cover). Assemblage ReportLab + pymupdf, signets PDF (modules + séances).
 La couverture réutilise build_ce2_cover.py (recadrée à 210×297, sans
-repères de coupe). Sommaire construit depuis les SEANCES des 9 modules
-(titres et pages vérifiés par asserts).
+repères de coupe). Sommaire construit depuis les SEANCES des 3 modules
+scripts (titres et pages vérifiés par asserts). Niveau 5 (G4) —
+tables ×2-9, × posée (2×1), ÷ inverse de ×, fractions, mesures.
 """
 import os
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import *
 import build_ce2_cover as cov
-from build_ce2_m1m2 import SEANCES as SE_M1M2
-from build_ce2_seance import SEANCES as SE_M3
-from build_ce2_m4 import SEANCES_M4 as SE_M4
-from build_ce2_m5 import SEANCES as SE_M5
-from build_ce2_m6 import SEANCES as SE_M6
-from build_ce2_m7 import SEANCES as SE_M7
-from build_ce2_m8 import SEANCES as SE_M8
-from build_ce2_m9 import SEANCES as SE_M9
-from build_ce2_m10 import SEANCES as SE_M10
+from build_ce2_m1m4 import SEANCES as SE_M1M4
+from build_ce2_m5m8 import SEANCES as SE_M5M8
+from build_ce2_m9m11 import SEANCES as SE_M9M11
 from reportlab.pdfgen import canvas
 from reportlab.lib.units import mm
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..",
                    "livraison", "CE2")
-TMP = "/tmp/livre_ce2"
+TMP = "/tmp/livre_ci"
 W, H = 210 * mm, 297 * mm
 NIV = 5
 ACC = ACCENT[NIV]
@@ -36,8 +31,7 @@ ACC_P = ACCENT_PALE[NIV]
 
 # ---- données : toutes les séances de l'année, ordre et pages vérifiés
 ALL = {}
-for src in (SE_M1M2, SE_M3, SE_M4, SE_M5, SE_M6, SE_M7, SE_M8, SE_M9,
-            SE_M10):
+for src in (SE_M1M4, SE_M5M8, SE_M9M11):
     ALL.update(src)
 assert sorted(ALL) == list(range(1, 36))
 for S, sp in ALL.items():
@@ -45,18 +39,18 @@ for S, sp in ALL.items():
     assert len(sp["titre"]) == 2 and sp["titre"][0], S
 
 MODULES = [
-    ("M1", "Passerelle et révisions", "Getting ready", (1, 2)),
-    ("M2", "Sens de la multiplication", "The meaning of ×", (3, 4, 5)),
-    ("M3", "Tables de 2 à 9", "Tables 2 to 9", tuple(range(6, 14))),
-    ("M4", "Multiplication posée", "Written multiplication",
-     (14, 15, 16)),
+    ("M1", "Passerelle et révisions", "Bridge and review", (1, 2)),
+    ("M2", "Sens de la multiplication", "Meaning of ×", (3, 4, 5)),
+    ("M3", "Tables 2-9", "Tables 2-9",
+     (6, 7, 8, 9, 10, 11, 12, 13)),
+    ("M4", "× posée (2 × 1)", "Written × (2 × 1)", (14, 15, 16)),
     ("M5", "Grands nombres", "Big numbers", (17, 18, 19)),
-    ("M6", "Division (en classe)", "Division in class", (20, 21)),
+    ("M6", "Division (classe)", "Division (class)", (20, 21)),
     ("M7", "Fractions", "Fractions", (22, 23, 24, 25)),
     ("M8", "Mesures et monnaie", "Measures and money",
      (26, 27, 28, 29)),
     ("M9", "Temps", "Time", (30, 31, 32)),
-    ("M10", "Géométrie, solides et bilan", "Shapes, solids, final check",
+    ("M10", "Géométrie, données, bilan", "Shapes, data, final check",
      (33, 34, 35)),
 ]
 # cohérence sommaire ↔ quatrième de couverture (pages des modules)
@@ -69,7 +63,7 @@ for mid, _fr, _en, sl in MODULES:
 cov.W, cov.H = W, H
 cov.reglets = lambda *a, **k: None
 
-FOOT = "Abacus · Livre de l'élève · CE2 — AICB · Oak International School"
+FOOT = "Abacus · Livre de l'élève · G4 — AICB · Oak International School"
 
 
 def pied_garde(c):
@@ -100,18 +94,20 @@ def page_titre(c):
     text(c, bx, by - 4.6 * mm, "CE2", "Baloo2-ExtraBold", 17, BLANC,
          align="c")
     text(c, bx, by - 9.2 * mm, "GRADE 4", "Nunito-Bold", 6.5,
-         HexColor("#FFE3EE"), align="c")
+         HexColor("#FBE4EC"), align="c")
     text(c, W / 2, H - 124 * mm, "Livre de l'élève", "Nunito-Bold", 15,
          INK, align="c")
     text(c, W / 2, H - 130 * mm, "Student Practice Book",
          "Nunito-Bold", 13, OAK_DARK, align="c")
-    # mini soroban de rappel
+    # mini soroban de rappel (2 tiges : jusqu'à 99)
     dessiner_soroban(c, W / 2 - 34 * mm, H - 172 * mm, 68 * mm, 38 * mm,
-                     4, nombre=203, fleches=False)
-    text(c, W / 2, H - 180 * mm, "203 : 2 centaines, 0 dizaine, "
-         "3 unités", "Nunito", 9, MUTED, align="c")
-    text(c, W / 2, H - 190 * mm, "35 séances · 10 modules · 1 boulier",
-         "Nunito-Bold", 10.5, ACC, align="c")
+                     2, nombre=45, fleches=False)
+    text(c, W / 2, H - 180 * mm,
+         "45 : 4 dizaines et 5 unités — la grande perle du ciel vaut 5",
+         "Nunito", 9, MUTED, align="c")
+    text(c, W / 2, H - 190 * mm,
+         "35 séances · 11 modules · 1 boulier", "Nunito-Bold", 10.5,
+         ACC, align="c")
     cov.ruban_bas(c, W, H)
     cov.credits(c, W)
 
@@ -155,11 +151,12 @@ def page_credits(c):
     rrect(c, x0, y - h2, largeur, h2, 2.5, fill=PAPER_2, stroke=LINE,
           lw=0.7)
     text(c, x0 + 5 * mm, y - 7 * mm,
-         "FR (provisoire) : cycle 2, arrêté du 22 octobre 2024 "
-         "(BO n°41 du 31 octobre 2024) — en attente du programme "
-         "béninois.", "Nunito", 9.2, INK_SOFT)
+         "FR (provisoire) : CE2 — adaptations pour "
+         "la classe bilingue — en attente du programme béninois.",
+         "Nunito", 9.2, INK_SOFT)
     text(c, x0 + 5 * mm, y - 12.4 * mm,
-         "EN : NCERT Class 4, Maths Mela (NCF-SE 2023).",
+         "EN : international primary — Grade 4, the tables 2-9, written "
+         "multiplication, sharing, fractions, measures.",
          "Nunito", 9.2, INK_SOFT)
     text(c, x0 + 5 * mm, y - 17.8 * mm,
          "Les corrigés et le guide pas à pas sont dans le manuel de "
@@ -173,8 +170,8 @@ BLOCS = [
     ("A", "Je découvre", "Discover",
      "Le geste du boulier du jour", ACC),
     ("B", "Je m'entraîne", "Practise",
-     "Conversions et calculs vérifiés au boulier", ACC),
-    ("C", "Je calcule de tête", "Mental maths",
+     "Calculs et problèmes vérifiés au boulier", ACC),
+    ("C", "Je compte de tête", "Mental maths",
      "Réponds avant que ton camarade compte à 3 !", ACC),
     ("D", "J'écoute", "Listen",
      "La dictée au boulier", ACC),
@@ -185,7 +182,7 @@ BLOCS = [
     ("★", "Défi", "Challenge",
      "Quel nombre manque ?", GOLD),
     ("H", "À la maison", "Homework",
-     "La fiche à détacher : 12 calculs, 10 problèmes", OAK),
+     "La fiche à détacher : 8 calculs, 6 problèmes", OAK),
 ]
 
 
@@ -211,10 +208,12 @@ def page_utilisation(c):
                  "problèmes.", size_en=11, size_fr=11, maxw=largeur)
     y -= 4.5 * mm
     y = bilingue(c, x0, y,
-                 "Ten pages « Je fais le point » help you measure your "
-                 "progress, one at the end of each module.",
-                 "Dix pages « Je fais le point », une à la fin de chaque "
-                 "module, t'aident à mesurer tes progrès.",
+                 "Ten scored pages « Je fais le point » (out of 8) "
+                 "help you measure your progress — one at the end of "
+                 "each module, plus the two final check-ups.",
+                 "Dix pages « Je fais le point » notées sur 8, une à "
+                 "la fin de chaque module (et les deux bilans finaux), "
+                 "t'aident à mesurer tes progrès.",
                  size_en=11, size_fr=11, maxw=largeur)
     y -= 6 * mm
     text(c, x0, y, "Les 8 blocs de chaque séance · The 8 blocks",
@@ -243,9 +242,9 @@ def page_utilisation(c):
     y -= 3 * mm
     y = bilingue(c, x0, y,
                  "Answers are in the teacher's guide — ask, check, and "
-                 "show every integer on the abacus.",
+                 "show every number on the abacus.",
                  "Les réponses sont dans le manuel de l'enseignant — "
-                 "demande, vérifie, et montre chaque entier au boulier.",
+                 "demande, vérifie, et montre chaque nombre au boulier.",
                  size_en=10, size_fr=10, maxw=largeur)
     pied_garde(c)
     assert y > 22 * mm, f"utilisation : contenu trop bas ({y / mm:.1f} mm)"
@@ -262,24 +261,24 @@ def page_boulier(c):
     text(c, x0, y - 6.6 * mm, "Your abacus", "Nunito-Bold", 11, OAK_DARK)
     line(c, x0, y - 10.4 * mm, x1, y - 10.4 * mm, ACC, 1.0)
     y -= 17 * mm
-    # soroban géant à gauche
+    # soroban géant à gauche (2 tiges : dizaines et unités)
     sb_w, sb_h = 96 * mm, 54 * mm
-    dessiner_soroban(c, x0, y - sb_h, sb_w, sb_h, 4, nombre=203,
+    dessiner_soroban(c, x0, y - sb_h, sb_w, sb_h, 2, nombre=45,
                      fleches=True)
     text(c, x0 + sb_w / 2, y - sb_h - 5.5 * mm,
-         "203 : 2 centaines, 0 dizaine, 3 unités", "Nunito-Bold", 10,
+         "45 : 4 dizaines et 5 unités — 40 et 5", "Nunito-Bold", 10,
          INK, align="c")
     text(c, x0 + sb_w / 2, y - sb_h - 10.5 * mm,
-         "Lis les dizaines d'abord, puis les unités · Read tens first",
-         "Nunito", 8.8, MUTED, align="c")
-    # légende à droite (4 puces, remontée pour tout afficher)
+         "Lis les tiges de gauche à droite · Read the rods from the "
+         "left", "Nunito", 8.8, MUTED, align="c")
+    # légende à droite (4 puces)
     lx = x0 + sb_w + 10 * mm
     lw_ = x1 - lx
     leg = [
         ("La perle du ciel vaut 5", "The heaven bead is 5"),
         ("Les perles de la terre valent 1", "Earth beads are 1"),
-        ("Une tige par place : milliers, centaines, dizaines, unités",
-         "One rod per place: thousands, hundreds, tens, ones"),
+        ("Une tige pour les dizaines, une tige pour les unités",
+         "One rod for tens, one rod for ones"),
         ("Les tiges pleines se lisent d'un seul regard",
          "Full rods are read at a glance"),
     ]
@@ -308,8 +307,8 @@ def page_boulier(c):
          "become 1 heaven bead on the next rod.",
          "Nunito", 9, OAK_DARK)
     text(c, tx, y - 26.6 * mm,
-         "Comme 10 dizaines = 1 centaine · Just like 10 tens = 1 "
-         "hundred.", "Nunito-SemiBold", 9.5, OAK_DARK)
+         "Comme 10 unités = 1 dizaine · Just like 10 ones = 1 ten.",
+         "Nunito-SemiBold", 9.5, OAK_DARK)
     # amis
     y -= hb + 6 * mm
     ha = 20 * mm
@@ -426,9 +425,9 @@ def generer_garde(path):
     c.showPage()
     page_boulier(c)
     c.showPage()
-    page_sommaire(c, MODULES[:5])
+    page_sommaire(c, MODULES[:6])
     c.showPage()
-    page_sommaire(c, MODULES[5:], titre_suite=True)
+    page_sommaire(c, MODULES[6:], titre_suite=True)
     c.showPage()
     c.save()
 
@@ -448,8 +447,8 @@ def assembler(out_path):
     doc = pymupdf.open()
     doc.insert_pdf(pymupdf.open(os.path.join(TMP, "garde.pdf")))
     for S in range(1, 36):
-        doc.insert_pdf(pymupdf.open(
-            os.path.join(OUT, f"CE2_S{S:02d}_eleve.pdf")))
+        doc.insert_pdf(pymupdf.open(os.path.join(
+            OUT, f"CE2_S{S:02d}_eleve.pdf")))
     doc.insert_pdf(pymupdf.open(os.path.join(TMP, "back.pdf")))
     assert len(doc) == 78, len(doc)
     toc = [[1, "Couverture · Cover", 1],

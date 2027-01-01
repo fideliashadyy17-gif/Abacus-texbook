@@ -3,9 +3,10 @@
 """
 Couverture CM2 — Collection AICB · Édition 2027-2028.
 Adaptée de build_cm1_cover.py : niveau 7 (indigo), badge CM2 / GRADE 6,
-boîte des 11 modules, textes verso CM2 (nombres à 6 chiffres, ×2×2 posée,
-fractions, données). Recto, verso et couture (fonds perdus 3 mm, repères
-de coupe). Tout est dessiné par code (vectoriel), logos utilisés tels quels.
+boîte des 11 modules, textes verso CM2 (le million à l’oral, ×2×2 posée,
+÷ avec reste, fractions, mesures, données). Recto, verso et couture
+(fonds perdus 3 mm, repères de coupe). Tout est dessiné par code
+(vectoriel), logos utilisés tels quels.
 """
 import os
 import sys
@@ -207,11 +208,13 @@ def _draw_verso(c):
     y = bilingue(
         c, 12 * mm, y,
         "A complete, bilingual practice book for the 1:4 abacus: 35 "
-        "sessions of 45 minutes, from six-digit numbers and written "
-        "×2×2 to fractions, data and the four operations.",
+        "sessions of 45 minutes, from big numbers up to one million — "
+        "spoken — to written ×2×2, division with remainders, "
+        "fractions, measures and data.",
         "Un livre de l'élève complet et bilingue pour le boulier 1:4 : "
-        "35 séances de 45 minutes, des nombres à 6 chiffres et du ×2×2 "
-        "posé jusqu'aux fractions, aux données et aux 4 opérations.",
+        "35 séances de 45 minutes, des grands nombres jusqu'au million "
+        "à l'oral à la ×2×2 posée, la division avec reste, les "
+        "fractions, les mesures et les données.",
         size_en=12.5, size_fr=12.5, maxw=W - 24 * mm, leading=1.3)
     y -= 4 * mm
     y = bilingue(
@@ -239,13 +242,13 @@ def _draw_verso(c):
     modules = [
         ("M1", "Passerelle", "8–11"),
         ("M2", "Grands nombres", "12–17"),
-        ("M3", "×2×2 posée", "18–23"),
-        ("M4", "÷ posée avancée", "24–29"),
+        ("M3", "× posée 2×2", "18–23"),
+        ("M4", "÷ posée et reste", "24–29"),
         ("M5", "+ et − grands nombres", "30–35"),
         ("M6", "Fractions", "36–41"),
-        ("M7", "Mesures · FCFA", "42–47"),
+        ("M7", "Mesures et FCFA", "42–47"),
         ("M8", "Écoute et dictée", "48–53"),
-        ("M9", "Problèmes", "54–59"),
+        ("M9", "Problèmes 2 étapes", "54–59"),
         ("M10", "Données", "60–65"),
         ("M11", "Révision et bilan", "66–77"),
     ]

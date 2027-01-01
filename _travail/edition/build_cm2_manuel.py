@@ -3,23 +3,32 @@
 """
 CM2 — DOUBLES PAGES MANUEL de l'enseignant (S1–35) : une double page
 par séance. Page 1 = vue pédagogique (objectif + matériel, geste du
-boulier avec soroban, déroulé minuté 45 min avec gestes de perles,
-erreurs fréquentes). Page 2 = pages élève en réduction avec réponses
-en rouge + texte de la dictée + évaluation + références. Les pages
-élève sont rendues par les 6 builders de séances (page_gauche/
-page_droite avec corrige=True), en miroir du livre de l'élève.
+boulier avec soroban 4 tiges, déroulé minuté 45 min avec gestes de
+perles, erreurs fréquentes). Page 2 = pages élève en réduction avec
+réponses en rouge + texte de la dictée + évaluation + références.
+Les pages élève sont rendues par les 3 builders CM2 (page_gauche/
+page_droite avec corrige=True), en miroir du livre. Technique CM2 :
+grands nombres 0-9999 au boulier (le million à l'oral), × posée 2×2,
+÷ posée avec reste, +/− grands, fractions d ≤ 12 de même
+dénominateur, mesures et FCFA, écoute 3-4 chiffres, problèmes 2-3
+étapes, données — DIRECT + C5 + C10 en révisions.
 """
 import os
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import *
-import build_cm2_m1m2 as m12
-import build_cm2_m3m4 as m34
-import build_cm2_m5m6 as m56
-import build_cm2_m7m8 as m78
-import build_cm2_m9m10 as m9m10
-import build_cm2_m11 as m11
-from build_cm1_m1m2 import fmt, W, H
+import build_cm2_m1m4 as m14
+import build_cm2_m5m8 as m58
+import build_cm2_m9m11 as m911
+
+
+def fmt(n):
+    if not isinstance(n, int):
+        return str(n)
+    return f"{n:,}".replace(",", " ")
+
+
+W, H = 210 * mm, 297 * mm
 from reportlab.pdfgen import canvas
 from reportlab.lib.units import mm
 
@@ -31,15 +40,18 @@ ACC_P = ACCENT_PALE[NIV]
 M_G, M_D, M_H, M_B = 14 * mm, 14 * mm, 13 * mm, 13 * mm
 
 ALL = {}
-for src in (m12.SEANCES, m34.SEANCES, m56.SEANCES, m78.SEANCES,
-            m9m10.SEANCES, m11.SEANCES):
+for src in (m14.SEANCES, m58.SEANCES, m911.SEANCES):
     ALL.update(src)
 assert sorted(ALL) == list(range(1, 36))
 
+import build_kg_m1m2 as g
+
+# pages miroir en couleurs CM2 (les globals du gabarit restent sur KG)
+g.NIV, g.ACC, g.ACC_P = 7, ACCENT[7], ACCENT_PALE[7]
+
 PAGE_FN = {}
-for mod in (m12, m34, m56, m78, m9m10, m11):
-    for S, sp in mod.SEANCES.items():
-        PAGE_FN[S] = (mod.page_gauche, mod.page_droite)
+for S in ALL:
+    PAGE_FN[S] = (g.page_gauche, g.page_droite)
 
 # ---------------------------------------------------------------- pédagogie par module
 # moves : 3 lignes « Perles : … » affichées à côté du soroban du geste
@@ -47,723 +59,506 @@ for mod in (m12, m34, m56, m78, m9m10, m11):
 # erreurs : (fr, en, remède)
 PED = {
     "M1": dict(
-        matos=["Boulier 1:4 par élève", "Tableau", "Cartes nombres",
+        matos=["Bouliers 4 tiges", "Bande 1-10000", "Tableau",
                "Ardoises"],
-        moves=[("Perles : 2 037 — 4 tiges, je lis de gauche à droite.",
-                "2 037 — 4 rods, read left to right."),
-               ("Perles : 305 × 4 — produits partiels, le zéro reste sur "
-                "sa tige.",
-                "305 × 4 — partial products, the zero stays on its rod."),
-               ("Perles : 512 ÷ 8 — la table de 8 donne 64.",
-                "512 ÷ 8 — the 8 table gives 64.")],
-        phases=[("8 min", 8, "Révision lecture et pose au boulier · "
-                 "Reading and setting review",
-                 "Perles : poser 2 037, 6 030, 4 070 — dire chaque tige "
-                 "à haute voix."),
-                ("12 min", 12, "Calculs × et ÷ au boulier · × and ÷ on "
-                 "the abacus",
-                 "Perles : 305 × 4 en produits partiels ; 512 ÷ 8 avec "
-                 "la table de 8."),
-                ("6 min", 6, "Questions orales rapides · Fast oral "
-                 "questions",
-                 "Perles : 2 s pour voir, on cache, on dit (anzan)."),
-                ("9 min", 9, "Dictée au boulier · Dictation",
-                 "Perles : chaque item lu 2 fois — montre, écris, "
-                 "refais dans la tête."),
-                ("7 min", 7, "Problèmes × et ÷ · × and ÷ problems",
-                 "Perles : boîtes égales · × ; partager · ÷."),
-                ("3 min", 3, "Auto-évaluation · Compléments C5/C10 · "
-                 "Self-check, C5/C10",
-                 "Perles : + 4 = + 10 − 6 ; 9 + 4 = 13 — la dizaine "
-                 "part au voisin.")],
-        erreurs=[("Lecture : « 6 030 » lu « 630 ».",
-                  "Reading 6 030 as 630 (zero rod skipped).",
-                  "Une tige = un rang : pointer chaque tige en lisant."),
-                 ("+ 9 fait glisser 9 perles de terre.",
-                  "Pushing 9 earth beads for +9.",
-                  "+ 9 = + 10 − 1 (C10) : la perle du ciel et le "
-                  "voisin."),
-                 ("512 ÷ 8 = 64 écrit « 604 ».",
-                  "512 ÷ 8 miswritten 604.",
-                  "Table du diviseur : chercher « combien de fois » "
-                  "tige par tige.")]),
+        moves=[("Perles : 3140 — 3 milliers, 1 centaine, 4 dizaines, "
+                "à voix haute.",
+                "3140 — 3 thousands, 1 hundred, 4 tens, out loud."),
+               ("Perles : 639 ÷ 3 = 213 — tables de ÷ en révision.",
+                "639 ÷ 3 = 213 — division tables in review."),
+               ("Perles : 123 × 4 = 492 — × posée en révision.",
+                "123 × 4 = 492 — written × in review.")],
+        phases=[("5 min", 5, "Révision 4 tiges · Four rods",
+                 "Perles : 3140, 5020, 920 — lire à voix haute."),
+                ("10 min", 10, "DIRECT, C5 et C10 · Direct, C5, C10",
+                 "Perles : 3450 + 1850, 5000 − 1850 — nommer la "
+                 "technique."),
+                ("5 min", 5, "Bande des nombres · Number band",
+                 "Perles : compléter par bonds de 1 et de 100."),
+                ("5 min", 5, "Dictée au boulier · Dictation",
+                 "Perles : chaque item lu 2 fois — montre, écris."),
+                ("15 min", 15, "Je résous : révisions · Solve: review",
+                 "Perles : 123 × 4, 639 ÷ 3 — pose puis boulier."),
+                ("5 min", 5, "Le point · Check",
+                 "Perles : chaque réponse montrée au boulier.")],
+        erreurs=[("Oublier l'ordre des tiges", "Mixing up rod order",
+                  "milliers à gauche — toujours."),
+                 ("Se tromper de table", "Wrong table",
+                  "penser × avant de poser."),
+                 ("Oublier le zéro", "Forgetting the zero",
+                  "le zéro garde la place.")]),
     "M2": dict(
-        matos=["Bouliers 6 tiges", "Étiquettes Cm Dm M C D U", "Tableau",
-               "Cartes nombres"],
-        moves=[("Perles : 6 tiges — la tige de gauche compte les "
-                "centaines de mille.",
-                "6 rods — the left rod counts hundred-thousands."),
-               ("Perles : 456 030 = 4 Cm, 5 Dm, 6 M, 3 D — dix "
-                "centaines de mille = 1 million.",
-                "456 030: 4 HTh, 5 TTh, 6 Th, 3 T — ten "
-                "hundred-thousands = 1 million."),
-               ("Perles : décomposer = lire tige par tige.",
-                "Decompose = read rod by rod.")],
-        phases=[("8 min", 8, "La nouvelle tige : centaines de mille · "
-                 "The new rod: hundred-thousands",
-                 "Perles : poser 100 000 puis 456 030 — compter les "
-                 "tiges de gauche à droite."),
-                ("12 min", 12, "Lecture et décompositions · Reading "
-                 "and decomposing",
-                 "Perles : 456 070 = 400 000 + 50 000 + 6 000 + 70 — "
-                 "tige par tige."),
-                ("6 min", 6, "Valeur des chiffres · Place value",
-                 "Perles : « Que vaut le 5 ? » — pointer la tige."),
-                ("9 min", 9, "Dictée de grands nombres · Large-number "
-                 "dictation",
-                 "Perles : lire 2 fois, poser, écrire, vérifier tige "
-                 "par tige."),
-                ("7 min", 7, "Comparaisons et problèmes · Compare and "
-                 "solve",
-                 "Perles : comparer la tige de gauche d'abord."),
-                ("3 min", 3, "Auto-évaluation ou éval /8 · Self-check "
-                 "or scored test",
-                 "Perles : cocher ; l'éval S5 se montre au boulier.")],
-        erreurs=[("999 999 + 1 : perles « pas assez ».",
-                  "999 999 + 1: not enough beads.",
-                  "Échange en cascade : 10 terres = 1 ciel, tige par "
-                  "tige — 1 million !"),
-                 ("Confusion centaines de mille / dizaines de mille.",
-                  "Mixing hundred-thousands and ten-thousands.",
-                  "Étiquettes Cm Dm M C D U sous le soroban du "
-                  "tableau."),
-                 ("Décomposition : oublier un zéro (456 030 · 456 30).",
-                  "Dropping a zero in decomposition.",
-                  "Chaque tige vide reste écrite : 0 centaine.")]),
+        matos=["Bouliers 4 tiges", "Bande 1-10000",
+               "Cartes « million »", "Tableau"],
+        moves=[("Perles : de 9999 à 10 000 — dix mille, dit à voix "
+                "haute.",
+                "from 9999 to 10,000 — ten thousand, out loud."),
+               ("Perles : 10 dizaines de mille = 100 000 — cent "
+                "mille.",
+                "10 ten-thousands = 100,000 — hundred thousand."),
+               ("Perles : 10 centaines de mille = 1 000 000 — le "
+                "million !",
+                "10 hundred-thousands = 1,000,000 — one million!")],
+        phases=[("5 min", 5, "Lire au boulier · Read on the abacus",
+                 "Perles : 5000, 3007, 6320 — milliers d'abord."),
+                ("10 min", 10, "Milliers d'abord · Thousands first",
+                 "Perles : 5204 — 5 milliers, 2 centaines, 0, 4."),
+                ("5 min", 5,
+                 "Compter de 1000 en 1000 · Count by 1000",
+                 "Perles : 1000, 2000, puis 10 000 — dix mille !"),
+                ("5 min", 5, "Dictée au boulier · Dictation",
+                 "Perles : chaque item lu 2 fois — montre, écris."),
+                ("15 min", 15,
+                 "Décomposer et ordonner · Decompose and order",
+                 "Perles : 3050 < 3500 — milliers d'abord."),
+                ("5 min", 5, "Le point · Check",
+                 "Perles : dire « un million » à voix haute.")],
+        erreurs=[("Confondre 10 000 et 100 000",
+                  "Mixing 10,000 and 100,000",
+                  "compter les zéros à voix haute."),
+                 ("Que met-on après 9999 ?", "What comes after 9999?",
+                  "10 000 — dix mille ; le million se dit."),
+                 ("Comparer les mauvaises tiges", "Wrong rods compared",
+                  "milliers d'abord, tige par tige.")]),
     "M3": dict(
-        matos=["Boulier 1:4 par élève", "Ardoises produits partiels",
-               "Fiches ×2×2", "Tableau"],
-        moves=[("Perles : 24 × 12 = 24 × 10 + 24 × 2 — deux produits "
-                "partiels.",
-                "24 × 12 = 24 × 10 + 24 × 2 — two partial products."),
-               ("Perles : × la tige des dizaines d'abord, puis celle "
-                "des unités.",
-                "Multiply the tens rod first, then the ones rod."),
-               ("Perles : 250 × 6 : le zéro reste sur sa tige.",
-                "250 × 6: the zero stays on its rod.")],
-        phases=[("8 min", 8, "Décomposer le multiplicateur · Split the "
-                 "multiplier",
-                 "Perles : 12 = 1 dizaine, 2 unités — pointer les 2 "
-                 "tiges."),
-                ("12 min", 12, "Produits partiels ×2×2 · Partial "
-                 "products ×2×2",
-                 "Perles : 24 × 10 = 240 ; 24 × 2 = 48 ; somme 288 au "
-                 "boulier."),
-                ("6 min", 6, "Zéros et calcul mental · Zeros and "
-                 "mental maths",
-                 "Perles : 250 × 6 — tige vide · zéro écrit."),
-                ("9 min", 9, "Dictée ×2×2 · ×2×2 dictation",
-                 "Perles : « 23 fois 14 » — produits partiels, écrire "
-                 "322."),
-                ("7 min", 7, "Problèmes multiplicatifs · × problems",
-                 "Perles : boîtes égales · × ; vérifier l'unité."),
-                ("3 min", 3, "Auto-évaluation ou éval /8 · Self-check "
-                 "or scored test",
-                 "Perles : cocher ; l'éval S8 se montre au boulier.")],
-        erreurs=[("Oublier le produit partiel des unités (1 sur 2).",
-                  "Missing the ones partial product.",
-                  "2 tiges de multiplicateur = 2 produits : cocher D "
-                  "puis U."),
-                 ("Somme des produits partiels mal alignée.",
-                  "Misaligned partial sums.",
-                  "Aligner les rangs au boulier avant d'additionner."),
-                 ("25 × 6 calculé 2 × 6 + 5 × 6.",
-                  "25 × 6 split wrongly (2 × 6 + 5 × 6).",
-                  "Décomposer le multiplicande : 2 dizaines, 5 unités "
-                  "— pas ses chiffres.")]),
+        matos=["Bouliers 4 tiges", "Ardoises",
+               "Fiches produits partiels", "Tableau"],
+        moves=[("Perles : 45 × 67 = 2700 + 315 — produits partiels.",
+                "45 × 67 = 2700 + 315 — partial products."),
+               ("Perles : 23 × 34 = 690 + 92 = 782 — deux produits.",
+                "23 × 34 = 690 + 92 = 782 — two products."),
+               ("Perles : 40 × 23 = 920 — le zéro aide.",
+                "40 × 23 = 920 — zero helps.")],
+        phases=[("5 min", 5, "Lire au boulier · Read on the abacus",
+                 "Perles : 3015, 2700, 315 — lire à voix haute."),
+                ("10 min", 10,
+                 "Produits partiels · Partial products",
+                 "Perles : 45 × 60 = 2700, puis 45 × 7 = 315."),
+                ("5 min", 5, "Mental : tables · Mental: tables",
+                 "Perles : 8 × 9, 7 × 8 — de tête."),
+                ("5 min", 5, "Dictée au boulier · Dictation",
+                 "Perles : chaque item lu 2 fois — montre, écris."),
+                ("15 min", 15, "×2×2 posée · Written 2-digit × 2-digit",
+                 "Perles : 23 × 34 — 690 + 92 = 782, poser."),
+                ("5 min", 5, "Le point · Check",
+                 "Perles : chaque produit vérifié au boulier.")],
+        erreurs=[("Oublier le 2e produit", "Forgetting the 2nd product",
+                  "2700 + 315 — toujours deux produits."),
+                 ("Décaler les rangs", "Misaligned rows",
+                  "aligner les unités."),
+                 ("Zéro perdu", "Lost zero",
+                  "40 × 23 : 4 × 23 = 92, donc 920.")]),
     "M4": dict(
-        matos=["Ardoises warizan", "Boulier 1:4 par élève", "Fiches ÷",
+        matos=["Bouliers 4 tiges", "Ardoises", "Objets à partager",
                "Tableau"],
-        moves=[("Perles : warizan — poser le dividende, table du "
-                "diviseur.",
-                "Warizan — set the dividend, use the divisor's table."),
-               ("Perles : quotient à gauche, produit soustrait à "
-                "droite.",
-                "Quotient on the left rod, product subtracted on the "
-                "right."),
-               ("Perles : ce qui reste sur la tige de droite = le "
-                "reste.",
-                "What stays on the right rod = the remainder.")],
-        phases=[("8 min", 8, "Structure de la posée warizan · Warizan "
-                 "layout",
-                 "Perles : montrer les cases : dividende, diviseur, "
-                 "quotient."),
-                ("12 min", 12, "Poser ÷ 2 ch. ÷ 1 ch. · ÷ 2-digit by "
-                 "1-digit",
-                 "Perles : 512 ÷ 8 — table de 8, poser 6 à gauche, "
-                 "soustraire."),
-                ("6 min", 6, "Restes et vérification · Remainders and "
-                 "check",
-                 "Perles : reste < diviseur toujours ; vérifier quot × "
-                 "div + reste."),
-                ("9 min", 9, "Dictée ÷ posée · ÷ dictation",
-                 "Perles : « 540 divisé par 6 » — warizan sur "
-                 "l'ardoise, 90."),
-                ("7 min", 7, "Problèmes de partage · Sharing problems",
-                 "Perles : quotient = « dans chaque » ; reste = perles "
-                 "non partagées."),
-                ("3 min", 3, "Auto-évaluation ou éval /8 · Self-check "
-                 "or scored test",
-                 "Perles : cocher ; l'éval S11 se montre au boulier.")],
-        erreurs=[("Oublier de barrer le chiffre traité.",
-                  "Forgetting to cross off the used digit.",
-                  "Barrer = « déjà fait » : 1 chiffre = 1 barre."),
-                 ("Reste plus grand que le diviseur.",
-                  "Remainder larger than divisor.",
-                  "Chercher encore : la table donne un quotient plus "
-                  "grand."),
-                 ("Quotient posé sur la mauvaise tige.",
-                  "Quotient set on the wrong rod.",
-                  "Le quotient se pose à GAUCHE du chiffre traité — "
-                  "pointer.")]),
+        moves=[("Perles : 84 ÷ 7 = 12 — je pense ×.",
+                "84 ÷ 7 = 12 — I think ×."),
+               ("Perles : 64 ÷ 5 = 12 r 4 — 5 × 12 = 60, reste 4.",
+                "64 ÷ 5 = 12 r 4 — 5 × 12 = 60, 4 left."),
+               ("Perles : le reste est plus petit que le diviseur.",
+                "The remainder is smaller than the divisor.")],
+        phases=[("5 min", 5, "Lire au boulier · Read on the abacus",
+                 "Perles : 12, 13, 18 — lire à voix haute."),
+                ("10 min", 10, "÷ posée exacte · Exact written ÷",
+                 "Perles : 84 ÷ 7 — table du diviseur."),
+                ("5 min", 5, "Mental : tables · Mental: tables",
+                 "Perles : 6 × 7, 7 × 8 — l'inverse de ÷."),
+                ("5 min", 5, "Dictée au boulier · Dictation",
+                 "Perles : chaque item lu 2 fois — montre, écris."),
+                ("15 min", 15, "÷ avec reste · ÷ with remainder",
+                 "Perles : 64 ÷ 5 = 12 r 4 — le reste < 5."),
+                ("5 min", 5, "Le point · Check",
+                 "Perles : dire quotient ET reste.")],
+        erreurs=[("Reste ≥ diviseur", "Remainder ≥ divisor",
+                  "encore un groupe possible !"),
+                 ("Oublier de dire le reste",
+                  "Forgetting the remainder",
+                  "12 r 4 — dire les deux."),
+                 ("Diviser sans penser ×", "Dividing without ×",
+                  "je cherche la table du diviseur.")]),
     "M5": dict(
-        matos=["Bouliers 6 tiges", "Cartes +/−", "Tableau", "Ardoises"],
-        moves=[("Perles : DIRECT si les perles sont libres.",
-                "DIRECT when beads are free."),
-               ("Perles : + 8 600 = + 8 (− 2, + 10) + 6 (+ 10 − 4).",
-                "+8 600 = −2,+10 and −4,+10 rod by rod."),
-               ("Perles : − 9 500 = − 10 + 1 tige par tige.",
-                "−9 500 = −10 + 1 rod by rod.")],
-        phases=[("8 min", 8, "Poser et lire les grands nombres · Set "
-                 "and read large numbers",
-                 "Perles : poser 45 730 — 6 tiges, lire à voix haute."),
-                ("12 min", 12, "Addition tige par tige · Rod-by-rod "
-                 "addition",
-                 "Perles : DIRECT, sinon C10 — la tige de gauche "
-                 "reçoit 1."),
-                ("6 min", 6, "Soustraction et emprunt · Subtraction "
-                 "and borrow",
-                 "Perles : − 9 = − 10 + 1 ; vérifier chaque tige."),
-                ("9 min", 9, "Dictée +/− · +/− dictation",
-                 "Perles : « 78 340 moins 9 500 » — C10, écrire "
-                 "68 840."),
-                ("7 min", 7, "Problèmes de monnaie · Money problems",
-                 "Perles : total ou reste — choisir + ou −."),
-                ("3 min", 3, "Auto-évaluation ou éval /8 · Self-check "
-                 "or scored test",
-                 "Perles : cocher ; l'éval S14 se montre au "
-                 "boulier.")],
-        erreurs=[("Oublier la retenue sur la tige de gauche.",
-                  "Forgetting the carry on the left rod.",
-                  "C10 : dire « + 1 à gauche » en la posant."),
-                 ("Emprunt non remboursé (tige non remise).",
-                  "Borrow not paid back.",
-                  "− 10 + 1 : les DEUX gestes, dans cet ordre."),
-                 ("Lecture : 68 840 lu « 6 884 ».",
-                  "68 840 read as 6 884.",
-                  "6 tiges : pointer chaque tige, dire le rang.")]),
+        matos=["Bouliers 4 tiges", "Ardoises",
+               "Monnaie factice FCFA", "Tableau"],
+        moves=[("Perles : 3450 + 1850 = 5300 — retenue visible.",
+                "3450 + 1850 = 5300 — visible carry."),
+               ("Perles : 5000 − 1850 = 3150 — emprunt tige par tige.",
+                "5000 − 1850 = 3150 — borrow rod by rod."),
+               ("Perles : vérifier au boulier après chaque pose.",
+                "Check on the abacus after every written step.")],
+        phases=[("5 min", 5, "Lire au boulier · Read on the abacus",
+                 "Perles : 5300, 5899, 6600 — lire."),
+                ("10 min", 10,
+                 "Retenues et emprunts · Carries and borrows",
+                 "Perles : 3450 + 1850 — retenue à la tige des "
+                 "dizaines."),
+                ("5 min", 5,
+                 "Mental : compléments · Mental: complements",
+                 "Perles : 1850 + ? = 5000 — complément."),
+                ("5 min", 5, "Dictée au boulier · Dictation",
+                 "Perles : chaque item lu 2 fois — montre, écris."),
+                ("15 min", 15,
+                 "Poser + et − · Write + and −",
+                 "Perles : 7000 − 3500, puis 9000 − 3475 — poser."),
+                ("5 min", 5, "Le point · Check",
+                 "Perles : chaque réponse montrée au boulier.")],
+        erreurs=[("Retenue oubliée", "Forgotten carry",
+                  "poser la retenue au-dessus."),
+                 ("Emprunt raté", "Missed borrow",
+                  "tige par tige, jamais sous 0."),
+                 ("Rangs mal alignés", "Rows misaligned",
+                  "unités sous unités.")]),
     "M6": dict(
-        matos=["Perles à partager", "Barres et cercles fractions",
-               "Boulier 1:4", "Cartes 1/2 1/3 1/4"],
-        moves=[("Perles : fraction = partage équitable — ÷ au boulier.",
-                "A fraction = an equal share — ÷ on the abacus."),
-               ("Perles : 1/6 de 24 = 24 ÷ 6 = 4.",
-                "1/6 of 24 = 24 ÷ 6 = 4."),
-               ("Perles : 2/8 + 3/8 = 5/8 — même dénominateur, on "
-                "additionne les hauts.",
-                "2/8 + 3/8 = 5/8 — same denominator, add the tops.")],
-        phases=[("8 min", 8, "Partager en parts égales · Share into "
-                 "equal parts",
-                 "Perles : 24 billes en 6 parts — 1/6 de 24 = 4."),
-                ("12 min", 12, "Lire, écrire et additionner · Read, "
-                 "write, add",
-                 "Perles : dénominateur = nombre de parts (÷) ; +/− "
-                 "les numérateurs."),
-                ("6 min", 6, "Fractions d'un tout · Fractions of a "
-                 "whole",
-                 "Perles : « de » = ÷ par le bas, × par le haut."),
-                ("9 min", 9, "Dictée : fractions · Fraction dictation",
-                 "Perles : « le quart de 36 » — 36 ÷ 4, écrire 9."),
-                ("7 min", 7, "Problèmes de fractions · Fraction "
-                 "problems",
-                 "Perles : dessiner d'abord, calculer ensuite au "
-                 "boulier."),
-                ("3 min", 3, "Auto-évaluation ou éval /8 · Self-check "
-                 "or scored test",
-                 "Perles : cocher ; l'éval S17 se montre au "
-                 "boulier.")],
-        erreurs=[("Parts inégales dans le dessin.",
-                  "Unequal parts in the drawing.",
-                  "Vérifier à la règle : parts égales d'abord."),
-                 ("1/6 de 24 calculé 24 × 6.",
-                  "1/6 of 24 computed as 24 × 6.",
-                  "« De » = ÷ par le bas : 24 ÷ 6."),
-                 ("2/8 + 3/8 écrit 5/16.",
-                  "2/8 + 3/8 written 5/16.",
-                  "Le dénominateur ne change pas : on additionne les "
-                  "hauts seulement.")]),
+        matos=["Bouliers 4 tiges", "Rondes de papier d ≤ 12",
+               "Fiches fractions", "Tableau"],
+        moves=[("Perles : 2/3 de 18 = 12 — partager en 3, prendre 2.",
+                "2/3 of 18 = 12 — share into 3, take 2."),
+               ("Perles : 2/5 + 1/5 = 3/5 — même dénominateur.",
+                "2/5 + 1/5 = 3/5 — same denominator."),
+               ("Perles : le dénominateur ne change jamais.",
+                "The denominator never changes.")],
+        phases=[("5 min", 5, "Lire au boulier · Read on the abacus",
+                 "Perles : 12, 15, 25 — lire."),
+                ("10 min", 10,
+                 "Partager et prendre · Share and take",
+                 "Perles : 18 ÷ 3 = 6, puis 2 × 6 = 12."),
+                ("5 min", 5, "Mental : moitiés · Mental: halves",
+                 "Perles : moitié de 2144 — 1072."),
+                ("5 min", 5, "Dictée au boulier · Dictation",
+                 "Perles : chaque item lu 2 fois — montre, écris."),
+                ("15 min", 15,
+                 "+ et − fractions · + and − fractions",
+                 "Perles : 2/5 + 1/5 = 3/5 — compter les parts."),
+                ("5 min", 5, "Le point · Check",
+                 "Perles : d ≤ 12 — même dénominateur.")],
+        erreurs=[("Additionner les dénominateurs",
+                  "Adding denominators",
+                  "même dénominateur — ne pas y toucher."),
+                 ("Prendre avant de partager",
+                  "Taking before sharing",
+                  "partager d'abord."),
+                 ("Dépasser 12", "Beyond 12",
+                  "d ≤ 12 en CM2.")]),
     "M7": dict(
-        matos=["Règle mètre", "Balance et boîtes masses",
-               "Billets FCFA factices", "Bouliers 6 tiges"],
-        moves=[("Perles : convertir = ×10 ×100 ou ÷10 ÷100 au "
-                "boulier.",
-                "Convert = ×10 ×100 or ÷10 ÷100 on the abacus."),
-               ("Perles : 45 600 cm + 32 400 cm = 78 000 cm — "
-                "addition DIRECT.",
-                "45 600 cm + 32 400 cm = 78 000 cm — DIRECT "
-                "addition."),
-               ("Perles : périmètre = la somme des côtés — tige par "
-                "tige.",
-                "Perimeter = the sum of the sides — rod by rod.")],
-        phases=[("8 min", 8, "Unités et conversions · Units and "
-                 "conversion",
-                 "Perles : 1 m = 100 cm ; × 100 au boulier — zéros "
-                 "ajoutés."),
-                ("12 min", 12, "Longueurs et périmètres · Length and "
-                 "perimeter",
-                 "Perles : 45 600 + 32 400 = 78 000 cm — tige par "
-                 "tige."),
-                ("6 min", 6, "Masses, contenances, FCFA · Mass, "
-                 "capacity, money",
-                 "Perles : 345 000 + 227 500 = 572 500 FCFA — DIRECT, "
-                 "C10."),
-                ("9 min", 9, "Dictée de mesures · Measures dictation",
-                 "Perles : « 25 000 + 18 500 » — poser, écrire "
-                 "43 500."),
-                ("7 min", 7, "Problèmes de mesures · Measures "
-                 "problems",
-                 "Perles : choisir l'unité avant de calculer."),
-                ("3 min", 3, "Auto-évaluation ou éval /8 · Self-check "
-                 "or scored test",
-                 "Perles : cocher ; l'éval S20 se montre au "
-                 "boulier.")],
-        erreurs=[("Convertir 2,5 m en 25 cm.",
-                  "Converting 2.5 m into 25 cm.",
-                  "1 m = 100 cm : × 100, pas × 10 — montrer les zéros "
-                  "au boulier."),
-                 ("Oublier l'unité dans la réponse.",
-                  "Missing the unit in the answer.",
-                  "L'unité fait partie de la phrase réponse (cm, g, "
-                  "mL, FCFA)."),
-                 ("Additionner cm et m directement.",
-                  "Adding cm and m directly.",
-                  "Tout convertir dans la même unité AVANT le "
-                  "calcul.")]),
+        matos=["Mètre ruban", "Balance", "Bidons 1 L",
+               "Monnaie factice FCFA"],
+        moves=[("Perles : 1 m = 100 cm — convertir en perles.",
+                "1 m = 100 cm — convert with beads."),
+               ("Perles : 3 sacs de 5 kg = 15 kg — multiplier.",
+                "3 bags of 5 kg = 15 kg — multiply."),
+               ("Perles : 1000 − 350 = 650 — le rendu.",
+                "1000 − 350 = 650 — the change.")],
+        phases=[("5 min", 5, "Lire au boulier · Read on the abacus",
+                 "Perles : 100, 300, 225 — lire."),
+                ("10 min", 10,
+                 "Convertir m/cm, kg/g, L · Convert m/cm, kg/g, L",
+                 "Perles : 2 m = 200 cm — perles de la tige des "
+                 "centaines."),
+                ("5 min", 5, "Mental : FCFA · Mental: FCFA",
+                 "Perles : 2 × 250 = 500 — de tête."),
+                ("5 min", 5, "Dictée au boulier · Dictation",
+                 "Perles : chaque item lu 2 fois — montre, écris."),
+                ("15 min", 15,
+                 "Résoudre : mesures et FCFA · Solve: measures, FCFA",
+                 "Perles : périmètre 25 × 4 ; rendu 1000 − 350."),
+                ("5 min", 5, "Le point · Check",
+                 "Perles : cm, kg, L, FCFA — l'unité toujours.")],
+        erreurs=[("1 m = 10 cm ?", "1 m = 10 cm?",
+                  "1 m = 100 cm — cent cm."),
+                 ("Oublier l'unité", "Forgetting the unit",
+                  "cm, kg, L, FCFA — toujours."),
+                 ("Rendu faux", "Wrong change",
+                  "paie − achat, vérifier au boulier.")]),
     "M8": dict(
-        matos=["Boulier du maître (géant)", "Boulier 1:4 par élève",
-               "Chrono", "Ardoises"],
-        moves=[("Perles : écouter SANS écrire, poser mentalement.",
-                "Listen WITHOUT writing, set mentally."),
-               ("Perles : « deux cents fois sept » — je pose 1 400.",
-                "« Two hundred times seven » — set 1 400."),
-               ("Perles : écrire, puis refaire dans la tête (anzan).",
-                "Write, then redo in the head (anzan).")],
-        phases=[("8 min", 8, "Rituel d'écoute · Listening ritual",
-                 "Perles : item lu 2 fois — montre · écris · tête."),
-                ("12 min", 12, "Dictée de nombres à 4 chiffres · "
-                 "4-digit dictation",
-                 "Perles : poser tige par tige pendant l'écoute."),
-                ("6 min", 6, "Calculs entendus ×/÷ · Heard ×/÷ "
-                 "calculations",
-                 "Perles : « 200 fois 7 » — calculer au boulier, "
-                 "écrire 1 400."),
-                ("9 min", 9, "Anzan yeux fermés · Anzan, eyes closed",
-                 "Perles : cache le boulier — l'image reste dans la "
-                 "tête."),
-                ("7 min", 7, "Problèmes énoncés à l'oral · Oral word "
-                 "problems",
-                 "Perles : réécouter la question avant de calculer."),
-                ("3 min", 3, "Auto-évaluation ou éval /8 · Self-check "
-                 "or scored test",
-                 "Perles : cocher ; l'éval S23 se montre au "
-                 "boulier.")],
-        erreurs=[("Écrire pendant l'écoute (boulier quitté).",
-                  "Writing while listening (abacus dropped).",
-                  "Étape 1 : montrez — étape 2 : écrivez."),
-                 ("Poser 9 507 sur 3 tiges seulement.",
-                  "9 507 set on only 3 rods.",
-                  "Compter les chiffres entendus = nombre de tiges."),
-                 ("Réponse dite avant la fin de l'item.",
-                  "Answer called out too early.",
-                  "Signal « montre » : tous en même temps.")]),
+        matos=["Bouliers 4 tiges", "Ardoises", "Script dictée",
+               "Tableau"],
+        moves=[("Perles : j'entends 2435 — milliers d'abord.",
+                "I hear 2435 — thousands first."),
+               ("Perles : j'entends 45 × 67 — je pose, je calcule.",
+                "I hear 45 × 67 — I write, I compute."),
+               ("Perles : j'entends 64 ÷ 5 — quotient et reste.",
+                "I hear 64 ÷ 5 — quotient and remainder.")],
+        phases=[("5 min", 5, "Lire au boulier · Read on the abacus",
+                 "Perles : 2435, 9009, 3680 — lire."),
+                ("10 min", 10,
+                 "Écrire les nombres dictés · Write dictated numbers",
+                 "Perles : 5204 — 5 milliers, 2, 0, 4 — écrire."),
+                ("5 min", 5,
+                 "Mental : reconnaître l'opération · Spot the "
+                 "operation",
+                 "Perles : « en tout » : + ; « chaque part » : ÷."),
+                ("5 min", 5, "Dictée au boulier · Dictation",
+                 "Perles : chaque item lu 2 fois — montre, écris."),
+                ("15 min", 15,
+                 "Écoute et calcule · Listen and compute",
+                 "Perles : 45 × 67 = 3015 ; 64 ÷ 5 = 12 r 4."),
+                ("5 min", 5, "Le point · Check",
+                 "Perles : répéter à voix haute en écrivant.")],
+        erreurs=[("Chiffre sauté", "Skipped digit",
+                  "répéter à voix haute en écrivant."),
+                 ("Opération ratée", "Missed operation",
+                  "écrire l'opération avant de calculer."),
+                 ("Reste oublié", "Forgotten remainder",
+                  "dire quotient ET reste.")]),
     "M9": dict(
-        matos=["Cartes problèmes", "Objets à partager", "Boulier 1:4",
-               "Ardoises"],
-        moves=[("Perles : lis, schématise des boîtes, pose, écris.",
-                "Read, sketch boxes, work on the abacus, write."),
-               ("Perles : × quand les boîtes sont égales, ÷ pour "
-                "partager.",
-                "× for equal boxes, ÷ to share."),
-               ("Perles : 2 étapes — une étape à la fois, au boulier.",
-                "Two steps — one at a time, on the abacus.")],
-        phases=[("8 min", 8, "Problème modèle en 4 temps · Model "
-                 "problem, 4 steps",
-                 "Perles : lire · boîtes · boulier · phrase réponse."),
-                ("12 min", 12, "Entraînement aux 4 opérations · "
-                 "All-4-operations practise",
-                 "Perles : montrer 250 × 6 = 1 500 au boulier."),
-                ("6 min", 6, "Calcul de tête lié · Linked mental "
-                 "maths",
-                 "Perles : les mental reflètent le problème du jour."),
-                ("9 min", 9, "Dictée : calculs des problèmes · "
-                 "Dictation",
-                 "Perles : les items = les calculs du problème "
-                 "modèle."),
-                ("7 min", 7, "Problèmes à 2 étapes · Two-step "
-                 "problems",
-                 "Perles : étape 1 notée sur l'ardoise, puis étape "
-                 "2."),
-                ("3 min", 3, "Évaluation de fin de module · End-of-"
-                 "module test",
-                 "Perles : /8 noté — tout se montre au boulier.")],
-        erreurs=[("Répondre sans relire la question.",
-                  "Answering without re-reading the question.",
-                  "« Combien… ? » ou « par… ? » — entourer la "
-                  "question."),
-                 ("Additionner au lieu de multiplier.",
-                  "Adding instead of multiplying.",
-                  "Boîtes égales · × ; boîtes inégales · +."),
-                 ("Étape 2 calculée avant l'étape 1.",
-                  "Step 2 computed before step 1.",
-                  "Une étape à la fois : écrire le résultat "
-                  "d'étape.")]),
+        matos=["Bouliers 4 tiges", "Ardoises", "Fiches problèmes",
+               "Tableau"],
+        moves=[("Perles : 3 × 250 = 750, puis + 300 = 1050 — étape "
+                "1, étape 2.",
+                "3 × 250 = 750, then + 300 = 1050 — step 1, step 2."),
+               ("Perles : 72 ÷ 6 = 12, puis × 5 = 60.",
+                "72 ÷ 6 = 12, then × 5 = 60."),
+               ("Perles : écrire les 2 étapes avant de calculer.",
+                "Write both steps before computing.")],
+        phases=[("5 min", 5, "Lire au boulier · Read on the abacus",
+                 "Perles : 1050, 60, 100 — lire."),
+                ("10 min", 10,
+                 "Choisir l'opération · Choose the operation",
+                 "Perles : « en tout » : + ; « chaque part » : ÷."),
+                ("5 min", 5, "Mental : étapes · Mental: steps",
+                 "Perles : combien d'étapes ? Relire la question."),
+                ("5 min", 5, "Dictée au boulier · Dictation",
+                 "Perles : chaque item lu 2 fois — montre, écris."),
+                ("15 min", 15,
+                 "Problèmes 2-3 étapes · 2-3 step problems",
+                 "Perles : 3 × 250 + 2 × 150 = 1050 — poser les 2 "
+                 "étapes."),
+                ("5 min", 5, "Le point · Check",
+                 "Perles : réponse + unité — billes, FCFA.")],
+        erreurs=[("Une seule étape", "Only one step",
+                  "relire : combien d'étapes ?"),
+                 ("Mauvaise opération", "Wrong operation",
+                  "« en tout » : + ; « chaque part » : ÷."),
+                 ("Réponse sans unité", "Answer without unit",
+                  "billes, FCFA, cm — toujours.")]),
     "M10": dict(
-        matos=["Tableaux affichés", "Graphiques à barres", "Boulier 1:4",
-               "Ardoises"],
-        moves=[("Perles : une ligne = un jour ; une barre = une "
-                "valeur.",
-                "One row = one day; one bar = one value."),
-               ("Perles : les totaux se calculent au boulier : 25 + 40 "
-                "= 65.",
-                "Totals are computed on the abacus: 25 + 40 = 65."),
-               ("Perles : différence = soustraction : 45 − 25 = 20.",
-                "Difference = subtraction: 45 − 25 = 20.")],
-        phases=[("8 min", 8, "Lire un tableau · Reading a table",
-                 "Perles : lire la ligne du jour, pointer la "
-                 "colonne."),
-                ("12 min", 12, "Lire un graphique à barres · Reading "
-                 "a bar graph",
-                 "Perles : la barre la plus haute = le plus grand "
-                 "nombre."),
-                ("6 min", 6, "Totaux et différences · Totals and "
-                 "differences",
-                 "Perles : 25+30+20+45 = 120 — addition au boulier."),
-                ("9 min", 9, "Dictée : données et calculs · Data "
-                 "dictation",
-                 "Perles : « 120 plus 150 » — poser, écrire 270."),
-                ("7 min", 7, "Problèmes de données · Data problems",
-                 "Perles : lire, calculer au boulier, répondre avec "
-                 "les mots du tableau."),
-                ("3 min", 3, "Évaluation de fin de module · End-of-"
-                 "module test",
-                 "Perles : /8 noté — lecture + calcul au boulier.")],
-        erreurs=[("Lire la mauvaise ligne ou colonne.",
-                  "Reading the wrong row or column.",
-                  "Pointer la ligne ET la colonne avant de lire le "
-                  "nombre."),
-                 ("Comparer les barres à l'œil sans calculer.",
-                  "Comparing bars by eye without computing.",
-                  "La différence se calcule : 45 − 25 = 20 au "
-                  "boulier."),
-                 ("Répondre sans unité ni phrase.",
-                  "Answering without unit or sentence.",
-                  "Répondre avec les mots du tableau : « 65 "
-                  "fruits ».")]),
+        matos=["Tableau affiché", "Graphique en barres",
+               "Bouliers 4 tiges", "Tableau"],
+        moves=[("Perles : lire 120, 150, 90 — puis total 360.",
+                "Read 120, 150, 90 — then total 360."),
+               ("Perles : la barre la plus haute = le plus grand.",
+                "The tallest bar = the largest."),
+               ("Perles : différence = barre haute − barre basse.",
+                "Difference = tall bar − short bar.")],
+        phases=[("5 min", 5, "Lire au boulier · Read on the abacus",
+                 "Perles : 270, 360, 150 — lire."),
+                ("10 min", 10, "Lire un tableau · Read a table",
+                 "Perles : 120 + 150 + 90 = 360 — case par case."),
+                ("5 min", 5, "Mental : comparer · Mental: compare",
+                 "Perles : 150 > 120 > 90 — ordonner."),
+                ("5 min", 5, "Dictée au boulier · Dictation",
+                 "Perles : chaque item lu 2 fois — montre, écris."),
+                ("15 min", 15,
+                 "Graphique en barres · Bar graph",
+                 "Perles : 500 + 700 = 1200 ; 700 − 300 = 400."),
+                ("5 min", 5, "Le point · Check",
+                 "Perles : l'échelle d'abord.")],
+        erreurs=[("Lire la mauvaise case", "Wrong cell read",
+                  "ligne puis colonne."),
+                 ("Oublier une valeur du total",
+                  "A value missing from the total",
+                  "cocher chaque donnée."),
+                 ("Barre ≠ valeur", "Bar vs value",
+                  "l'échelle d'abord.")]),
     "M11": dict(
-        matos=["Tout le matériel de l'année", "Bouliers 6 tiges",
-               "Fiches bilan", "Chrono"],
-        moves=[("Perles : revoir chaque geste — C5, C10, produits "
-                "partiels, warizan.",
-                "Revisit every move — C5, C10, partial products, "
-                "warizan."),
-               ("Perles : fractions = partages équitables ÷ ; données "
-                "= lire puis calculer.",
-                "Fractions = equal shares ÷; data = read, then "
-                "compute."),
-               ("Perles : pose, calcule, vérifie — le boulier calcule "
-                "avec toi.",
-                "Set, compute, check — the abacus computes with "
-                "you.")],
-        phases=[("8 min", 8, "Révision guidée de la famille · Guided "
-                 "family review",
-                 "Perles : refaire le geste clé de la famille."),
-                ("12 min", 12, "Entraînement mixte · Mixed practise",
-                 "Perles : 4 exercices du jour au boulier."),
-                ("6 min", 6, "Calcul de tête toutes techniques · All "
-                 "techniques",
-                 "Perles : 6 items — dire la technique utilisée."),
-                ("9 min", 9, "Dictée de révision · Review dictation",
-                 "Perles : mélange ×, ÷, +, −, fractions et "
-                 "données."),
-                ("7 min", 7, "Problèmes de révision · Review "
-                 "problems",
-                 "Perles : choisir la technique avant de calculer."),
-                ("3 min", 3, "Évaluation notée · Scored assessment",
-                 "Perles : /8 noté — bilan final en S35.")],
-        erreurs=[("Mélanger les techniques (C10 pour un ×).",
-                  "Mixing techniques (C10 for a ×).",
-                  "Nommer la technique AVANT de calculer."),
-                 ("Vérification sautée.",
-                  "Check skipped.",
-                  "L'opération inverse : ÷ pour vérifier ×, − pour "
-                  "vérifier +."),
-                 ("Bilan : réponses sans unité.",
-                  "Final test: answers without units.",
-                  "L'unité fait partie de la phrase réponse.")]),
-}
-
-# ---------------------------------------------------------------- objectifs par séance
-OBJ = {
-    1: ("Read and set 3-digit numbers; revise the × tables 2–9 on the "
-        "abacus.", "Lire et poser des nombres à 3 chiffres ; réviser "
-        "les tables de ×2 à ×9.", "DIRECT · amis de 5/10 · tables ×2–9"),
-    2: ("Add and subtract with friends of 5 and 10; first « Je fais le "
-        "point ».", "Additionner et soustraire avec les amis de 5 et "
-        "de 10 ; premier « Je fais le point ».", "C5 · C10 · échange"),
-    3: ("Read, say and set numbers up to 100 000 on the 5-rod abacus.",
-        "Lire, dire et poser les nombres jusqu'à 100 000 sur le "
-        "boulier à 5 tiges.", "lecture dizaines de mille"),
-    4: ("Decompose large numbers: ten-thousands to ones — set and read "
-        "back.", "Décomposer les grands nombres : dizaines de mille "
-        "aux unités — poser et relire.", "décomposition · valeur des "
-        "chiffres"),
-    5: ("Self-check: read, decompose and compute with large numbers.",
-        "Bilan : lire, décomposer et calculer avec les grands "
-        "nombres.", "DIRECT + C5 + C10"),
-    6: ("Share equally: ÷ means fair shares — 45 ÷ 5 gives 5 equal "
-        "groups.", "Partager équitablement : ÷ = parts égales — "
-        "45 ÷ 5 donne 5 groupes égaux.", "partage 1 perle par groupe"),
-    7: ("Use the × table to divide: 63 ÷ 9 = 7 because 9 × 7 = 63.",
-        "Diviser avec la table de × : 63 ÷ 9 = 7 car 9 × 7 = 63.",
-        "table du diviseur"),
-    8: ("Self-check: share and group, ÷ meaning.", "Bilan : partager "
-        "et groupement, le sens de ÷.", "partage + groupement"),
-    9: ("Recite and use the ÷ facts 2–5 on the abacus.", "Réciter et "
-        "utiliser les tables de ÷2 à ÷5 au boulier.", "tables ÷2–5"),
-    10: ("Recite and use the ÷ facts 6–9 on the abacus.", "Réciter et "
-         "utiliser les tables de ÷6 à ÷9 au boulier.", "tables ÷6–9"),
-    11: ("Self-check: ÷ facts 2–9, grouping and sharing.", "Bilan : "
-         "tables de ÷2 à ÷9, groupement et partage.", "tables ÷2–9"),
-    12: ("Multiply 3-digit × 1-digit in partial products: hundreds, "
-         "tens, ones.", "Multiplier 3 chiffres × 1 chiffre en "
-         "produits partiels : centaines, dizaines, unités.",
-         "produits partiels ×2–9"),
-    13: ("Keep the zero on its rod: 305 × 4 = 1 220.", "Le zéro reste "
-         "sur sa tige : 305 × 4 = 1 220.", "produits partiels, zéro"),
-    14: ("Self-check: written × in partial products.", "Bilan : la "
-         "multiplication posée en produits partiels.",
-         "produits partiels"),
-    15: ("Written division 2-digit ÷ 1-digit with the warizan layout.",
-         "Division posée 2 chiffres ÷ 1 chiffre avec la méthode "
-         "warizan.", "warizan : chercher · barrer · poser"),
-    16: ("Written division 3-digit ÷ 1-digit, remainders kept small.",
-         "Division posée 3 chiffres ÷ 1 chiffre, restes plus petits "
-         "que le diviseur.", "warizan · reste"),
-    17: ("Self-check: written ÷ and its × check.", "Bilan : la "
-         "division posée et sa vérification par ×.", "warizan + ×"),
-    18: ("Add large numbers rod by rod: DIRECT when beads are free.",
-         "Additionner les grands nombres tige par tige : DIRECT quand "
-         "les perles sont libres.", "DIRECT · C10"),
-    19: ("Carry and borrow: the left rod receives 1 (C10).", "Retenues "
-         "et emprunts : la tige de gauche reçoit 1 (C10).",
-         "C10 des deux côtés"),
-    20: ("Self-check: + and − large numbers.", "Bilan : + et − sur les "
-         "grands nombres.", "DIRECT + C5 + C10"),
-    21: ("Listen to numbers, set them, write them — 3 and 4 digits.",
-         "Écouter des nombres, les poser, les écrire — 3 et 4 "
-         "chiffres.", "anzan nombres"),
-    22: ("Listen to × and ÷ calculations: compute on the abacus, "
-         "write.", "Écouter des calculs × et ÷ : calculer au boulier, "
-         "écrire.", "anzan ×/÷"),
-    23: ("Self-check: listening, mental image (anzan).", "Bilan : "
-         "l'écoute et l'image mentale (anzan).", "anzan"),
-    24: ("Multiplicative problems: read, sketch boxes, work on the "
-         "abacus, write the sentence.", "Problèmes multiplicatifs : "
-         "lire, schématiser en boîtes, poser au boulier, écrire la "
-         "phrase.", "lis · schématise · pose · écris"),
-    25: ("Two-step problems: one step at a time, on the abacus.",
-         "Problèmes à 2 étapes : une étape à la fois, au boulier.",
-         "× ou ÷ d'abord, puis + ou −"),
-    26: ("Module test: × and ÷ problems, /8.", "Évaluation de module : "
-         "problèmes × et ÷, notée /8.", "les 4 temps du problème"),
-    27: ("A fraction is an equal share: 1/3 of 12 = 12 ÷ 3.",
-         "Une fraction est un partage équitable : 1/3 de 12 = 12 ÷ 3.",
-         "partage équitable ÷"),
-    28: ("Equivalent fractions: multiply top and bottom by the same "
-         "number.", "Fractions équivalentes : multiplier en haut et en "
-         "bas par le même nombre.", "1/2 = 2/4"),
-    29: ("Module test: fractions, /8.", "Évaluation de module : les "
-         "fractions, notée /8.", "partages + équivalences"),
-    30: ("Review × and ÷: partial products and the divisor's table.",
-         "Réviser × et ÷ : produits partiels et table du diviseur.",
-         "produits partiels · tables"),
-    31: ("Review + and − large numbers: DIRECT, C5, C10.", "Réviser + "
-         "et − sur les grands nombres : DIRECT, C5, C10.",
-         "DIRECT · C5 · C10"),
-    32: ("Review fractions: equal shares and equivalences.", "Réviser "
-         "les fractions : partages équitables et équivalences.",
-         "1/2 = 2/4"),
-    33: ("Review check-up: ×, ÷, +, − together, /8.", "Bilan de "
-         "révision : ×, ÷, +, − ensemble, noté /8.", "tout mélangé"),
-    34: ("Final listening: numbers and calculations on the abacus.",
-         "Dictée finale : nombres et calculs au boulier.",
-         "anzan · tout"),
-    35: ("Final review: set, compute, check — /8.", "Bilan final : "
-         "poser, calculer, vérifier — noté /8.", "tout l'année"),
+        matos=["Bouliers 4 tiges", "Bande 1-10000", "Fiches bilan",
+               "Tableau"],
+        moves=[("Perles : tout le CM2 — ×, ÷, reste, +, −.",
+                "All of CM2 — ×, ÷, remainder, +, −."),
+               ("Perles : fractions, mesures, FCFA — revoir.",
+                "Fractions, measures, FCFA — review."),
+               ("Perles : bilan noté /8 — montrer au boulier.",
+                "Assessment scored /8 — show on the abacus.")],
+        phases=[("5 min", 5, "Lire au boulier · Read on the abacus",
+                 "Perles : lire 3 nombres de la séance."),
+                ("10 min", 10, "Révision guidée · Guided review",
+                 "Perles : la technique d'abord, puis le calcul."),
+                ("5 min", 5, "Mental : tout · Mental: everything",
+                 "Perles : tables, moitiés, compléments."),
+                ("5 min", 5, "Dictée au boulier · Dictation",
+                 "Perles : chaque item lu 2 fois — montre, écris."),
+                ("15 min", 15, "Bilan /8 · Assessment /8",
+                 "Perles : /8 noté — chaque réponse se montre au "
+                 "boulier."),
+                ("5 min", 5,
+                 "Correction au boulier · Review on the abacus",
+                 "Perles : corriger ensemble, tige par tige.")],
+        erreurs=[("Se précipiter", "Rushing",
+                  "technique d'abord, puis calcul."),
+                 ("Oublier le reste", "Forgotten remainder",
+                  "quotient ET reste."),
+                 ("Vérifier sans boulier", "No abacus check",
+                  "montrer chaque réponse au boulier.")]),
 }
 
 OBJ = {
-    1: ("Read and set 4-digit numbers; revise × and ÷ on the abacus.",
-        "Lire et poser des nombres à 4 chiffres ; réviser × et ÷ au "
-        "boulier.", "tables ×2–9 · table du diviseur"),
-    2: ("Add and subtract with friends of 5 and 10; first « Je fais le "
-        "point ».", "Additionner et soustraire avec les amis de 5 et "
-        "de 10 ; premier « Je fais le point ».", "C5 · C10 · échange"),
-    3: ("Read, say and set numbers up to 999 999 on the 6-rod abacus.",
-        "Lire, dire et poser les nombres jusqu'à 999 999 sur le "
-        "boulier à 6 tiges.", "lecture centaines de mille"),
-    4: ("Decompose large numbers: hundred-thousands to ones — set and "
-        "read back.", "Décomposer les grands nombres : centaines de "
-        "mille aux unités — poser et relire.", "décomposition · valeur "
-        "des chiffres"),
-    5: ("Self-check: read, decompose and compute with large numbers.",
-        "Bilan : lire, décomposer et calculer avec les grands "
-        "nombres.", "DIRECT + C5 + C10"),
-    6: ("Multiply 2-digit × 2-digit in partial products: 24 × 12.",
-        "Multiplier 2 chiffres × 2 chiffres en produits partiels : "
-        "24 × 12.", "produits partiels ×2×2"),
-    7: ("Keep partial products aligned when zeros appear: 250 × 6.",
-        "Garder les produits partiels alignés quand des zéros "
-        "apparaissent : 250 × 6.", "produits partiels · zéro"),
-    8: ("Self-check: written ×2×2 in partial products.",
-        "Bilan : la multiplication ×2×2 en produits partiels.",
-        "produits partiels ×2×2"),
-    9: ("Written division 2-digit ÷ 1-digit with the warizan layout.",
-        "Division posée 2 chiffres ÷ 1 chiffre avec la méthode "
-        "warizan.", "warizan : chercher · barrer · poser"),
-    10: ("Written division with remainders: what stays is the rest.",
-         "Division posée avec reste : ce qui demeure est le reste.",
-         "warizan · reste"),
-    11: ("Self-check: written ÷, remainders and the × check.",
-         "Bilan : la division posée, les restes et la vérification "
-         "par ×.", "warizan + ×"),
-    12: ("Add large numbers rod by rod on the 6-rod abacus: DIRECT.",
-         "Additionner les grands nombres tige par tige sur le boulier "
-         "à 6 tiges : DIRECT.", "DIRECT · C10"),
-    13: ("Carry and borrow: the left rod receives 1 (C10).",
-         "Retenues et emprunts : la tige de gauche reçoit 1 (C10).",
-         "C10 des deux côtés"),
-    14: ("Self-check: + and − large numbers.", "Bilan : + et − sur "
-         "les grands nombres.", "DIRECT + C5 + C10"),
-    15: ("A fraction of a whole: 1/6 of 24 = 24 ÷ 6 = 4.",
-         "La fraction d'un tout : 1/6 de 24 = 24 ÷ 6 = 4.",
-         "partage équitable ÷"),
-    16: ("Add and subtract like fractions: same denominator stays.",
+    1: ("Review ×/÷, DIRECT, C5 and C10 on 4 rods.",
+        "Réviser ×/÷, DIRECT, C5 et C10 sur 4 tiges.",
+        "révision ×/÷ + DIRECT"),
+    2: ("Check-up: everything from CM1.",
+        "Le point : tout le CM1.",
+        "révision générale + éval /8"),
+    3: ("Say ten thousand, hundred thousand, one million.",
+        "Dire dix mille, cent mille, un million.",
+        "milliers vers million à l'oral"),
+    4: ("Decompose and order 0-9999.",
+        "Décomposer et ordonner 0-9999.",
+        "milliers d'abord"),
+    5: ("Check-up: the big numbers.",
+        "Le point : les grands nombres.",
+        "grands nombres + éval /8"),
+    6: ("Write ×2×2 with partial products.",
+        "Poser ×2×2 avec produits partiels.",
+        "2700 + 315 : 2 produits"),
+    7: ("Keep the zeros in ×2×2.",
+        "Garder les zéros en ×2×2.",
+        "40 × 23 = 920"),
+    8: ("Check-up: ×2×2.",
+        "Le point : ×2×2.",
+        "×2×2 + éval /8"),
+    9: ("Write ÷ 2÷1: think ×.",
+        "Poser ÷2÷1 : penser ×.",
+        "84 ÷ 7 = 12"),
+    10: ("Find the quotient and the remainder.",
+         "Trouver le quotient et le reste.",
+         "64 ÷ 5 = 12 r 4"),
+    11: ("Check-up: written ÷ and remainders.",
+         "Le point : ÷ posée et reste.",
+         "÷ posée + reste + éval /8"),
+    12: ("Write + with carries.",
+         "Poser + avec retenues.",
+         "retenue tige par tige"),
+    13: ("Write − with borrows.",
+         "Poser − avec emprunts.",
+         "emprunt, jamais sous 0"),
+    14: ("Check-up: + and −.",
+         "Le point : + et −.",
+         "+/− posés + éval /8"),
+    15: ("Take a fraction N/D of M (d ≤ 12).",
+         "Prendre une fraction N/D de M (d ≤ 12).",
+         "partager, puis prendre"),
+    16: ("Add and subtract same-denominator fractions.",
          "Additionner et soustraire des fractions de même "
-         "dénominateur.", "dénominateur constant"),
-    17: ("Self-check: fractions of a whole, + and −.", "Bilan : "
-         "fractions d'un tout, + et −.", "dessin + ÷"),
-    18: ("Length and perimeter: convert, then add on the abacus.",
-         "Longueurs et périmètre : convertir, puis additionner au "
-         "boulier.", "×10 ×100 · somme des côtés"),
-    19: ("Mass, capacity and FCFA money: totals on the abacus.",
-         "Masses, contenances et monnaie FCFA : totaux au boulier.",
-         "DIRECT · C10 · unités"),
-    20: ("Self-check: measures and money.", "Bilan : mesures et "
-         "monnaie.", "unités · +/−"),
-    21: ("Listen to numbers, set them, write them — 4 digits.",
-         "Écouter des nombres, les poser, les écrire — 4 chiffres.",
-         "anzan nombres"),
-    22: ("Listen to × and ÷ calculations: compute on the abacus.",
-         "Écouter des calculs × et ÷ : calculer au boulier.",
-         "anzan ×/÷"),
-    23: ("Self-check: listening, mental image (anzan).", "Bilan : "
-         "l'écoute et l'image mentale (anzan).", "anzan"),
-    24: ("All-4-operation problems: read, sketch, work, write.",
-         "Problèmes aux 4 opérations : lire, schématiser, poser, "
-         "écrire.", "lis · schématise · pose · écris"),
-    25: ("Two-step problems: one step at a time, on the abacus.",
-         "Problèmes à 2 étapes : une étape à la fois, au boulier.",
-         "× ou ÷ d'abord, puis + ou −"),
-    26: ("Module test: 4-operation problems, /8.",
-         "Évaluation de module : problèmes aux 4 opérations, notée "
-         "/8.", "les 4 temps du problème"),
-    27: ("Read a table: one row = one day; totals on the abacus.",
-         "Lire un tableau : une ligne = un jour ; totaux au boulier.",
-         "ligne · colonne · totaux"),
-    28: ("Read a bar graph: the tallest bar is the biggest number.",
-         "Lire un graphique à barres : la barre la plus haute est le "
-         "plus grand nombre.", "barres · différences"),
-    29: ("Module test: tables and graphs, /8.",
-         "Évaluation de module : tableaux et graphiques, notée /8.",
-         "lecture + calcul"),
-    30: ("Review × and ÷: partial products and the divisor's table.",
-         "Réviser × et ÷ : produits partiels et table du diviseur.",
-         "produits partiels · tables"),
-    31: ("Review + and − large numbers: DIRECT, C5, C10.",
-         "Réviser + et − sur les grands nombres : DIRECT, C5, C10.",
-         "DIRECT · C5 · C10"),
-    32: ("Review fractions and data: shares, bars and totals.",
-         "Réviser fractions et données : partages, barres et totaux.",
-         "1/2 = 2/4 · barres"),
-    33: ("Review check-up: ×, ÷, +, −, fractions and data, /8.",
-         "Bilan de révision : ×, ÷, +, −, fractions et données, "
-         "noté /8.", "tout mélangé"),
-    34: ("Final listening: numbers and calculations on the abacus.",
-         "Dictée finale : nombres et calculs au boulier.",
-         "anzan · tout"),
-    35: ("Final review: set, compute, check — /8.", "Bilan final : "
-         "poser, calculer, vérifier — noté /8.", "tout l'année"),
+         "dénominateur.",
+         "3/5 : compter les parts"),
+    17: ("Check-up: fractions.",
+         "Le point : les fractions.",
+         "fractions + éval /8"),
+    18: ("Convert m/cm and find perimeters.",
+         "Convertir m/cm et trouver des périmètres.",
+         "1 m = 100 cm ; × 4"),
+    19: ("Work with kg/g and litres.",
+         "Travailler kg/g et litres.",
+         "1 kg = 1000 g"),
+    20: ("Check-up: measures and FCFA.",
+         "Le point : mesures et FCFA.",
+         "total, rendu + éval /8"),
+    21: ("Write dictated 3-4 digit numbers.",
+         "Écrire des nombres dictés à 3-4 chiffres.",
+         "milliers d'abord"),
+    22: ("Listen to operations and compute.",
+         "Écouter des opérations et calculer.",
+         "je pose, je calcule"),
+    23: ("Check-up: I listen.",
+         "Le point : j'écoute.",
+         "écoute + éval /8"),
+    24: ("Solve 2-step problems with × and ÷.",
+         "Résoudre des problèmes à 2 étapes avec × et ÷.",
+         "étape 1, étape 2"),
+    25: ("Solve problems with remainders.",
+         "Résoudre des problèmes avec reste.",
+         "reste < diviseur"),
+    26: ("Check-up: problems.",
+         "Le point : les problèmes.",
+         "problèmes + éval /8"),
+    27: ("Read a table and find totals.",
+         "Lire un tableau et trouver des totaux.",
+         "case par case"),
+    28: ("Read a bar graph and compare.",
+         "Lire un graphique en barres et comparer.",
+         "la barre la plus haute"),
+    29: ("Check-up: data.",
+         "Le point : les données.",
+         "données + éval /8"),
+    30: ("Review multiplication.",
+         "Réviser la multiplication.",
+         "produits partiels"),
+    31: ("Review division and remainders.",
+         "Réviser la division et le reste.",
+         "je pense ×"),
+    32: ("Review +, − and fractions.",
+         "Réviser +, − et fractions.",
+         "même dénominateur"),
+    33: ("Check 1: all of CM2 — /8.",
+         "Bilan 1 : tout le CM2 — noté /8.",
+         "bilan 1 + éval /8"),
+    34: ("Review measures and listening.",
+         "Réviser mesures et écoute.",
+         "convertir, écouter"),
+    35: ("Check 2: ready for Grade 6! — /8.",
+         "Bilan 2 : prêt pour la 6e ! — noté /8.",
+         "bilan final + éval /8"),
 }
 
 MODULE_OF = {}
-for mid, sl in [("M1", (1, 2)), ("M2", (3, 4, 5)), ("M3", (6, 7, 8)),
-                ("M4", (9, 10, 11)), ("M5", (12, 13, 14)),
-                ("M6", (15, 16, 17)), ("M7", (18, 19, 20)),
-                ("M8", (21, 22, 23)), ("M9", (24, 25, 26)),
-                ("M10", (27, 28, 29)),
+for mid, sl in [("M1", (1, 2)), ("M2", (3, 4, 5)),
+                ("M3", (6, 7, 8)), ("M4", (9, 10, 11)),
+                ("M5", (12, 13, 14)), ("M6", (15, 16, 17)),
+                ("M7", (18, 19, 20)), ("M8", (21, 22, 23)),
+                ("M9", (24, 25, 26)), ("M10", (27, 28, 29)),
                 ("M11", (30, 31, 32, 33, 34, 35))]:
     for S in sl:
         MODULE_OF[S] = mid
 assert len(MODULE_OF) == 35
 
 # ---------------------------------------------------------------- geste : nombre + légende
+GESTE_OVR = {
+    1: (3140, "3140 : révision 4 tiges"),
+    2: (3210, "3210 : le point révisions"),
+    3: (9999, "de 9999 à 10 000 : dix mille !"),
+    4: (5204, "5204 : milliers d'abord"),
+    5: (5004, "5004 : le point grands nombres"),
+    6: (3015, "45 × 67 = 3015 : produits partiels"),
+    7: (920, "40 × 23 = 920 : le zéro aide"),
+    8: (782, "23 × 34 = 782 : le point ×2×2"),
+    9: (12, "84 ÷ 7 = 12 : je pense ×"),
+    10: (12, "64 ÷ 5 = 12 r 4 : le reste"),
+    11: (213, "639 ÷ 3 = 213 : le point ÷ posée"),
+    12: (5300, "3450 + 1850 = 5300 : retenue"),
+    13: (3150, "5000 − 1850 = 3150 : emprunt"),
+    14: (5899, "4623 + 1276 = 5899 : le point + et −"),
+    15: (12, "2/3 de 18 = 12 : partager, prendre"),
+    16: (90, "1/5 de 450 = 90 : partager d'abord"),
+    17: (270, "3/5 de 450 = 270 : le point fractions"),
+    18: (100, "25 × 4 = 100 : périmètre du carré"),
+    19: (15, "5 × 3 = 15 kg : les masses"),
+    20: (650, "1000 − 350 = 650 : le rendu"),
+    21: (2435, "2435 : j'écoute, j'écris"),
+    22: (3015, "45 × 67 = 3015 : j'écoute, je pose"),
+    23: (213, "639 ÷ 3 = 213 : le point j'écoute"),
+    24: (1050, "750 + 300 = 1050 : 2 étapes"),
+    25: (1, "85 ÷ 4 = 21 r 1 : le reste"),
+    26: (1900, "19 × 100 = 1900 : le point problèmes"),
+    27: (360, "120 + 150 + 90 = 360 : le tableau"),
+    28: (1200, "500 + 700 = 1200 : le graphique"),
+    29: (50, "24 + 26 = 50 : le point données"),
+    30: (782, "23 × 34 = 782 : révision ×"),
+    31: (19, "76 ÷ 4 = 19 : révision ÷"),
+    32: (5600, "4250 + 1350 = 5600 : révision + et −"),
+    33: (2435, "2435 : le bilan 1"),
+    34: (140, "35 × 4 = 140 : révision mesures"),
+    35: (9999, "9999 : le bilan final !"),
+}
+
+
 def geste_val(sp):
-    if "demo_m9" in sp:
-        d = sp["demo_m9"]
-        cap = f"{d[5]} {d[6]}" + (f"  ;  {d[7]} {d[8]}" if d[7] else "")
-        return d[9], cap
-    if "demo_pm" in sp:
-        a, op, res = sp["demo_pm"][0], sp["demo_pm"][1], sp["demo_pm"][2]
-        return res, f"{fmt(a)} {op} = {fmt(res)}"
-    if "demo_ec" in sp:
-        return sp["demo_ec"][0], f"{sp['demo_ec'][1]} = {sp['demo_ec'][0]}"
-    if "demo_bar1" in sp:
-        return 8, "3/8 + 2/8 = 5/8 : le dénominateur reste 8"
-    if sp.get("demo_m10", {}).get("kind") == "table":
-        return 65, "Lundi : 25 + 40 = 65"
-    if sp.get("demo_m10", {}).get("kind") == "bars":
-        return 45, "La barre la plus haute : mercredi, 45"
-    if sp.get("demo_m10", {}).get("kind") == "recap" and sp.get("eval"):
-        lbl, ans = sp["eval"][0]
-        return ans, f"{lbl} = {fmt(ans)}"
-    if "demo" in sp:
-        d = sp["demo"]
-        if isinstance(d, int):
-            cap = sp["demo_cap"][0] if "demo_cap" in sp else fmt(d)
-            return d, cap
-        if len(d) == 4 and isinstance(d[1], str):
-            a, op, b, res = d
-            return res, f"{fmt(a)} {op} {fmt(b)} = {fmt(res)}"
-        a, b, t = d
-        if a * b == t:
-            return t, f"{fmt(a)} × {b} = {fmt(t)}"
-        return t, f"{fmt(a)} ÷ {b} = {fmt(t)}"
-    if "frac" in sp.get("p1", {}):
-        lbl, val = sp["p1"]["rows"][0]
-        return val, f"{lbl} {fmt(val)}"
-    if sp.get("eval"):
-        lbl, ans = sp["eval"][0]
-        return ans, f"{lbl} = {fmt(ans)}"
-    lbl, ans = sp["mental"][0], sp["ans_c"][0]
-    return ans, f"{lbl} = {fmt(ans)}"
+    return GESTE_OVR[sp["S"]]
 
 
 def geste_affiche(sp):
     val, cap = geste_val(sp)
-    assert 0 <= val <= 999999, val
-    tiges = 6 if val >= 10000 else 4
-    return val, cap, tiges
+    assert isinstance(val, int) and 0 <= val <= 9999, val
+    return val, cap, 4
+
 
 # ---------------------------------------------------------------- pages
 def entete_manuel(c, S, sous_fr, sous_en):
@@ -773,11 +568,17 @@ def entete_manuel(c, S, sous_fr, sous_en):
     text(c, M_G + r, y - r - 2.3 * mm, f"S{S}", "Baloo2-ExtraBold",
          13, BLANC, align="c")
     tx = M_G + 2 * r + 5 * mm
-    text(c, tx, y - 7.2 * mm, sous_fr, "Baloo2-ExtraBold", 18, INK)
-    text(c, tx, y - 12.4 * mm, sous_en, "Nunito-Bold", 10.5, OAK_DARK)
     x1 = W - M_D
     label = "Manuel · Teacher's Guide"
     lw_ = tw(label, "Nunito-Bold", 9) + 8 * mm
+    # auto-shrink : le titre ne doit jamais toucher le badge à droite
+    taille_t = 18
+    while taille_t > 10 and tw(sous_fr, "Baloo2-ExtraBold",
+                               taille_t) > x1 - lw_ - tx - 3 * mm:
+        taille_t -= 0.5
+    text(c, tx, y - 7.2 * mm, sous_fr, "Baloo2-ExtraBold", taille_t,
+         INK)
+    text(c, tx, y - 12.4 * mm, sous_en, "Nunito-Bold", 10.5, OAK_DARK)
     etiquette(c, x1 - lw_, y - 9.4 * mm, lw_, 6.4 * mm, label, OAK,
               couleur_texte=BLANC, taille=9)
     line(c, M_G, y - 16.4 * mm, x1, y - 16.4 * mm, LINE, 0.8)
@@ -788,7 +589,7 @@ def pied_manuel(c):
     yb = M_B - 6 * mm
     line(c, M_G, yb + 6 * mm, W - M_D, yb + 6 * mm, LINE, 0.7)
     text(c, (M_G + W - M_D) / 2, yb,
-         "Abacus · Manuel de l'enseignant · CM2 — AICB · Oak "
+         "Abacus · Manuel de l'enseignant · G6 — AICB · Oak "
          "International School", "Nunito", 8.2, MUTED, align="c")
 
 
@@ -801,7 +602,7 @@ def page_vue(c, S):
     sp = ALL[S]
     ped = PED[MODULE_OF[S]]
     obj_en, obj_fr, tech = OBJ[S]
-    evalue = sp.get("f") is None
+    evalue = "eval_items" in sp
     rect(c, 0, 0, W, H, fill=PAPER)
     rect(c, 0, H - 2.2 * mm, W, 2.2 * mm, fill=ACC)
     x0, x1 = M_G, W - M_D
@@ -838,11 +639,15 @@ def page_vue(c, S):
                    "The abacus gesture — teacher demonstration", ACC)
     y -= 1.5 * mm
     val, cap, tiges = geste_affiche(sp)
-    sb_w, sb_h = 56 * mm, 22 * mm
+    sb_w, sb_h = 62 * mm, 22 * mm
     y_sor = y - sb_h
     dessiner_soroban(c, x0, y_sor, sb_w, sb_h, tiges, nombre=val,
                      fleches=False)
-    text(c, x0 + sb_w / 2, y_sor - 3.8 * mm, cap, "Nunito-Bold", 9.5,
+    tc = 9.5
+    while tw(cap, "Nunito-Bold", tc) > 64 * mm and tc > 6.8:
+        tc -= 0.5
+    assert tw(cap, "Nunito-Bold", tc) <= 64 * mm, f"cap geste S{S}"
+    text(c, x0 + sb_w / 2, y_sor - 3.8 * mm, cap, "Nunito-Bold", tc,
          INK, align="c")
     lx = x0 + sb_w + 8 * mm
     lw_ = x1 - lx
@@ -862,11 +667,11 @@ def page_vue(c, S):
 
     # ---------------- P · Déroulé de 45 minutes
     y = bande_bloc(c, x0, y, largeur, "P", "Déroulé de 45 minutes",
-                   "45-minute lesson plan — exact bead moves per block",
-                   ACC)
+                   "45-minute lesson plan — exact bead moves per "
+                   "block", ACC)
     y -= 1.5 * mm
     row_h = 10.4 * mm
-    noms = ["Je découvre", "Je m'entraîne", "Je calcule de tête",
+    noms = ["Je découvre", "Je m'entraîne", "Je compte de tête",
             "J'écoute", "Je résous", "Je fais le point"]
     # bandes zébra d'abord (hauteur ≤ pitch, contenu recalé dedans)
     for i in range(len(ped["phases"])):
@@ -978,7 +783,7 @@ def page_miroir(c, S):
                       2.0 * mm, ACC, 1.0)
         rep_w = 11 * mm
         boite_reponse(c, x1 - rep_w, yy - 1.9 * mm, rep_w, 6.2 * mm)
-        a_s = fmt(a) if isinstance(a, int) else str(a)
+        a_s = fmt(a)
         text(c, x1 - rep_w / 2, yy + 0.2 * mm, a_s,
              "Nunito-ExtraBold", 10, RED, align="c")
         assert tw(fr_s, "Nunito-Bold", 10) + tw(en_d, "Nunito", 9) + \
@@ -993,13 +798,13 @@ def page_miroir(c, S):
     h_ev = 12.5 * mm
     rrect(c, x0, y - h_ev, largeur, h_ev, 2.5, fill=PAPER_2,
           stroke=LINE, lw=0.7)
-    if sp.get("eval"):
+    if "eval_items" in sp:
         def _fs(v):
-            return fmt(v) if isinstance(v, int) else str(v)
-        items = " · ".join(f"{lbl} = {_fs(a)}"
-                           for lbl, a in sp["eval"][:4])
-        items2 = " · ".join(f"{lbl} = {_fs(a)}"
-                            for lbl, a in sp["eval"][4:])
+            return fmt(v)
+        items = " · ".join(_fs(a) for _k, a in
+                           zip(sp["eval_items"][:4], sp["eval_ans"][:4]))
+        items2 = " · ".join(_fs(a) for _k, a in
+                            zip(sp["eval_items"][4:], sp["eval_ans"][4:]))
         text(c, x0 + 4 * mm, y - 5.0 * mm, "Éval /8 · Assessment",
              "Baloo2-Bold", 9.5, INK)
         text(c, x0 + 36 * mm, y - 5.0 * mm, items, "Nunito", 8.2,
@@ -1024,12 +829,19 @@ def page_miroir(c, S):
     text(c, x0 + 4 * mm, y - 5.0 * mm, "Références · References",
          "Baloo2-Bold", 10, INK)
     text(c, x0 + 4 * mm, y - 9.8 * mm,
-         "FR (provisoire) : cycle 3 CM2, adaptations de l'arrêté du 22 "
-         "octobre 2024 (BO n°41) — en attente du programme béninois.",
+         "FR (provisoire) : CM2 — adaptations pour la "
+         "classe bilingue — en attente du programme béninois.",
          "Nunito", 8.4, INK_SOFT)
-    text(c, x0 + 4 * mm, y - 13.8 * mm,
-         f"EN : IB MYP 1 — Mathematics (Year 1) — "
-         f"{sp['titre'][1]}.", "Nunito", 8.4, INK_SOFT)
+    en_ref = (f"EN : international primary — Grade 6 / IB MYP 1, big "
+              f"numbers to one million (spoken), written ×2×2, "
+              f"division with remainders, fractions, measures, data "
+              f"— {sp['titre'][1]}.")
+    taille_ref = 8.4
+    while taille_ref > 6.6 and tw(en_ref, "Nunito",
+                                  taille_ref) > largeur - 8 * mm:
+        taille_ref -= 0.2
+    text(c, x0 + 4 * mm, y - 13.8 * mm, en_ref, "Nunito", taille_ref,
+         INK_SOFT)
     y -= h_ref + 3 * mm
     pied_manuel(c)
     assert y > 15 * mm, f"manuel S{S} p2 : contenu trop bas ({y/mm:.1f} mm)"

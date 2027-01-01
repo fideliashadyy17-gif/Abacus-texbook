@@ -2,8 +2,11 @@
 # -*- coding: utf-8 -*-
 """
 Couverture CE2 — Collection AICB · Édition 2027-2028.
-Recto, verso et couture (à plat, avec fonds perdus 3 mm et repères de coupe).
-Tout est dessiné par code (vectoriel), logos utilisés tels quels.
+Adaptée de build_ce1_cover.py : niveau 5 (rose CE2), badge CE2 /
+GRADE 4, boîte des 11 modules, textes verso CE2 (tables ×2-9, × posée, ÷ inverse, fractions,
+mesures). Recto,
+verso et couture (fonds perdus 3 mm, repères de coupe). Tout est
+dessiné par code (vectoriel), logos utilisés tels quels.
 """
 import os
 import sys
@@ -13,7 +16,8 @@ from reportlab.pdfgen import canvas
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import mm
 
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "livraison", "CE2")
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..",
+                   "livraison", "CE2")
 os.makedirs(OUT, exist_ok=True)
 
 W, H = 216 * mm, 303 * mm          # A4 + 3 mm de fond perdu
@@ -60,12 +64,13 @@ def scene(c, x0, y0, x1, y1, compact=False):
            fill=HexColor("#E2725B"))
     circle(c, x0 + largeur * 0.91, y0 + hauteur * 0.16, hauteur * 0.026,
            fill=HexColor("#F2B134"))
-    # grand soroban central, au-dessus des enfants
+    # grand soroban central (2 tiges : jusqu'à 99), au-dessus des enfants
     sb_w = largeur * 0.40
     sb_h = hauteur * 0.42
     sb_x = x0 + (largeur - sb_w) / 2
     sb_y = y0 + hauteur * 0.36
-    dessiner_soroban(c, sb_x, sb_y, sb_w, sb_h, 4, nombre=2027, fleches=True)
+    dessiner_soroban(c, sb_x, sb_y, sb_w, sb_h, 3, nombre=426,
+                     fleches=True)
     # enfants au premier plan, entièrement visibles sous le soroban
     enfant(c, x0 + largeur * 0.24, y0 + hauteur * 0.08, hauteur * 0.27,
            peau=HexColor("#8D5A3B"), chemise=HexColor("#D24678"),
@@ -93,11 +98,13 @@ def ruban_bas(c, w, h):
     rect(c, 0, 12 * mm, w, 1.6 * mm, fill=ACC)
 
 def credits(c, w):
-    text(c, w / 2, 7.6 * mm, "Édition 2027-2028 · Edition 2027-2028",
-         "Nunito-Bold", 9.5, BLANC, align="c")
-    text(c, w / 2, 3.0 * mm, "Concepteur / Created by : M. Sadikou Moukoddim · "
-                      "Tous droits réservés / All rights reserved",
-         "Nunito", 8, BLANC, align="c")
+    text(c, w / 2, 7.6 * mm,
+         "Édition 2027-2028 · Edition 2027-2028", "Nunito-Bold", 9.5,
+         BLANC, align="c")
+    text(c, w / 2, 3.0 * mm,
+         "Concepteur / Created by : M. Sadikou Moukoddim · "
+         "Tous droits réservés / All rights reserved", "Nunito", 8,
+         BLANC, align="c")
 
 # ---------------------------------------------------------------- recto / verso
 def recto(path):
@@ -121,7 +128,7 @@ def couture(path, largeur=20 * mm):
     c = canvas.Canvas(path, pagesize=(2 * W + largeur, H))
     c.setTitle("AICB · CE2 · Couverture à plat")
     _draw_verso(c)                                   # verso à gauche
-    c.saveState(); c.translate(W, 0); _draw_recto(c); c.restoreState()  # recto à droite
+    c.saveState(); c.translate(W, 0); _draw_recto(c); c.restoreState()
     x0 = W
     rect(c, x0, 0, largeur, H, fill=OAK)
     rect(c, x0, 0, 1.2 * mm, H, fill=OAK_DARK)
@@ -133,24 +140,12 @@ def couture(path, largeur=20 * mm):
     c.setFillColor(BLANC)
     c.drawCentredString(0, -5.5, "AICB · CE2")
     c.setFont("Nunito-Bold", 10.5)
-    c.drawCentredString(0, 5, "Student Practice Book · Livre de l'élève · 2027-2028")
+    c.drawCentredString(0, 5,
+                        "Student Practice Book · Livre de l'élève · "
+                        "2027-2028")
     c.restoreState()
     c.showPage()
     c.save()
-
-def _recto_decal(c, dx, dy):
-    """Dessine le recto dans un repère décalé (utilise une sauvegarde d'état)."""
-    c.saveState()
-    c.translate(dx, dy)
-    # on refait le contenu du recto via une fonction paramétrable
-    _draw_recto(c)
-    c.restoreState()
-
-def _verso_decal(c, dx, dy):
-    c.saveState()
-    c.translate(dx, dy)
-    _draw_verso(c)
-    c.restoreState()
 
 def reglets(c, w, h, t):
     """Repères de coupe à 4 coins (traits fins hors zone)."""
@@ -169,18 +164,24 @@ def _draw_recto(c):
     rect(c, 0, 0, W, H, fill=PAPER)
     rect(c, 0, H - 4 * mm, W, 4 * mm, fill=OAK)
     rect(c, 0, H - 5.6 * mm, W, 1.6 * mm, fill=ACC)
-    carte_logo(c, 12 * mm, H - 32 * mm, 36 * mm, 24 * mm, LOGO_AICB, pad=1.6)
-    carte_logo(c, W - 12 * mm - 52 * mm, H - 32 * mm, 52 * mm, 24 * mm, LOGO_OAK, pad=1.6)
+    carte_logo(c, 12 * mm, H - 32 * mm, 36 * mm, 24 * mm, LOGO_AICB,
+               pad=1.6)
+    carte_logo(c, W - 12 * mm - 52 * mm, H - 32 * mm, 52 * mm, 24 * mm,
+               LOGO_OAK, pad=1.6)
     text(c, W / 2, H - 39 * mm,
          "ABACUS INTERNATIONAL CENTER OF BENIN · OAK INTERNATIONAL SCHOOL",
          "Nunito-Bold", 8.2, OAK_DARK, align="c")
-    text(c, W / 2, H - 61 * mm, "ABACUS", "Baloo2-ExtraBold", 52, INK, align="c")
-    text(c, W / 2, H - 73 * mm, "Le boulier", "Nunito-ExtraBold", 25, OAK, align="c")
+    text(c, W / 2, H - 61 * mm, "ABACUS", "Baloo2-ExtraBold", 52, INK,
+         align="c")
+    text(c, W / 2, H - 73 * mm, "Le boulier", "Nunito-ExtraBold", 25,
+         OAK, align="c")
     bx, by, br = W - 34 * mm, H - 66 * mm, 15 * mm
     circle(c, bx, by, br, fill=ACC)
     circle(c, bx, by, br - 1.6 * mm, fill=None, stroke=BLANC, lw=1.2)
-    text(c, bx, by - 5.2 * mm, "CE2", "Baloo2-ExtraBold", 19, BLANC, align="c")
-    text(c, bx, by - 10.5 * mm, "GRADE 4", "Nunito-Bold", 6.5, HexColor("#FFE3EE"), align="c")
+    text(c, bx, by - 5.2 * mm, "CE2", "Baloo2-ExtraBold", 19, BLANC,
+         align="c")
+    text(c, bx, by - 10.5 * mm, "GRADE 4", "Nunito-Bold", 6.5,
+         HexColor("#FBE4EC"), align="c")
     text(c, W / 2 - 8 * mm, H - 83 * mm, "Student Practice Book",
          "Nunito-Bold", 14.5, INK, align="c")
     text(c, W / 2 - 8 * mm, H - 89 * mm, "Livre de l'élève",
@@ -194,37 +195,45 @@ def _draw_verso(c):
     rect(c, 0, 0, W, H, fill=PAPER)
     rect(c, 0, 0, W, 4 * mm, fill=OAK)
     rect(c, 0, 4 * mm, W, 1.6 * mm, fill=ACC)
-    carte_logo(c, 12 * mm, H - 32 * mm, 36 * mm, 24 * mm, LOGO_AICB, pad=1.6)
-    carte_logo(c, W - 12 * mm - 52 * mm, H - 32 * mm, 52 * mm, 24 * mm, LOGO_OAK, pad=1.6)
+    carte_logo(c, 12 * mm, H - 32 * mm, 36 * mm, 24 * mm, LOGO_AICB,
+               pad=1.6)
+    carte_logo(c, W - 12 * mm - 52 * mm, H - 32 * mm, 52 * mm, 24 * mm,
+               LOGO_OAK, pad=1.6)
     text(c, 12 * mm, H - 42 * mm, "ABACUS", "Baloo2-ExtraBold", 26, INK)
-    text(c, 12 * mm, H - 49 * mm, "Le boulier · CE2 · Livre de l'élève",
-         "Nunito-Bold", 13, OAK_DARK)
+    text(c, 12 * mm, H - 49 * mm,
+         "Le boulier · CE2 · Livre de l'élève", "Nunito-Bold", 13,
+         OAK_DARK)
     line(c, 12 * mm, H - 54 * mm, W - 12 * mm, H - 54 * mm, ACC, 1.4)
     y = H - 62 * mm
     y = bilingue(
         c, 12 * mm, y,
-        "A complete, bilingual practice book for the 1:4 abacus: 35 sessions "
-        "of 45 minutes, from the first gestures to multiplying on the abacus.",
-        "Un livre de l'élève complet et bilingue pour le boulier 1:4 : 35 séances "
-        "de 45 minutes, des premiers gestes à la multiplication au boulier.",
-        size_en=13.5, size_fr=13.5, maxw=W - 24 * mm, leading=1.32)
-    y -= 5 * mm
+        "A complete, bilingual practice book for the 1:4 abacus: 35 "
+        "sessions of 45 minutes - the tables of 2 to 9, written "
+        "multiplication, sharing, fractions, measures, FCFA money.",
+        "Un livre de l'élève complet et bilingue pour le boulier 1:4 : "
+        "35 séances de 45 minutes — les tables de 2 à 9, la "
+        "multiplication posée, le partage, les fractions, mesures, "
+        "monnaie FCFA.",
+        size_en=12.5, size_fr=12.5, maxw=W - 24 * mm, leading=1.3)
+    y -= 4 * mm
     y = bilingue(
         c, 12 * mm, y,
-        "Each session follows the same path: discover the gesture, practise on the "
-        "abacus, calculate mentally, listen, then use the numbers in real situations.",
-        "Chaque séance suit le même chemin : découvrir le geste, s'entraîner au boulier, "
-        "calculer de tête, écouter, puis utiliser les nombres dans des situations concrètes.",
-        size_en=13.5, size_fr=13.5, maxw=W - 24 * mm, leading=1.32)
-    y -= 5 * mm
+        "Each session: discover the gesture, practise on the abacus, "
+        "calculate mentally, listen, solve.",
+        "Chaque séance : découvrir le geste, s'entraîner au boulier, "
+        "calculer de tête, écouter, résoudre.",
+        size_en=12.5, size_fr=12.5, maxw=W - 24 * mm, leading=1.3)
+    y -= 4 * mm
     y = bilingue(
         c, 12 * mm, y,
-        "Ten self-check pages, one for each module, help pupils measure their progress.",
-        "Dix pages « Je fais le point », une par module, aident l'élève à mesurer ses progrès.",
-        size_en=13.5, size_fr=13.5, maxw=W - 24 * mm, leading=1.32)
+        "Ten scored « Je fais le point » pages help pupils measure "
+        "their progress, up to the two final check-ups.",
+        "Dix pages « Je fais le point » notées sur 8 aident l'élève "
+        "à mesurer ses progrès, jusqu'aux deux bilans finaux.",
+        size_en=12.5, size_fr=12.5, maxw=W - 24 * mm, leading=1.3)
     # encadré modules (ancré sous le texte)
     boite_top = y - 8 * mm
-    boite_h = 18 * mm + 4 * 14 * mm + 9 * mm
+    boite_h = 17 * mm + 5 * 12.8 * mm + 8 * mm
     boite_y0 = boite_top - boite_h
     rrect(c, 12 * mm, boite_y0, W - 24 * mm, boite_h, 3, fill=ACC_P)
     text(c, 16 * mm, boite_top - 10 * mm,
@@ -232,30 +241,33 @@ def _draw_verso(c):
     modules = [
         ("M1", "Passerelle et révisions", "8–11"),
         ("M2", "Sens de la multiplication", "12–17"),
-        ("M3", "Tables de 2 à 9", "18–33"),
-        ("M4", "Multiplication posée", "34–39"),
+        ("M3", "Tables 2-9", "18–33"),
+        ("M4", "× posée (2 × 1)", "34–39"),
         ("M5", "Grands nombres", "40–45"),
-        ("M6", "Division (en classe)", "46–49"),
+        ("M6", "Division (classe)", "46–49"),
         ("M7", "Fractions", "50–57"),
         ("M8", "Mesures et monnaie", "58–65"),
         ("M9", "Temps", "66–71"),
-        ("M10", "Géométrie, solides et bilan", "72–77"),
+        ("M10", "Géométrie, données, bilan", "72–77"),
     ]
     col_w = (W - 32 * mm) / 2
     for i, (m, tit, pages) in enumerate(modules):
         cx = 16 * mm + (i % 2) * col_w
-        cy = boite_top - 19 * mm - (i // 2) * 14 * mm
+        cy = boite_top - 17 * mm - (i // 2) * 12.8 * mm
         circle(c, cx + 2.2 * mm, cy + 2.2 * mm, 2.2 * mm, fill=ACC)
-        text(c, cx + 6 * mm, cy + 1.1 * mm, f"{m} · {tit}", "Nunito-Bold", 9.5, INK)
-        text(c, cx + 6 * mm, cy - 3.2 * mm, f"pages {pages}", "Nunito", 8, MUTED)
+        text(c, cx + 6 * mm, cy + 1.1 * mm, f"{m} · {tit}",
+             "Nunito-Bold", 9.5, INK)
+        text(c, cx + 6 * mm, cy - 3.2 * mm, f"pages {pages}",
+             "Nunito", 8, MUTED)
     # rituel de la séance (bande de 5 étapes)
     rituel_y = boite_y0 - 21 * mm
-    text(c, 12 * mm, rituel_y + 15 * mm, "Le rituel de chaque séance · The session ritual",
+    text(c, 12 * mm, rituel_y + 15 * mm,
+         "Le rituel de chaque séance · The session ritual",
          "Baloo2-Bold", 11.5, INK)
     etapes = [
         ("Découvre", "Discover"),
         ("Entraîne-toi", "Practise"),
-        ("Calcule de tête", "Mental maths"),
+        ("Compte de tête", "Mental maths"),
         ("Écoute", "Listen"),
         ("Résous", "Solve"),
     ]
@@ -264,14 +276,16 @@ def _draw_verso(c):
     chip_w = (zone - 4 * fleche_zone) / 5
     for i, (fr_lab, en_lab) in enumerate(etapes):
         px = 12 * mm + i * (chip_w + fleche_zone)
-        rrect(c, px, rituel_y, chip_w, 13 * mm, 3, fill=BLANC, stroke=ACC, lw=0.8)
-        text(c, px + chip_w / 2, rituel_y + 7.6 * mm, fr_lab, "Nunito-Bold", 9.5, INK,
-             align="c")
-        text(c, px + chip_w / 2, rituel_y + 3.2 * mm, en_lab, "Nunito", 8, MUTED,
-             align="c")
+        rrect(c, px, rituel_y, chip_w, 13 * mm, 3, fill=BLANC, stroke=ACC,
+              lw=0.8)
+        text(c, px + chip_w / 2, rituel_y + 7.6 * mm, fr_lab,
+             "Nunito-Bold", 9.5, INK, align="c")
+        text(c, px + chip_w / 2, rituel_y + 3.2 * mm, en_lab, "Nunito",
+             8, MUTED, align="c")
         if i < 4:
             fleche_droite(c, px + chip_w + 1.2 * mm, rituel_y + 5 * mm,
                           fleche_zone - 2.4 * mm, 3 * mm, ACC, 1.1)
+    assert rituel_y > 16 * mm, f"verso : rituel trop bas ({rituel_y/mm:.1f})"
     ruban_bas(c, W, H)
     credits(c, W)
     reglets(c, W, H, TRAIN)
