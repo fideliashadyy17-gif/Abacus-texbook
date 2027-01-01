@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" role="img" aria-label="MERIDIAN mascot — school.svg">
+<title>MERIDIAN mascot — school.svg</title><defs><g id="mascot-character">
+  <circle cx="160" cy="70" r="42" fill="#FFFDF8" stroke="#10231F" stroke-width="6"/>
+  <circle cx="145" cy="62" r="5" fill="#10231F"/><circle cx="175" cy="62" r="5" fill="#10231F"/>
+  <path d="M140 82 Q160 98 180 82" fill="none" stroke="#10231F" stroke-width="5" stroke-linecap="round"/>
+  <rect x="112" y="112" width="96" height="92" rx="28" fill="#006B50" stroke="#10231F" stroke-width="6"/>
+  <path d="M112 140 L70 170 M208 140 L240 170" fill="none" stroke="#10231F" stroke-width="8" stroke-linecap="round"/>
+  <path d="M135 204 L125 250 M185 204 L195 250" fill="none" stroke="#10231F" stroke-width="10" stroke-linecap="round"/>
+  <path d="M160 124 L170 145 L193 148 L176 164 L180 187 L160 176 L140 187 L144 164 L127 148 L150 145 Z" fill="#FFFDF8" stroke="#10231F" stroke-width="4"/>
+</g></defs><g transform="translate(15 5) scale(0.82)"><use href="#mascot-character"/></g><rect x="315" y="105" width="245" height="150" rx="8" fill="#FFFDF8" stroke="#10231F" stroke-width="6"/>
+<path d="M300 110 L438 35 L575 110 Z" fill="#A66A00" stroke="#10231F" stroke-width="6"/>
+<rect x="405" y="165" width="65" height="90" fill="#00513E" stroke="#10231F" stroke-width="5"/>
+<rect x="340" y="140" width="42" height="42" fill="#006B50" stroke="#10231F" stroke-width="4"/><rect x="493" y="140" width="42" height="42" fill="#006B50" stroke="#10231F" stroke-width="4"/>
+<path d="M20 270 H610" stroke="#52645F" stroke-width="6" stroke-linecap="round"/></svg>

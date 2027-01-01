@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "errors": [],
+  "rods": 3,
+  "upper_beads_per_rod": 1,
+  "lower_beads_per_rod": 4,
+  "example_digits": [
+    5,
+    3,
+    0
+  ],
+  "source": "commun/soroban.svg"
+}

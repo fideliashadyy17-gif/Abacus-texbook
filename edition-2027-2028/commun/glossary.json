@@ -1,0 +1,2570 @@
+{
+  "schema_version": "1.0",
+  "status": "GATE_3_REVIEW_DRAFT",
+  "version": "gate-3-review-1",
+  "source": "commun/progression.json",
+  "terms": [
+    {
+      "id": "TERM_001",
+      "en": "2D shapes and lines",
+      "fr": "Formes planes et lignes",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_002",
+      "en": "Abacus",
+      "fr": "Boulier",
+      "categories": [
+        "abacus"
+      ]
+    },
+    {
+      "id": "TERM_003",
+      "en": "Addition and subtraction of money",
+      "fr": "Addition et soustraction d’argent",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_004",
+      "en": "Addition and subtraction stories",
+      "fr": "Histoires d’addition et de soustraction",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_005",
+      "en": "Addition and subtraction within 10",
+      "fr": "Addition et soustraction jusqu’à 10",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_006",
+      "en": "Addition with regrouping",
+      "fr": "Addition avec retenue",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_007",
+      "en": "Addition within 10",
+      "fr": "Addition jusqu’à 10",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_008",
+      "en": "Addition within 5",
+      "fr": "Addition jusqu’à 5",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_009",
+      "en": "Advanced mental operations",
+      "fr": "Opérations mentales avancées",
+      "categories": [
+        "abacus"
+      ]
+    },
+    {
+      "id": "TERM_010",
+      "en": "Algebra and rational numbers",
+      "fr": "Algèbre et nombres rationnels",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_011",
+      "en": "Algebraic expressions",
+      "fr": "Expressions algébriques",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_012",
+      "en": "Algebraic manipulation",
+      "fr": "Manipulation algébrique",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_013",
+      "en": "Algebraic reasoning",
+      "fr": "Raisonnement algébrique",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_014",
+      "en": "Angles and polygons",
+      "fr": "Angles et polygones",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_015",
+      "en": "Angles and symmetry",
+      "fr": "Angles et symétrie",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_016",
+      "en": "Angles and triangles",
+      "fr": "Angles et triangles",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_017",
+      "en": "Answer key",
+      "fr": "Corrigé",
+      "categories": [
+        "assessment"
+      ]
+    },
+    {
+      "id": "TERM_018",
+      "en": "Area and perimeter",
+      "fr": "Aire et périmètre",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_019",
+      "en": "Area and surface area",
+      "fr": "Aire et aire de surface",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_020",
+      "en": "Area and volume",
+      "fr": "Aire et volume",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_021",
+      "en": "Arrays and equal groups",
+      "fr": "Tableaux et groupes égaux",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_022",
+      "en": "Balancing unknowns",
+      "fr": "Équilibre des inconnues",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_023",
+      "en": "Basic abacus division",
+      "fr": "Division de base au boulier",
+      "categories": [
+        "abacus"
+      ]
+    },
+    {
+      "id": "TERM_024",
+      "en": "Basic abacus multiplication",
+      "fr": "Multiplication de base au boulier",
+      "categories": [
+        "abacus"
+      ]
+    },
+    {
+      "id": "TERM_025",
+      "en": "Basic division",
+      "fr": "Division de base",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_026",
+      "en": "Basic mental visualisation",
+      "fr": "Visualisation mentale de base",
+      "categories": [
+        "abacus"
+      ]
+    },
+    {
+      "id": "TERM_027",
+      "en": "Basic multiplication",
+      "fr": "Multiplication de base",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_028",
+      "en": "Bead state",
+      "fr": "État des billes",
+      "categories": [
+        "abacus"
+      ]
+    },
+    {
+      "id": "TERM_029",
+      "en": "Bead-state pictures",
+      "fr": "Images des états des billes",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_030",
+      "en": "Circle geometry",
+      "fr": "Géométrie du cercle",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_031",
+      "en": "Classroom collections",
+      "fr": "Collections de la classe",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_032",
+      "en": "Comparing decimals",
+      "fr": "Comparer les nombres décimaux",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_033",
+      "en": "Comparing quantities",
+      "fr": "Comparer des quantités",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_034",
+      "en": "Comparing two-rod numbers",
+      "fr": "Comparer les nombres à deux tiges",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_035",
+      "en": "Complement to 10 — big friends",
+      "fr": "Complément à 10 — grands amis",
+      "categories": [
+        "abacus"
+      ]
+    },
+    {
+      "id": "TERM_036",
+      "en": "Complement to 5 — small friends",
+      "fr": "Complément à 5 — petits amis",
+      "categories": [
+        "abacus"
+      ]
+    },
+    {
+      "id": "TERM_037",
+      "en": "Complement to 5: small friends",
+      "fr": "Complément à 5 : petits amis",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_038",
+      "en": "Complements to 10: big friends",
+      "fr": "Compléments à 10 : grands amis",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_039",
+      "en": "Complements to 5 and quantities to 10",
+      "fr": "Compléments à 5 et quantités jusqu’à 10",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_040",
+      "en": "Conditional probability introduction",
+      "fr": "Introduction à la probabilité conditionnelle",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_041",
+      "en": "Congruence and similarity",
+      "fr": "Congruence et similitude",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_042",
+      "en": "Coordinates",
+      "fr": "Coordonnées",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_043",
+      "en": "Coordinates and distance",
+      "fr": "Coordonnées et distance",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_044",
+      "en": "Coordinates and position",
+      "fr": "Coordonnées et position",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_045",
+      "en": "Coordinates and vectors",
+      "fr": "Coordonnées et vecteurs",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_046",
+      "en": "Counting in tens",
+      "fr": "Comptage par dizaines",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_047",
+      "en": "Counting objects to 5",
+      "fr": "Compter des objets jusqu’à 5",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_048",
+      "en": "Data analysis",
+      "fr": "Analyse de données",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_049",
+      "en": "Data and geometry",
+      "fr": "Données et géométrie",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_050",
+      "en": "Data and probability",
+      "fr": "Données et probabilité",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_051",
+      "en": "Data collection",
+      "fr": "Collecte de données",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_052",
+      "en": "Data collection and pictographs",
+      "fr": "Collecte de données et pictogrammes",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_053",
+      "en": "Data collection and sampling",
+      "fr": "Collecte et échantillonnage",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_054",
+      "en": "Data investigation",
+      "fr": "Investigation sur les données",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_055",
+      "en": "Data representation",
+      "fr": "Représentation des données",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_056",
+      "en": "Decimal addition",
+      "fr": "Addition de nombres décimaux",
+      "categories": [
+        "abacus",
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_057",
+      "en": "Decimal addition and subtraction",
+      "fr": "Addition et soustraction décimales",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_058",
+      "en": "Decimal addition problems",
+      "fr": "Problèmes d’addition décimale",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_059",
+      "en": "Decimal division",
+      "fr": "Division de nombres décimaux",
+      "categories": [
+        "abacus",
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_060",
+      "en": "Decimal measurement problems",
+      "fr": "Problèmes de mesures décimales",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_061",
+      "en": "Decimal multiplication",
+      "fr": "Multiplication de nombres décimaux",
+      "categories": [
+        "abacus",
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_062",
+      "en": "Decimal multiplication",
+      "fr": "Multiplication décimale",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_063",
+      "en": "Decimal notation",
+      "fr": "Notation décimale",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_064",
+      "en": "Decimal number lines",
+      "fr": "Droites graduées décimales",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_065",
+      "en": "Decimal number lines with subtraction",
+      "fr": "Droites graduées et soustraction décimale",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_066",
+      "en": "Decimal operations",
+      "fr": "Opérations décimales",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_067",
+      "en": "Decimal point on the abacus",
+      "fr": "Point décimal sur le boulier",
+      "categories": [
+        "abacus"
+      ]
+    },
+    {
+      "id": "TERM_068",
+      "en": "Decimal subtraction",
+      "fr": "Soustraction de nombres décimaux",
+      "categories": [
+        "abacus",
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_069",
+      "en": "Decimal subtraction",
+      "fr": "Soustraction décimale",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_070",
+      "en": "Decimal subtraction problems",
+      "fr": "Problèmes de soustraction décimale",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_071",
+      "en": "Decision making with data",
+      "fr": "Prise de décision avec les données",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_072",
+      "en": "Designing with shapes",
+      "fr": "Conception avec des formes",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_073",
+      "en": "Dictation",
+      "fr": "Dictée",
+      "categories": [
+        "routine"
+      ]
+    },
+    {
+      "id": "TERM_074",
+      "en": "Direct addition",
+      "fr": "Addition directe",
+      "categories": [
+        "abacus"
+      ]
+    },
+    {
+      "id": "TERM_075",
+      "en": "Direct proportion",
+      "fr": "Proportionnalité directe",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_076",
+      "en": "Direct subtraction",
+      "fr": "Soustraction directe",
+      "categories": [
+        "abacus"
+      ]
+    },
+    {
+      "id": "TERM_077",
+      "en": "Distance and direction",
+      "fr": "Distance et direction",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_078",
+      "en": "Dividing by decimals",
+      "fr": "Division par des décimaux",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_079",
+      "en": "Dividing by whole numbers",
+      "fr": "Division par des nombres entiers",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_080",
+      "en": "Division and estimation",
+      "fr": "Division et estimation",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_081",
+      "en": "Division and number patterns",
+      "fr": "Division et motifs numériques",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_082",
+      "en": "Division as sharing",
+      "fr": "Division comme partage",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_083",
+      "en": "Division with remainders",
+      "fr": "Division avec reste",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_084",
+      "en": "English number notation",
+      "fr": "Notation anglaise des nombres",
+      "categories": [
+        "notation"
+      ]
+    },
+    {
+      "id": "TERM_085",
+      "en": "Entry test",
+      "fr": "Test d’entrée",
+      "categories": [
+        "assessment"
+      ]
+    },
+    {
+      "id": "TERM_086",
+      "en": "Equal shares and fractions",
+      "fr": "Parts égales et fractions",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_087",
+      "en": "Equations and inequalities",
+      "fr": "Équations et inéquations",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_088",
+      "en": "Equivalent fractions",
+      "fr": "Fractions équivalentes",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_089",
+      "en": "Equivalent fractions and decimals",
+      "fr": "Fractions équivalentes et décimaux",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_090",
+      "en": "Estimating decimal sums",
+      "fr": "Estimer les sommes décimales",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_091",
+      "en": "Estimating quotients",
+      "fr": "Estimation des quotients",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_092",
+      "en": "Estimation and checking",
+      "fr": "Estimation et vérification",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_093",
+      "en": "Estimation and reasoning",
+      "fr": "Estimation et raisonnement",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_094",
+      "en": "Expressions with unknowns",
+      "fr": "Expressions avec inconnues",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_095",
+      "en": "F CFA",
+      "fr": "F CFA",
+      "categories": [
+        "notation"
+      ]
+    },
+    {
+      "id": "TERM_096",
+      "en": "Factorisation",
+      "fr": "Factorisation",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_097",
+      "en": "Factors and multiples",
+      "fr": "Diviseurs et multiples",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_098",
+      "en": "Final year bilan",
+      "fr": "Bilan final de fin d’année",
+      "categories": [
+        "assessment"
+      ]
+    },
+    {
+      "id": "TERM_099",
+      "en": "Finance and shopping problems",
+      "fr": "Problèmes de finances et d’achats",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_100",
+      "en": "Finger gesture",
+      "fr": "Geste des doigts",
+      "categories": [
+        "abacus"
+      ]
+    },
+    {
+      "id": "TERM_101",
+      "en": "Fraction operations",
+      "fr": "Opérations sur les fractions",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_102",
+      "en": "Fractions and decimals",
+      "fr": "Fractions et décimaux",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_103",
+      "en": "Fractions and ratios",
+      "fr": "Fractions et ratios",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_104",
+      "en": "Fractions and shapes",
+      "fr": "Fractions et formes",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_105",
+      "en": "Fractions, decimals and ratios",
+      "fr": "Fractions, décimaux et ratios",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_106",
+      "en": "Fraction–decimal conversion",
+      "fr": "Conversion entre fractions et décimaux",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_107",
+      "en": "Functions and patterns",
+      "fr": "Fonctions et motifs",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_108",
+      "en": "Functions and proportionality",
+      "fr": "Fonctions et proportionnalité",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_109",
+      "en": "Geometric design",
+      "fr": "Conception géométrique",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_110",
+      "en": "Geometric proofs and applications",
+      "fr": "Démonstrations et applications géométriques",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_111",
+      "en": "Geometric reasoning",
+      "fr": "Raisonnement géométrique",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_112",
+      "en": "Geometry",
+      "fr": "Géométrie",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_113",
+      "en": "Geometry and measurement",
+      "fr": "Géométrie et mesures",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_114",
+      "en": "Graph transformations",
+      "fr": "Transformations de graphiques",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_115",
+      "en": "Graphing and interpretation",
+      "fr": "Graphiques et interprétation",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_116",
+      "en": "Graphing relationships",
+      "fr": "Graphiques des relations",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_117",
+      "en": "Graphs and models",
+      "fr": "Graphiques et modèles",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_118",
+      "en": "Home practice",
+      "fr": "Entraînement maison",
+      "categories": [
+        "routine"
+      ]
+    },
+    {
+      "id": "TERM_119",
+      "en": "Inequalities",
+      "fr": "Inéquations",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_120",
+      "en": "Integers and number theory",
+      "fr": "Nombres entiers et théorie des nombres",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_121",
+      "en": "Integers and operations",
+      "fr": "Nombres entiers et opérations",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_122",
+      "en": "Integrated end-of-year review",
+      "fr": "Bilan intégré de fin d’année",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_123",
+      "en": "Integrated mathematical modelling",
+      "fr": "Modélisation mathématique intégrée",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_124",
+      "en": "Interpreting charts",
+      "fr": "Interprétation des graphiques",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_125",
+      "en": "Interpreting data",
+      "fr": "Interprétation des données",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_126",
+      "en": "Interpreting investigations",
+      "fr": "Interprétation des investigations",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_127",
+      "en": "Introduction to trigonometry",
+      "fr": "Introduction à la trigonométrie",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_128",
+      "en": "Large numbers and mental strategies",
+      "fr": "Grands nombres et stratégies mentales",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_129",
+      "en": "Length and standard units",
+      "fr": "Longueur et unités standard",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_130",
+      "en": "Linear equations",
+      "fr": "Équations du premier degré",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_131",
+      "en": "Linear functions",
+      "fr": "Fonctions linéaires",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_132",
+      "en": "Lower bead",
+      "fr": "Bille inférieure",
+      "categories": [
+        "abacus"
+      ]
+    },
+    {
+      "id": "TERM_133",
+      "en": "Mapping and design",
+      "fr": "Cartographie et conception",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_134",
+      "en": "Market and recipe problems",
+      "fr": "Problèmes de marché et de recettes",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_135",
+      "en": "Market money problems",
+      "fr": "Problèmes d’argent au marché",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_136",
+      "en": "Market quantities",
+      "fr": "Quantités au marché",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_137",
+      "en": "Mass and capacity",
+      "fr": "Masse et capacité",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_138",
+      "en": "Mathematical modelling",
+      "fr": "Modélisation mathématique",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_139",
+      "en": "Mean and range",
+      "fr": "Moyenne et amplitude",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_140",
+      "en": "Measurement and time",
+      "fr": "Mesures et temps",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_141",
+      "en": "Measurement with decimals",
+      "fr": "Mesures avec des décimaux",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_142",
+      "en": "Measures of centre",
+      "fr": "Mesures de tendance centrale",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_143",
+      "en": "Measures of centre and spread",
+      "fr": "Tendances centrales et dispersion",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_144",
+      "en": "Measures of spread",
+      "fr": "Mesures de dispersion",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_145",
+      "en": "Measuring in the school environment",
+      "fr": "Mesures dans l’environnement scolaire",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_146",
+      "en": "Measuring with ratios",
+      "fr": "Mesures avec les ratios",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_147",
+      "en": "Mensuration and coordinates",
+      "fr": "Mensuration et coordonnées",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_148",
+      "en": "Mensuration and vectors",
+      "fr": "Mensuration et vecteurs",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_149",
+      "en": "Mental division strategies",
+      "fr": "Stratégies mentales de division",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_150",
+      "en": "Mental multiplication strategies",
+      "fr": "Stratégies mentales de multiplication",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_151",
+      "en": "Mental pictures of beads",
+      "fr": "Images mentales des billes",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_152",
+      "en": "Mental visualisation",
+      "fr": "Visualisation mentale",
+      "categories": [
+        "abacus"
+      ]
+    },
+    {
+      "id": "TERM_153",
+      "en": "Mini-bilan",
+      "fr": "Mini-bilan",
+      "categories": [
+        "assessment"
+      ]
+    },
+    {
+      "id": "TERM_154",
+      "en": "Mixed review and final preparation",
+      "fr": "Révision mixte et préparation du bilan",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_155",
+      "en": "Module 1 assessment: Advanced mental operations",
+      "fr": "Évaluation du module 1 : Opérations mentales avancées",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_156",
+      "en": "Module 1 assessment: Algebra and number",
+      "fr": "Évaluation du module 1 : Algèbre et nombres",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_157",
+      "en": "Module 1 assessment: Complements to 10 and numbers to 100",
+      "fr": "Évaluation du module 1 : Compléments à 10 et nombres jusqu’à 100",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_158",
+      "en": "Module 1 assessment: Decimal multiplication",
+      "fr": "Évaluation du module 1 : Multiplication de nombres décimaux",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_159",
+      "en": "Module 1 assessment: Decimal notation and place value",
+      "fr": "Évaluation du module 1 : Notation décimale et valeur de position",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_160",
+      "en": "Module 1 assessment: First beads and quantities",
+      "fr": "Évaluation du module 1 : Premières billes et quantités",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_161",
+      "en": "Module 1 assessment: Number systems and operations",
+      "fr": "Évaluation du module 1 : Systèmes de nombres et opérations",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_162",
+      "en": "Module 1 assessment: Numbers and operations",
+      "fr": "Évaluation du module 1 : Nombres et opérations",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_163",
+      "en": "Module 1 assessment: Operations with larger numbers",
+      "fr": "Évaluation du module 1 : Opérations avec les nombres plus grands",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_164",
+      "en": "Module 1 assessment: Rational numbers and algebra",
+      "fr": "Évaluation du module 1 : Nombres rationnels et algèbre",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_165",
+      "en": "Module 2 assessment: Addition and subtraction to 100",
+      "fr": "Évaluation du module 2 : Addition et soustraction jusqu’à 100",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_166",
+      "en": "Module 2 assessment: Algebraic reasoning",
+      "fr": "Évaluation du module 2 : Raisonnement algébrique",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_167",
+      "en": "Module 2 assessment: Decimal addition",
+      "fr": "Évaluation du module 2 : Addition de nombres décimaux",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_168",
+      "en": "Module 2 assessment: Decimal division",
+      "fr": "Évaluation du module 2 : Division de nombres décimaux",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_169",
+      "en": "Module 2 assessment: Direct addition and subtraction",
+      "fr": "Évaluation du module 2 : Addition et soustraction directes",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_170",
+      "en": "Module 2 assessment: Division with larger numbers",
+      "fr": "Évaluation du module 2 : Division avec les nombres plus grands",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_171",
+      "en": "Module 2 assessment: Fractions, decimals and percentages",
+      "fr": "Évaluation du module 2 : Fractions, décimaux et pourcentages",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_172",
+      "en": "Module 2 assessment: Fractions, decimals and ratios",
+      "fr": "Évaluation du module 2 : Fractions, décimaux et ratios",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_173",
+      "en": "Module 2 assessment: Functions and graphs",
+      "fr": "Évaluation du module 2 : Fonctions et graphiques",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_174",
+      "en": "Module 2 assessment: Functions and proportions",
+      "fr": "Évaluation du module 2 : Fonctions et proportions",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_175",
+      "en": "Module 3 assessment: Algebra",
+      "fr": "Évaluation du module 3 : Algèbre",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_176",
+      "en": "Module 3 assessment: Algebraic thinking",
+      "fr": "Évaluation du module 3 : Pensée algébrique",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_177",
+      "en": "Module 3 assessment: Decimal subtraction",
+      "fr": "Évaluation du module 3 : Soustraction de nombres décimaux",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_178",
+      "en": "Module 3 assessment: Fractions and ratios",
+      "fr": "Évaluation du module 3 : Fractions et ratios",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_179",
+      "en": "Module 3 assessment: Fractions and shapes",
+      "fr": "Évaluation du module 3 : Fractions et formes",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_180",
+      "en": "Module 3 assessment: Geometry and measurement",
+      "fr": "Évaluation du module 3 : Géométrie et mesures",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_181",
+      "en": "Module 3 assessment: Geometry and trigonometry",
+      "fr": "Évaluation du module 3 : Géométrie et trigonométrie",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_182",
+      "en": "Module 3 assessment: Multi-digit operations",
+      "fr": "Évaluation du module 3 : Opérations sur plusieurs chiffres",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_183",
+      "en": "Module 3 assessment: Small friends: complements to 5",
+      "fr": "Évaluation du module 3 : Petits amis : compléments à 5",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_184",
+      "en": "Module 4 assessment: Direct operations on two rods",
+      "fr": "Évaluation du module 4 : Opérations directes sur deux tiges",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_185",
+      "en": "Module 4 assessment: Equal groups",
+      "fr": "Évaluation du module 4 : Groupes égaux",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_186",
+      "en": "Module 4 assessment: Functions and proportionality",
+      "fr": "Évaluation du module 4 : Fonctions et proportionnalité",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_187",
+      "en": "Module 4 assessment: Geometry",
+      "fr": "Évaluation du module 4 : Géométrie",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_188",
+      "en": "Module 4 assessment: Geometry and measurement",
+      "fr": "Évaluation du module 4 : Géométrie et mesures",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_189",
+      "en": "Module 4 assessment: Measurement",
+      "fr": "Évaluation du module 4 : Mesures",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_190",
+      "en": "Module 4 assessment: Mensuration and coordinates",
+      "fr": "Évaluation du module 4 : Mensuration et coordonnées",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_191",
+      "en": "Module 4 assessment: Mensuration and vectors",
+      "fr": "Évaluation du module 4 : Mensuration et vecteurs",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_192",
+      "en": "Module 4 assessment: Multiplication and division",
+      "fr": "Évaluation du module 4 : Multiplication et division",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_193",
+      "en": "Module 5 assessment: Data and probability",
+      "fr": "Évaluation du module 5 : Données et probabilité",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_194",
+      "en": "Module 5 assessment: Division and number patterns",
+      "fr": "Évaluation du module 5 : Division et motifs numériques",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_195",
+      "en": "Module 5 assessment: Fractions, geometry and data",
+      "fr": "Évaluation du module 5 : Fractions, géométrie et données",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_196",
+      "en": "Module 5 assessment: Money and data",
+      "fr": "Évaluation du module 5 : Argent et données",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_197",
+      "en": "Module 5 assessment: Statistics and probability",
+      "fr": "Évaluation du module 5 : Statistiques et probabilité",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_198",
+      "en": "Module 5 assessment: Two-rod subtraction and mental pictures",
+      "fr": "Évaluation du module 5 : Soustraction à deux tiges et images mentales",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_199",
+      "en": "Module 6 assessment: Consolidation",
+      "fr": "Évaluation du module 6 : Consolidation",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_200",
+      "en": "Module 6 assessment: Consolidation and year review",
+      "fr": "Évaluation du module 6 : Consolidation et bilan de l’année",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_201",
+      "en": "Module assessment",
+      "fr": "Évaluation de module",
+      "categories": [
+        "assessment"
+      ]
+    },
+    {
+      "id": "TERM_202",
+      "en": "Module passerelle",
+      "fr": "Module passerelle",
+      "categories": [
+        "structure"
+      ]
+    },
+    {
+      "id": "TERM_203",
+      "en": "Money and data",
+      "fr": "Argent et données",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_204",
+      "en": "Money to 1,000 F CFA",
+      "fr": "Argent jusqu’à 1,000 F CFA",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_205",
+      "en": "Multi-digit abacus division",
+      "fr": "Division au boulier sur plusieurs chiffres",
+      "categories": [
+        "abacus"
+      ]
+    },
+    {
+      "id": "TERM_206",
+      "en": "Multi-digit abacus multiplication",
+      "fr": "Multiplication au boulier sur plusieurs chiffres",
+      "categories": [
+        "abacus"
+      ]
+    },
+    {
+      "id": "TERM_207",
+      "en": "Multi-digit addition",
+      "fr": "Addition sur plusieurs chiffres",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_208",
+      "en": "Multi-digit division",
+      "fr": "Division sur plusieurs chiffres",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_209",
+      "en": "Multi-digit multiplication",
+      "fr": "Multiplication sur plusieurs chiffres",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_210",
+      "en": "Multi-digit operations",
+      "fr": "Opérations sur plusieurs chiffres",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_211",
+      "en": "Multi-digit subtraction",
+      "fr": "Soustraction sur plusieurs chiffres",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_212",
+      "en": "Multi-rod addition",
+      "fr": "Addition sur plusieurs tiges",
+      "categories": [
+        "abacus"
+      ]
+    },
+    {
+      "id": "TERM_213",
+      "en": "Multi-rod subtraction",
+      "fr": "Soustraction sur plusieurs tiges",
+      "categories": [
+        "abacus"
+      ]
+    },
+    {
+      "id": "TERM_214",
+      "en": "Multi-step decimal problems",
+      "fr": "Problèmes décimaux à plusieurs étapes",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_215",
+      "en": "Multi-step mathematical modelling",
+      "fr": "Modélisation mathématique à plusieurs étapes",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_216",
+      "en": "Multi-step problem solving",
+      "fr": "Résolution de problèmes à plusieurs étapes",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_217",
+      "en": "Multi-step problems",
+      "fr": "Problèmes à plusieurs étapes",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_218",
+      "en": "Multiplication and division review",
+      "fr": "Révision de multiplication et division",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_219",
+      "en": "Multiplication and equal groups",
+      "fr": "Multiplication et groupes égaux",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_220",
+      "en": "Multiplication with regrouping",
+      "fr": "Multiplication avec retenue",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_221",
+      "en": "Multiplying by decimals",
+      "fr": "Multiplication par des décimaux",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_222",
+      "en": "Multiplying by whole numbers",
+      "fr": "Multiplication par des nombres entiers",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_223",
+      "en": "Number bonds to 10",
+      "fr": "Compléments à 10",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_224",
+      "en": "Number bonds to 20",
+      "fr": "Compléments à 20",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_225",
+      "en": "Number patterns",
+      "fr": "Motifs numériques",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_226",
+      "en": "Number sense with large numbers",
+      "fr": "Sens des nombres avec les grands nombres",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_227",
+      "en": "Number theory problems",
+      "fr": "Problèmes de théorie des nombres",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_228",
+      "en": "Numbers 1 to 5",
+      "fr": "Nombres de 1 à 5",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_229",
+      "en": "Numbers to 1,000",
+      "fr": "Nombres jusqu’à 1,000",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_230",
+      "en": "Numbers to 100",
+      "fr": "Nombres jusqu’à 100",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_231",
+      "en": "Numbers to 100 and place value",
+      "fr": "Nombres jusqu’à 100 et valeur de position",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_232",
+      "en": "Numbers to 999",
+      "fr": "Nombres jusqu’à 999",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_233",
+      "en": "Operation problem solving",
+      "fr": "Résolution de problèmes avec les opérations",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_234",
+      "en": "Operations",
+      "fr": "Opérations",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_235",
+      "en": "Operations with fractions and decimals",
+      "fr": "Opérations sur les fractions et décimaux",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_236",
+      "en": "Operations with rational numbers",
+      "fr": "Opérations avec les nombres rationnels",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_237",
+      "en": "Order of operations",
+      "fr": "Priorité des opérations",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_238",
+      "en": "Patterns with quantities",
+      "fr": "Motifs avec des quantités",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_239",
+      "en": "Percentages",
+      "fr": "Pourcentages",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_240",
+      "en": "Place value: tens and ones",
+      "fr": "Valeur de position : dizaines et unités",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_241",
+      "en": "Polynomial expressions",
+      "fr": "Expressions polynomiales",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_242",
+      "en": "Polynomial expressions and factorisation",
+      "fr": "Expressions polynomiales et factorisation",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_243",
+      "en": "Practice",
+      "fr": "Entraînement",
+      "categories": [
+        "routine"
+      ]
+    },
+    {
+      "id": "TERM_244",
+      "en": "Prerequisite review",
+      "fr": "Révision des prérequis",
+      "categories": [
+        "routine"
+      ]
+    },
+    {
+      "id": "TERM_245",
+      "en": "Prime numbers",
+      "fr": "Nombres premiers",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_246",
+      "en": "Probability",
+      "fr": "Probabilité",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_247",
+      "en": "Probability and chance",
+      "fr": "Probabilité et hasard",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_248",
+      "en": "Probability and distributions introduction",
+      "fr": "Introduction à la probabilité et aux distributions",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_249",
+      "en": "Probability models",
+      "fr": "Modèles de probabilité",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_250",
+      "en": "Problem-solving with operations",
+      "fr": "Résolution de problèmes avec les opérations",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_251",
+      "en": "Proportional reasoning",
+      "fr": "Raisonnement de proportionnalité",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_252",
+      "en": "Proportional relationships",
+      "fr": "Relations de proportionnalité",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_253",
+      "en": "Quadratic equations introduction",
+      "fr": "Introduction aux équations du second degré",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_254",
+      "en": "Quadratic functions",
+      "fr": "Fonctions du second degré",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_255",
+      "en": "Quantities to 5 and bead states",
+      "fr": "Quantités jusqu’à 5 et états des billes",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_256",
+      "en": "Ratio and proportion",
+      "fr": "Ratio et proportionnalité",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_257",
+      "en": "Rational numbers",
+      "fr": "Nombres rationnels",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_258",
+      "en": "Rational numbers and equations",
+      "fr": "Nombres rationnels et équations",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_259",
+      "en": "Ratios",
+      "fr": "Ratios",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_260",
+      "en": "Ratios and rates",
+      "fr": "Ratios et taux",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_261",
+      "en": "Read a 1:4 soroban rod",
+      "fr": "Lire une tige de soroban 1:4",
+      "categories": [
+        "abacus"
+      ]
+    },
+    {
+      "id": "TERM_262",
+      "en": "Reading one rod",
+      "fr": "Lire une tige",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_263",
+      "en": "Real-life equations",
+      "fr": "Équations de situations réelles",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_264",
+      "en": "Reasoning with unknowns",
+      "fr": "Raisonnement avec les inconnues",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_265",
+      "en": "Repeated addition",
+      "fr": "Addition répétitive",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_266",
+      "en": "Reviewing whole-number operations",
+      "fr": "Révision des opérations entières",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_267",
+      "en": "Rod",
+      "fr": "Tige",
+      "categories": [
+        "abacus"
+      ]
+    },
+    {
+      "id": "TERM_268",
+      "en": "Rubric",
+      "fr": "Barème",
+      "categories": [
+        "assessment"
+      ]
+    },
+    {
+      "id": "TERM_269",
+      "en": "Sampling and bias",
+      "fr": "Échantillonnage et biais",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_270",
+      "en": "School and home quantities",
+      "fr": "Quantités à l’école et à la maison",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_271",
+      "en": "Setup and cleanup",
+      "fr": "Installation et rangement",
+      "categories": [
+        "routine"
+      ]
+    },
+    {
+      "id": "TERM_272",
+      "en": "Sharing and equal groups",
+      "fr": "Partage en groupes égaux",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_273",
+      "en": "Sharing and measurement problems",
+      "fr": "Partage et problèmes de mesures",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_274",
+      "en": "Sharing objects fairly",
+      "fr": "Partage équitable des objets",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_275",
+      "en": "Similarity",
+      "fr": "Similitude",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_276",
+      "en": "Simple bar charts",
+      "fr": "Graphiques en barres simples",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_277",
+      "en": "Simple equations",
+      "fr": "Équations simples",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_278",
+      "en": "Simple probability",
+      "fr": "Probabilité simple",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_279",
+      "en": "Solid shapes and spatial language",
+      "fr": "Solides et langage spatial",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_280",
+      "en": "Soroban 1:4",
+      "fr": "Soroban 1:4",
+      "categories": [
+        "abacus"
+      ]
+    },
+    {
+      "id": "TERM_281",
+      "en": "Spatial models",
+      "fr": "Modèles spatiaux",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_282",
+      "en": "Spatial problem solving",
+      "fr": "Résolution de problèmes spatiaux",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_283",
+      "en": "Statistical investigations",
+      "fr": "Investigations statistiques",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_284",
+      "en": "Statistics and probability",
+      "fr": "Statistiques et probabilité",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_285",
+      "en": "Student practice book",
+      "fr": "Livre élève d’entraînement",
+      "categories": [
+        "book"
+      ]
+    },
+    {
+      "id": "TERM_286",
+      "en": "Subtract using complements to 5",
+      "fr": "Soustraire avec les compléments à 5",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_287",
+      "en": "Subtraction within 5",
+      "fr": "Soustraction jusqu’à 5",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_288",
+      "en": "Systems and models",
+      "fr": "Systèmes et modèles",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_289",
+      "en": "Systems of equations",
+      "fr": "Systèmes d’équations",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_290",
+      "en": "Tables and bar charts",
+      "fr": "Tableaux et graphiques en barres",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_291",
+      "en": "Tables and charts",
+      "fr": "Tableaux et graphiques",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_292",
+      "en": "Tables and equal groups",
+      "fr": "Tables et groupes égaux",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_293",
+      "en": "Tables and pictographs",
+      "fr": "Tableaux et pictogrammes",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_294",
+      "en": "Teacher manual",
+      "fr": "Manuel de l’enseignant",
+      "categories": [
+        "book"
+      ]
+    },
+    {
+      "id": "TERM_295",
+      "en": "Tenths and hundredths",
+      "fr": "Dixièmes et centièmes",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_296",
+      "en": "Time and calendar",
+      "fr": "Temps et calendrier",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_297",
+      "en": "Transformations",
+      "fr": "Transformations",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_298",
+      "en": "Transformations and symmetry",
+      "fr": "Transformations et symétrie",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_299",
+      "en": "Triangles and congruence",
+      "fr": "Triangles et congruence",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_300",
+      "en": "Triangles and similarity",
+      "fr": "Triangles et similitude",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_301",
+      "en": "Trigonometric ratios",
+      "fr": "Ratios trigonométriques",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_302",
+      "en": "Trigonometry and circles",
+      "fr": "Trigonométrie et cercles",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_303",
+      "en": "Trigonometry introduction",
+      "fr": "Introduction à la trigonométrie",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_304",
+      "en": "Two-digit addition",
+      "fr": "Addition de nombres à deux chiffres",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_305",
+      "en": "Two-digit operations",
+      "fr": "Opérations sur deux chiffres",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_306",
+      "en": "Two-digit subtraction",
+      "fr": "Soustraction de nombres à deux chiffres",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_307",
+      "en": "Two-rod addition",
+      "fr": "Addition à deux tiges",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_308",
+      "en": "Two-rod addition without crossing",
+      "fr": "Addition à deux tiges sans franchissement",
+      "categories": [
+        "abacus"
+      ]
+    },
+    {
+      "id": "TERM_309",
+      "en": "Two-rod numbers",
+      "fr": "Nombres à deux tiges",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_310",
+      "en": "Two-rod operations and mental pictures",
+      "fr": "Opérations à deux tiges et images mentales",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_311",
+      "en": "Two-rod subtraction",
+      "fr": "Soustraction à deux tiges",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_312",
+      "en": "Two-rod subtraction without crossing",
+      "fr": "Soustraction à deux tiges sans franchissement",
+      "categories": [
+        "abacus"
+      ]
+    },
+    {
+      "id": "TERM_313",
+      "en": "Unit fractions",
+      "fr": "Fractions unitaires",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_314",
+      "en": "Unknowns and relationships",
+      "fr": "Inconnues et relations",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_315",
+      "en": "Upper bead",
+      "fr": "Bille supérieure",
+      "categories": [
+        "abacus"
+      ]
+    },
+    {
+      "id": "TERM_316",
+      "en": "Volume",
+      "fr": "Volume",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_317",
+      "en": "Volume and capacity",
+      "fr": "Volume et capacité",
+      "categories": [
+        "mathematics"
+      ]
+    },
+    {
+      "id": "TERM_318",
+      "en": "Whole-number operations and place value",
+      "fr": "Opérations entières et valeur de position",
+      "categories": [
+        "mathematics"
+      ]
+    }
+  ],
+  "terms_sha256": "aee8dca35ab9e40712a8eb3e4c74c0cd9a393681a4b42c3eb5ae9f52cfdeabb7",
+  "coverage": {
+    "unique_terms": 318,
+    "mathematics_notion_pairs": 278,
+    "technique_pairs": 20,
+    "all_progression_math_and_technique_pairs_included": true
+  },
+  "lock": {
+    "status": "LOCKED_BY_USER_2027-01-01",
+    "locked": true,
+    "approved_at": "2027-01-01",
+    "scope": "Maquette and glossary approved for pilot preparation; the maquette's own final print/PDF review and official curriculum certification remain pending. Gate 4 L05-S02 review content, the historical pre-redesign two-PDF rendered visual approval, the original institutional approve_all_four decision, and the later approve_visual_candidates decision for the four promoted candidate PDFs are recorded independently; none approves final print or final books."
+  },
+  "note": "Review glossary derived from the progression; Gate 3 user approval locked the 318 terms on 2027-01-01. Terminology changes require a new review."
+}

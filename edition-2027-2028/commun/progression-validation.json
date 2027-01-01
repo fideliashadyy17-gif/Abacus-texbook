@@ -1,0 +1,131 @@
+{
+  "schema_version": "1.0",
+  "document": "progression.json",
+  "validated_utc": "2027-01-01",
+  "structural_status": "PASS",
+  "summary": {
+    "checks": 8,
+    "passed": 8,
+    "failed": 0,
+    "levels": 10,
+    "sessions": 350,
+    "assessments": 130
+  },
+  "checks": [
+    {
+      "check": "global_structure",
+      "status": "PASS",
+      "error_count": 0,
+      "errors": []
+    },
+    {
+      "check": "sources_and_correspondence",
+      "status": "PASS",
+      "error_count": 0,
+      "errors": []
+    },
+    {
+      "check": "sessions_and_bilingual_fields",
+      "status": "PASS",
+      "error_count": 0,
+      "errors": []
+    },
+    {
+      "check": "technique_progression",
+      "status": "PASS",
+      "error_count": 0,
+      "errors": []
+    },
+    {
+      "check": "prerequisite_and_spiral_review",
+      "status": "PASS",
+      "error_count": 0,
+      "errors": []
+    },
+    {
+      "check": "dictation_bounds",
+      "status": "PASS",
+      "error_count": 0,
+      "errors": []
+    },
+    {
+      "check": "assessments",
+      "status": "PASS",
+      "error_count": 0,
+      "errors": []
+    },
+    {
+      "check": "page_budget_and_mirror",
+      "status": "PASS",
+      "error_count": 0,
+      "errors": []
+    }
+  ],
+  "pending_external_gates": [
+    {
+      "gate": "user_progression_approval",
+      "status": "APPROVED_2027-01-01"
+    },
+    {
+      "gate": "glossary_and_maquette",
+      "status": "APPROVED_2027-01-01"
+    },
+    {
+      "gate": "school_designed_mapping_route",
+      "status": "APPROVED_2027-01-01"
+    },
+    {
+      "gate": "CM2_MYP1_age_gap_resolution",
+      "status": "APPROVED_AS_SCHOOL_DESIGN_2027-01-01"
+    },
+    {
+      "gate": "current_official_curriculum_certification",
+      "status": "PENDING"
+    },
+    {
+      "gate": "CM2_MYP1_official_age_equivalence",
+      "status": "PENDING"
+    },
+    {
+      "gate": "ce2_pilot_and_gate_4_approval",
+      "status": "APPROVED_L05_S02_REVIEW_ONLY_2027-01-01"
+    },
+    {
+      "gate": "exercise_dictation_simulator_and_answer_keys",
+      "status": "L05_S02_REVIEW_GENERATED_VALIDATION_IN_PILOT_REPORT"
+    },
+    {
+      "gate": "L05_S02_pre_redesign_rendered_visual_review",
+      "status": "HISTORICAL_APPROVAL_2027-01-01"
+    },
+    {
+      "gate": "L05_S02_promoted_candidate_rendered_visual_review",
+      "status": "APPROVED_AND_PROMOTED_2027-01-01_VISUAL_ONLY"
+    },
+    {
+      "gate": "institutional_redesign_four_promoted_candidate_PDFs",
+      "status": "APPROVED_AND_PROMOTED_2027-01-01_VISUAL_ONLY"
+    },
+    {
+      "gate": "original_institutional_approve_all_four_decision",
+      "status": "PRESERVED_AS_SUPERSEDED_HISTORY"
+    },
+    {
+      "gate": "final_print_PDF_review",
+      "status": "PENDING"
+    },
+    {
+      "gate": "grayscale_crop_bleed_and_final_print_certification",
+      "status": "PENDING"
+    },
+    {
+      "gate": "maquette_final_print_and_PDF_review",
+      "status": "PENDING"
+    },
+    {
+      "gate": "other_CE2_sessions_final_books_covers_and_audio",
+      "status": "NOT_AUTHORIZED_OR_NOT_GENERATED"
+    }
+  ],
+  "note": "PASS covers structural checks, artifact-byte history, and recorded design approvals only. It does not certify official curriculum alignment, final print quality, other generated content, final books/covers, audio, or print readiness. The separate pilot report covers L05-S02 only; the historical pre-redesign approval, original approve_all_four decision, and current promoted-candidate approval remain separate."
+}

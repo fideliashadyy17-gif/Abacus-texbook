@@ -1,0 +1,600 @@
+{
+  "schema_version": "1.0",
+  "date": "2027-01-01",
+  "status": "MAPPING_ROUTE_AND_L05_S02_GATE_4_REVIEW_APPROVED_FINAL_REVIEW_PENDING",
+  "scope": "Decision record plus the separately approved L05-S02 review package. Gate 2, Gate 3, the school-designed route, and Gate 4 do not certify official curriculum alignment. Only L05-S02 review exercises, dictation, answer keys/rubrics, and teacher scripts are generated; the two pilot PDFs have rendered-visual approval, while final print, the maquette's own visual/print review, other sessions, and final deliverables remain separate.",
+  "mapping_route_approval": {
+    "status": "approved_school_designed_route_2027-01-01",
+    "user_approved": true,
+    "approved_at": "2027-01-01",
+    "decision": "disclosed_school_designed_route",
+    "scope": "The proposed notions and order are approved as an original Oak/AICB school-specific sequence using broad public-source notions only; no source text or exercise is copied. CM2 remains the primary Beninese anchor and MYP strands are optional challenge/enrichment only. This is not an official curriculum alignment, certification, or accreditation claim. CE2 pilot/Gate 4 is a separate approval and this route alone does not authorize content.",
+    "official_curriculum_certification": false,
+    "content_generation_approved": false
+  },
+  "gate_4_approval": {
+    "status": "approved_l05_s02_review_content_2027-01-01",
+    "user_approved": true,
+    "approved_at": "2027-01-01",
+    "decision": "confirm_approve",
+    "session_id": "L05-S02",
+    "scope": "Generate and verify original bilingual EN/FR review content for CE2 L05-S02 only: six core exercises, six dictation scripts, six separated home-practice items, intermediate soroban states, explicit answer keys/rubrics, and teacher scripts. Final covers, final books, print-ready PDFs, other sessions, official curriculum certification, and final print approval are not authorized by this content decision; the later rendered-visual decision is recorded separately.",
+    "content_generation_approved": true,
+    "official_curriculum_certification": false,
+    "final_covers_books_and_print_ready_pdfs_approved": false,
+    "visual_print_approval": false,
+    "review_artifact": "commun/pilot/ce2-pilot.json"
+  },
+  "pilot_visual_review_approval": {
+    "status": "approved_rendered_visual_review_2027-01-01",
+    "user_approved": true,
+    "approved_at": "2027-01-01",
+    "decision": "approve_visual_review",
+    "session_id": "L05-S02",
+    "scope": "Historical rendered visual review of the pre-redesign L05-S02 student and teacher review PDFs only. Final print approval, the maquette's own final print/PDF review, final covers/books, audio, other sessions, and official curriculum certification remain pending or unauthorized; the later institutional redesign visual decision is recorded separately.",
+    "final_print_approval": false,
+    "final_covers_books_audio_and_other_sessions_approved": false,
+    "review_artifacts": [
+      "review/ce2-pilot-student-review.pdf",
+      "review/ce2-pilot-teacher-review.pdf"
+    ],
+    "applies_to": "pre_redesign_review_PDFs"
+  },
+  "evidence": [
+    {
+      "id": "BENIN_LAW_2003_17",
+      "title": "Loi n° 2003-17 du 11 novembre 2003 portant Orientation de l’Éducation Nationale en République du Bénin",
+      "authority": "République du Bénin",
+      "year": "2003",
+      "url": "https://sgg.gouv.bj/doc/loi-2003-17/download",
+      "consulted_utc": "2027-01-01",
+      "evidence_status": "fetched_official_legal_structure",
+      "finding": "Article 24 confirms a six-year primary sequence: CI, CP, CE1, CE2, CM1, CM2. Articles 16–17 assign programme content to the minister; the law does not supply a year-by-year mathematics sequence.",
+      "use_limit": "Structure only; not mathematics content certification."
+    },
+    {
+      "id": "MEMP_PUBLICATIONS_2026",
+      "title": "Publications officielles and Projets & Programmes",
+      "authority": "Ministère des Enseignements Maternel et Primaire, Bénin",
+      "year": "2026 portal consultation",
+      "url": "https://memp.gouv.bj/documentation/publications",
+      "consulted_utc": "2027-01-01",
+      "evidence_status": "fetched_official_portal_no_complete_maths_programme",
+      "finding": "The publications page listed a CONFEMEN call, a 2025 sector-review memo, and a 2026 educational-resources dissemination plan; the projects page said no projects were available. No complete current year-by-year mathematics programme was found there.",
+      "use_limit": "Evidence of an access limitation, not proof that no curriculum exists elsewhere."
+    },
+    {
+      "id": "BENIN_INFRE_OUTILS_2018",
+      "title": "Outils d’apprentissage — CI à CM2",
+      "authority": "INFRE / GIZ / MEMP",
+      "year": "2017–2018 versions",
+      "url": "https://infre-benin.org/outils-apprentissage.html",
+      "consulted_utc": "2027-01-01",
+      "evidence_status": "fetched_official_hosted_historical_teacher_tools",
+      "finding": "The collection contains adaptable mathematics activities and explicitly asks teachers to adapt them to learners and the programme. It is not a current complete programme and its exercises must not be copied.",
+      "use_limit": "Historical/contextual notions and routines only."
+    },
+    {
+      "id": "NCERT_CLASS4_2025",
+      "title": "Maths Mela — Textbook of Mathematics for Grade 4",
+      "authority": "NCERT",
+      "year": "First edition March 2025; search excerpt shows reprint 2026–27",
+      "url": "https://ncert.nic.in/textbook/pdf/demm1ps.pdf",
+      "consulted_utc": "2027-01-01",
+      "evidence_status": "official_search_excerpt_full_pdf_fetch_failed",
+      "finding": "The official search excerpt describes whole numbers and operations, fractions, shapes and spatial relationships, measurement, and data handling. Its table of contents visibly includes Chapter 13 The Transport Museum and Chapter 14 Data Handling; other chapter titles were not reliably established from the accessible excerpt.",
+      "use_limit": "Broad notions only. Direct PDF and index fetches returned HTTP 500; no CE2 equivalence or copying is claimed."
+    },
+    {
+      "id": "IB_MYP_BRIEF_2020",
+      "title": "Middle Years Programme Subject Brief — Mathematics (from 2020, first assessment 2022)",
+      "authority": "International Baccalaureate",
+      "year": "2020 framework; consulted 2027-01-01",
+      "url": "https://www.ibo.org/globalassets/new-structure/brochures-and-infographics/pdfs/myp-brief-mathematics-en.pdf",
+      "consulted_utc": "2027-01-01",
+      "evidence_status": "fetched_official_framework_not_year_content",
+      "finding": "The brief states MYP ages 11–16, four mathematics branches, Standard and Extended pathways, and at least 50 hours per subject area per year. It points to resource-centre/store guides and does not provide a public year-by-year topic sequence.",
+      "use_limit": "Framework only; no MYP 1–4 content mapping or accreditation claim."
+    },
+    {
+      "id": "IB_MYP_OVERVIEW",
+      "title": "Middle Years Programme overview",
+      "authority": "International Baccalaureate",
+      "year": "current page consulted 2027-01-01",
+      "url": "https://www.ibo.org/programmes/middle-years-programme/",
+      "consulted_utc": "2027-01-01",
+      "evidence_status": "fetched_official_overview",
+      "finding": "The official overview states ages 11–16 and five-year or abbreviated formats. It does not independently confirm the specification’s specific MYP 1 age statement of 11–12 or supply year-specific mathematics content.",
+      "use_limit": "Official CM2/MYP 1 age/content equivalence remains uncertified; the approved school-design treatment is separate."
+    },
+    {
+      "id": "BENIN_DECREE_2020_323",
+      "title": "Décret n° 2020-323 du 24 juin 2020 portant attributions, organisation et fonctionnement du MEMP",
+      "authority": "République du Bénin",
+      "year": "2020",
+      "url": "https://sgg.gouv.bj/doc/decret-2020-323/download",
+      "consulted_utc": "2027-01-01",
+      "evidence_status": "fetched_official_legal_framework",
+      "finding": "Articles 3, 7 and 9 assign programme development, follow-up and certification to the ministry and competent structures. The decree does not supply a complete current year-by-year mathematics programme or certify this school's route.",
+      "use_limit": "Legal/institutional context only; not evidence that certification has occurred."
+    },
+    {
+      "id": "BENIN_INFRE_REPERTOIRE",
+      "title": "Répertoire des ressources téléchargeables",
+      "authority": "INFRE Bénin",
+      "year": "catalogue consulted 2027-01-01",
+      "url": "https://www.infre-benin.org/repertoire-download.html",
+      "consulted_utc": "2027-01-01",
+      "evidence_status": "fetched_official_hosted_resource_catalogue",
+      "finding": "The catalogue lists historical manuals, studies, evaluations and resources, including CI/CP materials and a Programme EM revision. No complete current official year-by-year primary mathematics programme was established from the catalogue.",
+      "use_limit": "Resource leads only; individual documents must be checked for date, level and completeness before use."
+    },
+    {
+      "id": "SEED_ONG_PROGRAMME_UNOFFICIAL",
+      "title": "Programme Scolaire du CI au CM2",
+      "authority": "SEED-ONG (third party)",
+      "year": "current page consulted 2027-01-01",
+      "url": "https://www.secourseducatif.com/programme-scolaire",
+      "consulted_utc": "2027-01-01",
+      "evidence_status": "fetched_unofficial_aggregator_not_certification",
+      "finding": "The page presents a six-level, five-discipline, three-trimester support reference. It is not an official ministry programme or a certification of this collection.",
+      "use_limit": "Excluded as authoritative certification evidence; no content or equivalence is inferred from it."
+    }
+  ],
+  "official_program_alignment": {
+    "requested_decision_id": "certify_alignment",
+    "status": "NOT_CERTIFIED_EVIDENCE_INCOMPLETE",
+    "official_curriculum_certification": false,
+    "government_certification": false,
+    "international_equivalence": "not_certified",
+    "certification_authority": "not_established",
+    "user_certification_decision_recorded": false,
+    "scope": "Requested certification of alignment to the official Beninese year-by-year mathematics programme. This register records the requested scope only; it does not record approval or certification.",
+    "planning_structure": "10 levels × 35 sessions = 350 planned sessions; only the L05-S02 review package is generated. The law confirms the six primary classes CI–CP–CE1–CE2–CM1–CM2, but not this collection's content alignment.",
+    "levels": [
+      {
+        "level": 1,
+        "code": "KG",
+        "beninese_class": "Maternelle 2",
+        "grade": "KG",
+        "mapping_status": "proposed_not_certified",
+        "official_program_alignment": "not_certified",
+        "official_curriculum_certification": false
+      },
+      {
+        "level": 2,
+        "code": "G1",
+        "beninese_class": "CI",
+        "grade": "1",
+        "mapping_status": "proposed_not_certified",
+        "official_program_alignment": "not_certified",
+        "official_curriculum_certification": false
+      },
+      {
+        "level": 3,
+        "code": "G2",
+        "beninese_class": "CP",
+        "grade": "2",
+        "mapping_status": "proposed_not_certified",
+        "official_program_alignment": "not_certified",
+        "official_curriculum_certification": false
+      },
+      {
+        "level": 4,
+        "code": "G3",
+        "beninese_class": "CE1",
+        "grade": "3",
+        "mapping_status": "proposed_not_certified",
+        "official_program_alignment": "not_certified",
+        "official_curriculum_certification": false
+      },
+      {
+        "level": 5,
+        "code": "G4",
+        "beninese_class": "CE2",
+        "grade": "4",
+        "mapping_status": "proposed_not_certified",
+        "official_program_alignment": "not_certified",
+        "official_curriculum_certification": false
+      },
+      {
+        "level": 6,
+        "code": "G5",
+        "beninese_class": "CM1",
+        "grade": "5",
+        "mapping_status": "proposed_not_certified",
+        "official_program_alignment": "not_certified",
+        "official_curriculum_certification": false
+      },
+      {
+        "level": 7,
+        "code": "G6",
+        "beninese_class": "CM2",
+        "grade": "6",
+        "mapping_status": "proposed_not_certified_age_gap",
+        "official_program_alignment": "not_certified",
+        "official_curriculum_certification": false
+      },
+      {
+        "level": 8,
+        "code": "G7",
+        "beninese_class": "6e",
+        "grade": "7",
+        "mapping_status": "proposed_not_certified",
+        "official_program_alignment": "not_certified",
+        "official_curriculum_certification": false
+      },
+      {
+        "level": 9,
+        "code": "G8",
+        "beninese_class": "5e",
+        "grade": "8",
+        "mapping_status": "proposed_not_certified",
+        "official_program_alignment": "not_certified",
+        "official_curriculum_certification": false
+      },
+      {
+        "level": 10,
+        "code": "G9",
+        "beninese_class": "4e",
+        "grade": "9",
+        "mapping_status": "proposed_not_certified",
+        "official_program_alignment": "not_certified",
+        "official_curriculum_certification": false
+      }
+    ],
+    "evidence_gaps": [
+      "No complete current official Beninese year-by-year mathematics programme was established from the sources consulted.",
+      "Exact official level, notion, order and session reconciliation remains incomplete for every level.",
+      "NCERT/CBSE, Oxford and IB MYP correspondences require separate authoritative sources and scope checks.",
+      "School-designed route approvals, visual approvals and third-party pages are not government certification."
+    ],
+    "required_before_certification": [
+      "Obtain the authoritative complete current programme with edition/date and all required class coverage.",
+      "Reconcile each level and session against that programme and record exact source references.",
+      "Obtain the relevant competent-authority decision if governmental certification is claimed.",
+      "Verify each international correspondence independently; do not infer it from the Beninese route."
+    ]
+  },
+  "levels": [
+    {
+      "level": 1,
+      "code": "KG",
+      "beninese_class": "Maternelle 2",
+      "grade": "KG",
+      "mapping_status": "proposed_not_certified",
+      "common_notions_proposed": [
+        "Counting and number bonds",
+        "Shapes and spatial language",
+        "Addition and subtraction",
+        "Measurement, time and patterns"
+      ],
+      "benin_only_proposed": [
+        "F CFA market contexts",
+        "Beninese classroom and calendar language"
+      ],
+      "international_only_proposed": [
+        "NCERT play-based chapter organisation"
+      ],
+      "retained_order_proposed": [
+        "Prerequisite review",
+        "Concrete quantities before beads",
+        "Direct operations before complements",
+        "Mental pictures after guided practice"
+      ],
+      "age_note": "KG/Maternelle 2 placement must be confirmed by the entry test; no MYP claim is made at this level.",
+      "uncertainty": "No current official Maternelle 2 year-by-year mathematics sequence was certified. The CEAP/EM and IFADEM documents are historical; the NCERT Class 1 PDF fetch failed and is only search metadata. The KG/NCERT age correspondence is therefore a design hypothesis.",
+      "certification": "SCHOOL DESIGN APPROVED; OFFICIAL EQUIVALENCE NOT CERTIFIED"
+    },
+    {
+      "level": 2,
+      "code": "G1",
+      "beninese_class": "CI",
+      "grade": "1",
+      "mapping_status": "proposed_not_certified",
+      "common_notions_proposed": [
+        "Numbers to 100",
+        "Place value",
+        "Addition and subtraction",
+        "Equal groups and sharing",
+        "Measurement, time, money and data"
+      ],
+      "benin_only_proposed": [
+        "F CFA market contexts",
+        "CI annual planning and integration routines"
+      ],
+      "international_only_proposed": [
+        "NCERT thematic play and grouping chapters"
+      ],
+      "retained_order_proposed": [
+        "Review KG two-rod operations",
+        "Complements to 10",
+        "Numbers and place value",
+        "Operations before equal groups",
+        "Data after operations"
+      ],
+      "age_note": "CI/G1 is treated as a foundational-stage bridge; the entry test determines whether a learner needs KG techniques first.",
+      "uncertainty": "The CI guide is a 2021 historical resource and the GPE article describes reform context, not a complete current CI mathematics programme. The Class 2 chapter list comes from a third-party search result; no certified CI/NCERT year mapping or Oxford/CBSE mapping is claimed.",
+      "certification": "SCHOOL DESIGN APPROVED; OFFICIAL EQUIVALENCE NOT CERTIFIED"
+    },
+    {
+      "level": 3,
+      "code": "G2",
+      "beninese_class": "CP",
+      "grade": "2",
+      "mapping_status": "proposed_not_certified",
+      "common_notions_proposed": [
+        "Numbers to 1,000",
+        "Multiplication and division",
+        "Fractions and equal shares",
+        "Shapes and spatial language",
+        "Measurement, money and data"
+      ],
+      "benin_only_proposed": [
+        "CP activity-sheet integration routines",
+        "F CFA money and Beninese calendar contexts"
+      ],
+      "international_only_proposed": [
+        "NCERT Maths Mela thematic chapters and manipulatives"
+      ],
+      "retained_order_proposed": [
+        "Review CI operations",
+        "Larger-number multiplication before division",
+        "Equal shares before fractions",
+        "Shapes and measurement before data",
+        "Problem solving throughout"
+      ],
+      "age_note": "CP/G2 placement and prior abacus experience remain entry-test decisions; no age-based official equivalence is asserted.",
+      "uncertainty": "The INFRE CP cahier is a 2022 fourth-quarter resource, only partly fetched, and is not a complete current CP programme. NCERT Class 3 is search metadata only; no certified CP/NCERT/CBSE/Oxford mapping is claimed. The proposed fractions and larger-number order is an approved school-design choice, not an official sequence.",
+      "certification": "SCHOOL DESIGN APPROVED; OFFICIAL EQUIVALENCE NOT CERTIFIED"
+    },
+    {
+      "level": 4,
+      "code": "G3",
+      "beninese_class": "CE1",
+      "grade": "3",
+      "mapping_status": "proposed_not_certified",
+      "common_notions_proposed": [
+        "Decimal notation and place value",
+        "Whole-number operations",
+        "Fractions and equivalence",
+        "Geometry and measurement",
+        "Data and simple probability"
+      ],
+      "benin_only_proposed": [
+        "CE1 learning-situation routines",
+        "Local measurement and money contexts"
+      ],
+      "international_only_proposed": [
+        "NCERT concrete-to-pictorial-to-abstract chapter design"
+      ],
+      "retained_order_proposed": [
+        "Review CP operations",
+        "Decimal notation after place value",
+        "Decimal addition before subtraction",
+        "Whole-number operations before fractions/decimals equivalence",
+        "Data last"
+      ],
+      "age_note": "CE1/G3 learners enter through the bridge test; any missing earlier abacus technique triggers targeted review rather than acceleration.",
+      "uncertainty": "The CE1 manual is from 2008 and is historical. NCERT Classes 3 and 4 are only public search metadata, with failed direct fetches for the first two; no certified CE1/NCERT/CBSE/Oxford mapping exists in this draft. Decimal placement is proposed, not officially certified.",
+      "certification": "SCHOOL DESIGN APPROVED; OFFICIAL EQUIVALENCE NOT CERTIFIED"
+    },
+    {
+      "level": 5,
+      "code": "G4",
+      "beninese_class": "CE2",
+      "grade": "4",
+      "mapping_status": "proposed_not_certified",
+      "common_notions_proposed": [
+        "Decimal multiplication and division",
+        "Equivalent fractions and ratios",
+        "Area, volume and angles",
+        "Data, mean and probability"
+      ],
+      "benin_only_proposed": [
+        "CE2 problem-solving routines",
+        "F CFA and local measurement contexts"
+      ],
+      "international_only_proposed": [
+        "NCERT Grade 4 thematic measurement and data chapters"
+      ],
+      "retained_order_proposed": [
+        "Review CE1 decimals",
+        "Decimal multiplication before division",
+        "Fractions/ratios after decimal operations",
+        "Geometry and measurement before data",
+        "Multi-step problems at year end"
+      ],
+      "age_note": "CE2/G4 is the pilot level. The disclosed school-designed mapping route, the narrow L05-S02 Gate 4 review-content approval, the historical pre-redesign visual approval, the original institutional approve_all_four decision, and the later approve_visual_candidates decision for the four promoted candidate PDFs were recorded; its entry test, final page budget, other sessions, final print review, grayscale/crop/bleed certification, and the maquette's own final print/PDF review remain pending.",
+      "uncertainty": "The old G4 files are an audit source, not an official programme. INFRE tools are contextual and the NCERT Grade 4 source is search metadata only. No current official CE2 programme or certified CE2/NCERT/CBSE/Oxford mapping was found; the decimal order is an approved school-design choice, not an official mapping.",
+      "certification": "SCHOOL DESIGN APPROVED; OFFICIAL EQUIVALENCE NOT CERTIFIED"
+    },
+    {
+      "level": 6,
+      "code": "G5",
+      "beninese_class": "CM1",
+      "grade": "5",
+      "mapping_status": "proposed_not_certified",
+      "common_notions_proposed": [
+        "Advanced mental operations",
+        "Fractions, decimals and ratios",
+        "Algebraic thinking",
+        "Geometry and measurement",
+        "Statistics and probability"
+      ],
+      "benin_only_proposed": [
+        "CM1 evaluation context",
+        "Local market, recipe and mapping contexts"
+      ],
+      "international_only_proposed": [
+        "NCERT Grade 5 fractions, angles, maps and data chapters"
+      ],
+      "retained_order_proposed": [
+        "Review CE2 decimal operations",
+        "Mental strategies and estimation",
+        "Fractions/ratios before algebra",
+        "Geometry before statistics",
+        "Modelling and review at year end"
+      ],
+      "age_note": "CM1/G5 remains in the primary/Indian-reference design; the MYP age caveat begins at the next level.",
+      "uncertainty": "The CM1 manual is from 2004 and the 2023 evaluation report is assessment context, not a current programme. NCERT Grade 5 is search metadata only. No certified CM1/NCERT/CBSE/Oxford mapping or current official CM1 sequence is claimed; algebraic and mental-math placement is proposed.",
+      "certification": "SCHOOL DESIGN APPROVED; OFFICIAL EQUIVALENCE NOT CERTIFIED"
+    },
+    {
+      "level": 7,
+      "code": "G6",
+      "beninese_class": "CM2",
+      "grade": "6",
+      "mapping_status": "proposed_not_certified_age_gap",
+      "common_notions_proposed": [
+        "Integers and operations",
+        "Fractions, decimals and percentages",
+        "Algebraic expressions and equations",
+        "Geometry and measurement",
+        "Statistics and probability"
+      ],
+      "benin_only_proposed": [
+        "Historical CM2 language-in-mathematics support",
+        "Local finance and problem-solving contexts"
+      ],
+      "international_only_proposed": [
+        "MYP strands and Standard/Extended challenge",
+        "NCERT Grade 6 patterns, prime numbers and fractions"
+      ],
+      "retained_order_proposed": [
+        "Review CM1 prerequisites",
+        "Number operations before algebra",
+        "Algebra before geometry",
+        "Geometry before statistics",
+        "Modelling at year end"
+      ],
+      "age_note": "The project specification describes CM2 as approximately 10–11 years and MYP 1 as ages 11–12; these planning ages are not independently certified equivalences. On 2027-01-01 the user approved the disclosed school-designed route: CM2 remains the primary class, MYP strands are optional challenge/enrichment only, and the entry test plus teacher review govern placement. No standard is silently lowered and no MYP 1 content or accreditation is claimed.",
+      "uncertainty": "CM2 and IFADEM sources are historical. The IB summary explicitly provides no specific or suggested year-by-year content, and complete MYP guides are reserved. NCERT Grade 6 is search metadata only. The approved school-designed route resolves the design treatment of the CM2/MYP 1 gap; it does not certify an official age or content correspondence.",
+      "certification": "SCHOOL DESIGN APPROVED; OFFICIAL EQUIVALENCE NOT CERTIFIED"
+    },
+    {
+      "level": 8,
+      "code": "G7",
+      "beninese_class": "6e",
+      "grade": "7",
+      "mapping_status": "proposed_not_certified",
+      "common_notions_proposed": [
+        "Rational numbers and operations",
+        "Algebraic reasoning",
+        "Geometry and measurement",
+        "Functions and proportionality",
+        "Statistics and probability"
+      ],
+      "benin_only_proposed": [
+        "Unverified third-party 6e guide leads",
+        "Local problem contexts; not certified curriculum content"
+      ],
+      "international_only_proposed": [
+        "MYP 2 framework challenge",
+        "NCERT Grade 7 Part II topics"
+      ],
+      "retained_order_proposed": [
+        "Review CM2 prerequisites",
+        "Rational numbers before algebra",
+        "Algebra before geometry",
+        "Functions/proportionality before statistics",
+        "Modelling at year end"
+      ],
+      "age_note": "6e/G7 may overlap the MYP age band, but overlap is not an official MYP 2 content mapping; placement remains entry-test based.",
+      "uncertainty": "A third-party Beninese 6e guide lead mentioning a revised October 2020 edition was not certified. PDA-BENIN is an unofficial aggregator read only in its first chunk. NCERT Grade 7 evidence is Part II metadata only; MYP provides no year-by-year content. No complete current official Beninese/NCERT/CBSE/Oxford mapping is claimed.",
+      "certification": "SCHOOL DESIGN APPROVED; OFFICIAL EQUIVALENCE NOT CERTIFIED"
+    },
+    {
+      "level": 9,
+      "code": "G8",
+      "beninese_class": "5e",
+      "grade": "8",
+      "mapping_status": "proposed_not_certified",
+      "common_notions_proposed": [
+        "Rational numbers and algebra",
+        "Functions and proportions",
+        "Geometry and trigonometry",
+        "Mensuration and coordinates",
+        "Statistics and probability"
+      ],
+      "benin_only_proposed": [
+        "Unverified third-party 5e guide leads",
+        "Local contexts; not certified curriculum content"
+      ],
+      "international_only_proposed": [
+        "MYP 3 framework challenge",
+        "NCERT Grade 8 proportional reasoning and algebra"
+      ],
+      "retained_order_proposed": [
+        "Review 6e prerequisites",
+        "Algebra before functions",
+        "Functions before geometry",
+        "Trigonometry after similarity",
+        "Statistics and modelling at year end"
+      ],
+      "age_note": "5e/G8 is treated as an MYP 3 framework comparison only; no official year-specific MYP content or age equivalence is asserted.",
+      "uncertainty": "The 5e guide lead dates to July 2006 in third-party material and is not certified. PDA-BENIN is unofficial and only partly read. NCERT Grade 8 evidence is partial, and MYP supplies no MYP 3 content sequence. Trigonometry and other placement choices are approved school-design choices only; official sources and certified correspondences remain pending.",
+      "certification": "SCHOOL DESIGN APPROVED; OFFICIAL EQUIVALENCE NOT CERTIFIED"
+    },
+    {
+      "level": 10,
+      "code": "G9",
+      "beninese_class": "4e",
+      "grade": "9",
+      "mapping_status": "proposed_not_certified",
+      "common_notions_proposed": [
+        "Algebra and number",
+        "Functions and graphs",
+        "Geometry and trigonometry",
+        "Mensuration and vectors",
+        "Statistics and probability"
+      ],
+      "benin_only_proposed": [
+        "Unverified third-party 4e guide leads",
+        "Local contexts; not certified curriculum content"
+      ],
+      "international_only_proposed": [
+        "MYP 4 framework challenge",
+        "NCERT Grade 9 polynomials, circles, mensuration and probability"
+      ],
+      "retained_order_proposed": [
+        "Review 5e prerequisites",
+        "Algebra before functions",
+        "Functions before geometry",
+        "Geometry/mensuration before statistics",
+        "Integrated modelling at year end"
+      ],
+      "age_note": "4e/G9 is compared with the MYP 4 framework only; no official MYP 4 content sequence, CBSE class mapping or Oxford equivalence is asserted.",
+      "uncertainty": "The 4e guide lead is not certified; PDA-BENIN is unofficial and only partly read. NCERT Grade 9 evidence is Part I metadata only, the CBSE portal has no certified class mapping, and MYP provides no year-by-year content. No complete current official Beninese/NCERT/CBSE/Oxford mapping is claimed; polynomial, quadratic and vector placement is an approved school-design choice only.",
+      "certification": "SCHOOL DESIGN APPROVED; OFFICIAL EQUIVALENCE NOT CERTIFIED"
+    }
+  ],
+  "cm2_myp1": {
+    "status": "DESIGN_ROUTE_APPROVED_OFFICIAL_EQUIVALENCE_NOT_CERTIFIED",
+    "user_specification": "The project specification describes CM2 as approximately 10–11 years and MYP 1 as ages 11–12; these planning ages are not independent evidence of either curriculum’s placement.",
+    "official_public_evidence": "Retrieved IB pages confirm the overall 11–16 MYP band and framework, but not the specific MYP 1 age statement or year-by-year content.",
+    "design_decision": "CM2 remains the primary Beninese class; MYP strands are optional challenge/enrichment only; no MYP 1 content or accreditation is claimed; entry test and teacher review govern placement; no standard is silently lowered.",
+    "official_equivalence": "not_certified"
+  },
+  "decision_options": [
+    {
+      "id": "disclosed_school_designed_route",
+      "selected": true,
+      "label": "Approve a disclosed school-designed route",
+      "meaning": "Use the proposed notions/order as an original Oak/AICB school-specific sequence informed by the disclosed public sources, explicitly marked not certified. This is not an official programme alignment and no protected text or exercise is copied."
+    },
+    {
+      "id": "hold",
+      "label": "Hold content generation",
+      "meaning": "Hold all content generation, including any future sessions, until further direction; keep all current uncertainties pending."
+    },
+    {
+      "id": "revise",
+      "label": "Revise the mapping first",
+      "meaning": "Specify the level(s), notions, order, or CM2/MYP treatment to change before any content generation."
+    }
+  ],
+  "recommended_option": "disclosed_school_designed_route",
+  "recommendation_reason": "The specification permits best public sources when official documents are unavailable, provided uncertainty is disclosed and nothing is copied or presented as certified. The user selected this route on 2027-01-01.",
+  "next_step": "Complete final print/PDF review and the maquette's own visual/print review. The L05-S02 rendered visual review is approved only for its two PDFs; other sessions, final books/covers, audio, and print-ready PDFs require separate approval, and official curriculum certification remains pending."
+}

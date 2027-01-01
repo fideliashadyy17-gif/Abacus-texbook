@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "date": "2027-01-01",
+  "status": "APPROVED_AND_PROMOTED_FINAL_PRINT_PENDING",
+  "scope": "Historical record of the separate status-label candidate build, followed by the user's explicit visual approval and promotion of the four candidate PDFs. The current review PDFs are the promoted candidate bytes. This is visual review only; it does not authorize final print, final books/covers, audio, other sessions, print-ready PDFs, or official curriculum certification.",
+  "candidate_generation_status": "PENDING_FRESH_VISUAL_REVIEW",
+  "original_visual_approval": {
+    "status": "SUPERSEDED_BY_PROMOTED_CANDIDATE_APPROVAL",
+    "decision": "approve_visual_review",
+    "selection": "approve_all_four",
+    "approved_at": "2027-01-01",
+    "approved_artifact_sha256": {
+      "review/ce2-pilot-student-review.pdf": "30a3ae571ff826be754097f7d29e6ec3be69874a2f7090d23a01acbbb6f84308",
+      "review/ce2-pilot-teacher-review.pdf": "3f636250e68ee02b5f7fad11dd1571c97b813e2a1b7552175cdb98e87aa15442",
+      "review/maquette-review.pdf": "3bf100837610e223697d05de83e76e04e25a8f334aefd8cc6fedbced6bf58ce9",
+      "review/glossary-review.pdf": "0b7cb07fa26f5a9650433e768dfbd550bb87cbcceacf2ac2dab506a0caa26811"
+    },
+    "history_location": "review/history/pre-promotion/"
+  },
+  "promoted_candidate_approval": {
+    "status": "APPROVED_AND_PROMOTED_2027-01-01",
+    "decision": "approve_visual_review",
+    "selection": "approve_visual_candidates",
+    "promotion_decision": "promote",
+    "approved_at": "2027-01-01",
+    "approved_artifact_sha256": {
+      "review/ce2-pilot-student-review.pdf": "b08776b648951d58a1558cc54df6c973a807aba5236b7848841fe01c1e4ba8a9",
+      "review/ce2-pilot-teacher-review.pdf": "4f59362d9e6a2a8c7928674dac3175c1e2b22d974e97e38d3fc094d29b33b6d0",
+      "review/maquette-review.pdf": "7ac8b9d2041f0042abf19290c5f6ef1e498a24b54e5f645d01431dc1a6019a64",
+      "review/glossary-review.pdf": "0c2b26d0ad2a84872a412312a74035adef3323f5d85403c01bf45cbdc82b19f9"
+    },
+    "approval_binding": "Only the four current PDF SHA-256 values above were approved and promoted. The internal candidate/pending labels are retained in those exact bytes; canonical metadata records the external decision. Any further PDF replacement requires revalidation and fresh visual approval."
+  },
+  "candidates": [
+    {
+      "path": "review/candidates/ce2-pilot-student-review.pdf",
+      "promoted_path": "review/ce2-pilot-student-review.pdf",
+      "pages": 9,
+      "sha256": "b08776b648951d58a1558cc54df6c973a807aba5236b7848841fe01c1e4ba8a9",
+      "structural_validation": "PASS",
+      "promotion_status": "PROMOTED"
+    },
+    {
+      "path": "review/candidates/ce2-pilot-teacher-review.pdf",
+      "promoted_path": "review/ce2-pilot-teacher-review.pdf",
+      "pages": 11,
+      "sha256": "4f59362d9e6a2a8c7928674dac3175c1e2b22d974e97e38d3fc094d29b33b6d0",
+      "structural_validation": "PASS",
+      "promotion_status": "PROMOTED"
+    },
+    {
+      "path": "review/candidates/maquette-review.pdf",
+      "promoted_path": "review/maquette-review.pdf",
+      "pages": 44,
+      "sha256": "7ac8b9d2041f0042abf19290c5f6ef1e498a24b54e5f645d01431dc1a6019a64",
+      "structural_validation": "PASS",
+      "promotion_status": "PROMOTED"
+    },
+    {
+      "path": "review/candidates/glossary-review.pdf",
+      "promoted_path": "review/glossary-review.pdf",
+      "pages": 20,
+      "sha256": "0c2b26d0ad2a84872a412312a74035adef3323f5d85403c01bf45cbdc82b19f9",
+      "structural_validation": "PASS",
+      "promotion_status": "PROMOTED"
+    }
+  ],
+  "validation": {
+    "post_promotion_progression": "PASS_8_OF_8",
+    "post_promotion_pilot": "PASS_11_OF_11",
+    "soroban_simulator_tests": "PASS_5_OF_5",
+    "candidate_structural_validation": "PASS",
+    "maquette_compile": "PASS",
+    "maquette_pdf_bounds": "PASS",
+    "maquette_soroban": "PASS",
+    "maquette_glossary": "PASS",
+    "maquette_number_notation": "PASS",
+    "maquette_contrast_used_pairs": true,
+    "approved_pdf_bytes_after_metadata_propagation": "UNCHANGED"
+  },
+  "teacher_cover_wording": "The teacher cover's 'GATE 4 APPROVED 2027-01-01 — REVIEW ONLY' refers to the narrow L05-S02 Gate 4 review-content decision, not final print or approval of the complete curriculum. Its candidate/fresh-review sentence is retained as historical wording inside the exact approved PDF bytes; the current external approval and promotion are recorded in promoted_candidate_approval. No PDF wording was changed after approval; any label correction requires a new candidate and fresh visual approval.",
+  "remaining_gates": {
+    "fresh_visual_review_of_candidates": "COMPLETED_2027-01-01",
+    "promotion_of_approved_candidates": "COMPLETED_2027-01-01",
+    "further_changed_pdf_review": "REQUIRED_FOR_ANY_FURTHER_CHANGE",
+    "final_print_grayscale_crop_bleed_and_logo_certification": "PENDING",
+    "final_books_covers_audio_other_sessions": "NOT_AUTHORIZED",
+    "official_curriculum_certification": "PENDING"
+  }
+}

@@ -1,0 +1,1228 @@
+{
+  "schema_version": "1.0",
+  "date": "2027-01-01",
+  "status": "GATE_3_ROUTE_AND_L05_S02_GATE_4_REVIEW_APPROVED_PROMOTED_CANDIDATE_VISUAL_APPROVED_FINAL_REVIEW_PENDING",
+  "gate_2_approval": {
+    "gate": 2,
+    "status": "approved_structural_draft",
+    "user_approved": true,
+    "approved_at": "2027-01-01",
+    "scope": "The 10-level / 35-session structural plan is approved as the basis for Gate 3. Curriculum certification, final page budgets, final books/covers, other generated content, final print review, and the maquette's own final print/PDF review remain pending. The earlier pre-redesign visual approval and original approve_all_four decision are preserved separately; the later approve_visual_candidates decision and the promote selection cover the four promoted candidate PDFs, bound to their current SHA-256 values. The promoted PDFs retain candidate/pending internal labels; any further replacement requires revalidation and fresh visual approval.",
+    "required_decision": "Gate 2, Gate 3, and the school-designed route remain structural/design approvals. Gate 4 is approved only for the L05-S02 review package. The pre-redesign rendered visual approval and original approve_all_four decision are preserved separately; the later approve_visual_candidates decision and the promote selection cover the four promoted candidate PDFs; final print review, official curriculum certification, other sessions, and final books/covers remain separate and pending."
+  },
+  "gate_3_approval": {
+    "status": "approved_2027-01-01",
+    "user_approved": true,
+    "approved_at": "2027-01-01",
+    "scope": "Maquette and glossary approved for pilot preparation; the maquette's own final print/PDF review and official curriculum certification remain pending. Gate 4 L05-S02 review content, the historical pre-redesign two-PDF rendered visual approval, the original institutional approve_all_four decision, and the later approve_visual_candidates decision for the four promoted candidate PDFs are recorded independently; none approves final print or final books."
+  },
+  "mapping_route_approval": {
+    "status": "approved_school_designed_route_2027-01-01",
+    "user_approved": true,
+    "approved_at": "2027-01-01",
+    "decision": "disclosed_school_designed_route",
+    "scope": "The proposed notions and order are approved as an original Oak/AICB school-specific sequence using broad public-source notions only; no source text or exercise is copied. CM2 remains the primary Beninese anchor and MYP strands are optional challenge/enrichment only. This is not an official curriculum alignment, certification, or accreditation claim. CE2 pilot/Gate 4 is a separate approval and this route alone does not authorize content.",
+    "official_curriculum_certification": false,
+    "content_generation_approved": false
+  },
+  "gate_4_approval": {
+    "status": "approved_l05_s02_review_content_2027-01-01",
+    "user_approved": true,
+    "approved_at": "2027-01-01",
+    "decision": "confirm_approve",
+    "session_id": "L05-S02",
+    "scope": "Generate and verify original bilingual EN/FR review content for CE2 L05-S02 only: six core exercises, six dictation scripts, six separated home-practice items, intermediate soroban states, explicit answer keys/rubrics, and teacher scripts. Final covers, final books, print-ready PDFs, other sessions, official curriculum certification, and final print approval are not authorized by this content decision; the later rendered-visual decision is recorded separately.",
+    "content_generation_approved": true,
+    "official_curriculum_certification": false,
+    "final_covers_books_and_print_ready_pdfs_approved": false,
+    "visual_print_approval": false,
+    "review_artifact": "commun/pilot/ce2-pilot.json"
+  },
+  "pilot_visual_review_approval": {
+    "status": "approved_rendered_visual_review_2027-01-01",
+    "user_approved": true,
+    "approved_at": "2027-01-01",
+    "decision": "approve_visual_review",
+    "session_id": "L05-S02",
+    "scope": "Historical rendered visual review of the pre-redesign L05-S02 student and teacher review PDFs only. Final print approval, the maquette's own final print/PDF review, final covers/books, audio, other sessions, and official curriculum certification remain pending or unauthorized; the later institutional redesign visual decision is recorded separately.",
+    "final_print_approval": false,
+    "final_covers_books_audio_and_other_sessions_approved": false,
+    "review_artifacts": [
+      "review/ce2-pilot-student-review.pdf",
+      "review/ce2-pilot-teacher-review.pdf"
+    ],
+    "applies_to": "pre_redesign_review_PDFs"
+  },
+  "institutional_redesign_visual_review_approval": {
+    "status": "approved_promoted_candidate_visual_review_2027-01-01",
+    "user_approved": true,
+    "approved_at": "2027-01-01",
+    "decision": "approve_visual_review",
+    "selection": "approve_visual_candidates",
+    "promotion_decision": "promote",
+    "scope": "Rendered visual review approved for the four promoted status-label candidate review PDFs: pilot student, pilot teacher, maquette, and glossary. The earlier approve_all_four decision for the original four PDFs is preserved in previous_visual_review. The 318-term glossary lock and simulator-verified answers are unchanged. This is not final print approval, final books/covers, audio, other sessions, official curriculum certification, or authorization for print-ready PDFs. Grayscale, crop/bleed, and final print/PDF review remain separate pending gates.",
+    "final_print_approval": false,
+    "final_covers_books_audio_and_other_sessions_approved": false,
+    "review_artifacts": [
+      "review/ce2-pilot-student-review.pdf",
+      "review/ce2-pilot-teacher-review.pdf",
+      "review/maquette-review.pdf",
+      "review/glossary-review.pdf"
+    ],
+    "approved_artifact_sha256": {
+      "review/ce2-pilot-student-review.pdf": "b08776b648951d58a1558cc54df6c973a807aba5236b7848841fe01c1e4ba8a9",
+      "review/ce2-pilot-teacher-review.pdf": "4f59362d9e6a2a8c7928674dac3175c1e2b22d974e97e38d3fc094d29b33b6d0",
+      "review/maquette-review.pdf": "7ac8b9d2041f0042abf19290c5f6ef1e498a24b54e5f645d01431dc1a6019a64",
+      "review/glossary-review.pdf": "0c2b26d0ad2a84872a412312a74035adef3323f5d85403c01bf45cbdc82b19f9"
+    },
+    "previous_visual_review": {
+      "status": "superseded_original_institutional_redesign_visual_review_2027-01-01",
+      "user_approved": true,
+      "approved_at": "2027-01-01",
+      "decision": "approve_visual_review",
+      "selection": "approve_all_four",
+      "review_artifacts": [
+        "review/ce2-pilot-student-review.pdf",
+        "review/ce2-pilot-teacher-review.pdf",
+        "review/maquette-review.pdf",
+        "review/glossary-review.pdf"
+      ],
+      "approved_artifact_sha256": {
+        "review/ce2-pilot-student-review.pdf": "30a3ae571ff826be754097f7d29e6ec3be69874a2f7090d23a01acbbb6f84308",
+        "review/ce2-pilot-teacher-review.pdf": "3f636250e68ee02b5f7fad11dd1571c97b813e2a1b7552175cdb98e87aa15442",
+        "review/maquette-review.pdf": "3bf100837610e223697d05de83e76e04e25a8f334aefd8cc6fedbced6bf58ce9",
+        "review/glossary-review.pdf": "0b7cb07fa26f5a9650433e768dfbd550bb87cbcceacf2ac2dab506a0caa26811"
+      },
+      "applies_to": "superseded_original_institutional_redesign_review_PDFs",
+      "superseded_by": "institutional_redesign_visual_review"
+    },
+    "applies_to": "institutional_redesign_review_PDFs",
+    "approval_binding": "Visual approval applies only to the listed current PDF SHA-256 values. The promoted PDFs retain candidate/pending internal labels because the exact candidate bytes were approved; canonical metadata records the user's external decision. Any replacement requires revalidation and fresh visual approval.",
+    "historical_decision": "approve_visual_review"
+  },
+  "scope": "Review maquette plus the separately approved L05-S02 review package. The school-designed mapping route is not official curriculum certification. Only L05-S02 exercises/dictation/answer keys/teacher scripts are generated; the historical pre-redesign pilot PDFs have rendered-visual approval, the original approve_all_four decision is preserved as history, and the later approve_visual_candidates decision plus the promote selection cover the four promoted candidate PDFs for their current hashes. Final print, grayscale/crop/bleed certification, other sessions, final covers/books, audio, and print-ready books remain pending or unauthorized.",
+  "pilot_review": {
+    "session_id": "L05-S02",
+    "student_pdf": "review/ce2-pilot-student-review.pdf",
+    "teacher_pdf": "review/ce2-pilot-teacher-review.pdf",
+    "validation": "commun/pilot/ce2-pilot-validation.json",
+    "status": "GENERATED_SIMULATOR_VERIFIED_REDESIGN_REVIEW_APPROVED_FINAL_PRINT_PENDING",
+    "visual_review": {
+      "status": "approved_promoted_candidate_visual_review_2027-01-01",
+      "user_approved": true,
+      "approved_at": "2027-01-01",
+      "decision": "approve_visual_review",
+      "selection": "approve_visual_candidates",
+      "promotion_decision": "promote",
+      "session_id": "L05-S02",
+      "scope": "Visual review approved for the two promoted status-label candidate L05-S02 pilot PDFs. The earlier approve_all_four decision for the original four PDFs is preserved in previous_visual_review. Final print, final books/covers, audio, other sessions, and official curriculum certification remain pending or unauthorized.",
+      "final_print_approval": false,
+      "final_covers_books_audio_and_other_sessions_approved": false,
+      "review_artifacts": [
+        "review/ce2-pilot-student-review.pdf",
+        "review/ce2-pilot-teacher-review.pdf"
+      ],
+      "approved_artifact_sha256": {
+        "review/ce2-pilot-student-review.pdf": "b08776b648951d58a1558cc54df6c973a807aba5236b7848841fe01c1e4ba8a9",
+        "review/ce2-pilot-teacher-review.pdf": "4f59362d9e6a2a8c7928674dac3175c1e2b22d974e97e38d3fc094d29b33b6d0"
+      },
+      "previous_visual_review": {
+        "status": "superseded_original_institutional_redesign_visual_review_2027-01-01",
+        "user_approved": true,
+        "approved_at": "2027-01-01",
+        "decision": "approve_visual_review",
+        "selection": "approve_all_four",
+        "session_id": "L05-S02",
+        "review_artifacts": [
+          "review/ce2-pilot-student-review.pdf",
+          "review/ce2-pilot-teacher-review.pdf"
+        ],
+        "approved_artifact_sha256": {
+          "review/ce2-pilot-student-review.pdf": "30a3ae571ff826be754097f7d29e6ec3be69874a2f7090d23a01acbbb6f84308",
+          "review/ce2-pilot-teacher-review.pdf": "3f636250e68ee02b5f7fad11dd1571c97b813e2a1b7552175cdb98e87aa15442"
+        },
+        "applies_to": "superseded_original_institutional_redesign_pilot_review_PDFs",
+        "superseded_by": "pilot_redesigned_visual_review"
+      },
+      "applies_to": "institutional_redesign_pilot_review_PDFs",
+      "approval_binding": "Visual approval applies only to the listed current PDF SHA-256 values. The promoted PDFs retain candidate/pending internal labels because the exact candidate bytes were approved; canonical metadata records the external decision. Any replacement requires revalidation and fresh visual approval.",
+      "historical_decision": "approve_visual_review"
+    },
+    "historical_visual_review": {
+      "status": "approved_rendered_visual_review_2027-01-01",
+      "user_approved": true,
+      "approved_at": "2027-01-01",
+      "decision": "approve_visual_review",
+      "session_id": "L05-S02",
+      "scope": "Historical rendered visual review of the pre-redesign L05-S02 student and teacher review PDFs only. Final print approval, the maquette's own final print/PDF review, final covers/books, audio, other sessions, and official curriculum certification remain pending or unauthorized; the later institutional redesign visual decision is recorded separately.",
+      "final_print_approval": false,
+      "final_covers_books_audio_and_other_sessions_approved": false,
+      "review_artifacts": [
+        "review/ce2-pilot-student-review.pdf",
+        "review/ce2-pilot-teacher-review.pdf"
+      ],
+      "applies_to": "pre_redesign_review_PDFs"
+    },
+    "final_print_review": "PENDING"
+  },
+  "deliverables": {
+    "typst_sources": [
+      "commun/maquette/maquette.typ",
+      "commun/maquette/glossary.typ"
+    ],
+    "pdf_outputs": [
+      "review/maquette-review.pdf",
+      "review/glossary-review.pdf"
+    ],
+    "cover_designs": 20,
+    "cover_front_back_pages": 40,
+    "glossary_terms": 318,
+    "mascot_scenes": {
+      "character_reused_in_all_scenes": true,
+      "files": [
+        "mascot.svg",
+        "school.svg",
+        "market.svg",
+        "home.svg"
+      ]
+    }
+  },
+  "checks": {
+    "typst_compile": {
+      "maquette.typ": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "pdf": "/home/user/Abacus-texbook/edition-2027-2028/review/maquette-review.pdf",
+        "exists": true
+      },
+      "glossary.typ": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "pdf": "/home/user/Abacus-texbook/edition-2027-2028/review/glossary-review.pdf",
+        "exists": true
+      },
+      "status": "PASS"
+    },
+    "pdf_page_bounds": {
+      "maquette-review.pdf": {
+        "pages": 44,
+        "page_sizes": [
+          [
+            216.0,
+            303.0
+          ]
+        ],
+        "pages_with_text_outside_page": [],
+        "pages_with_text_outside_safe_area": [],
+        "pages_with_text_overlaps": [],
+        "fonts": [
+          {
+            "name": "BIAJEW+DejaVuSans-Bold",
+            "embedded": true,
+            "bytes": 85256
+          },
+          {
+            "name": "OXVTHH+DejaVuSerif-Bold",
+            "embedded": true,
+            "bytes": 52776
+          },
+          {
+            "name": "FMEYPU+DejaVuSans",
+            "embedded": true,
+            "bytes": 88668
+          }
+        ],
+        "all_fonts_embedded": true,
+        "details": [
+          {
+            "page": 1,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 732,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 2,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 976,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 3,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 721,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 4,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 965,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 5,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 717,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 6,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 961,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 7,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 706,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 8,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 950,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 9,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 717,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 10,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 962,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 11,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 707,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 12,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 951,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 13,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 719,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 14,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 963,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 15,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 708,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 16,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 952,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 17,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 719,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 18,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 963,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 19,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 708,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 20,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 952,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 21,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 719,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 22,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 963,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 23,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 708,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 24,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 952,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 25,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 719,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 26,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 963,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 27,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 708,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 28,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 952,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 29,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 718,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 30,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 962,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 31,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 707,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 32,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 951,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 33,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 718,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 34,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 962,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 35,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 707,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 36,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 951,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 37,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 718,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 38,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 962,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 39,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 707,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 40,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 951,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 41,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 1246,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 42,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 1617,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 43,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 928,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 44,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 1072,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          }
+        ]
+      },
+      "glossary-review.pdf": {
+        "pages": 20,
+        "page_sizes": [
+          [
+            216.0,
+            303.0
+          ]
+        ],
+        "pages_with_text_outside_page": [],
+        "pages_with_text_outside_safe_area": [],
+        "pages_with_text_overlaps": [],
+        "fonts": [
+          {
+            "name": "BOXFOP+DejaVuSans-Bold",
+            "embedded": true,
+            "bytes": 79688
+          },
+          {
+            "name": "EIBLIT+DejaVuSerif-Bold",
+            "embedded": true,
+            "bytes": 55328
+          },
+          {
+            "name": "CRETON+DejaVuSans",
+            "embedded": true,
+            "bytes": 86996
+          }
+        ],
+        "all_fonts_embedded": true,
+        "details": [
+          {
+            "page": 1,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 1000,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 2,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 914,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 3,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 1088,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 4,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 1040,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 5,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 1013,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 6,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 974,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 7,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 1009,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 8,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 1081,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 9,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 964,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 10,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 1419,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 11,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 1836,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 12,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 1724,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 13,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 1450,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 14,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 1180,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 15,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 1049,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 16,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 1103,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 17,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 903,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 18,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 984,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 19,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 989,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          },
+          {
+            "page": 20,
+            "width_mm": 216.0,
+            "height_mm": 303.0,
+            "text_characters": 962,
+            "text_blocks_outside_page": [],
+            "text_blocks_outside_safe_area": [],
+            "text_block_overlaps": []
+          }
+        ]
+      },
+      "status": "PASS"
+    },
+    "soroban": {
+      "status": "PASS",
+      "errors": [],
+      "rods": 3,
+      "upper_beads_per_rod": 1,
+      "lower_beads_per_rod": 4,
+      "example_digits": [
+        5,
+        3,
+        0
+      ],
+      "source": "commun/soroban.svg"
+    },
+    "glossary": {
+      "status": "PASS",
+      "errors": [],
+      "terms": 318,
+      "progression_pairs_checked": 294,
+      "lock_status": "LOCKED_BY_USER_2027-01-01"
+    },
+    "number_notation": {
+      "status": "PASS",
+      "errors": [],
+      "scope": "Glossary, generated Typst source, and SVG text nodes"
+    },
+    "contrast": {
+      "schema_version": "1.0",
+      "status": "PROGRAMMATIC_CHECKS_PASS_INSTITUTIONAL_REDESIGN_VISUAL_REVIEW_APPROVED_FINAL_PRINT_PENDING",
+      "minimum_contrast": 4.5,
+      "used_pairs": [
+        {
+          "name": "English body on paper",
+          "foreground": "#10231F",
+          "background": "#FFFDF8",
+          "ratio": 16.111,
+          "required": 4.5,
+          "pass": true,
+          "used": true
+        },
+        {
+          "name": "French body on accessible green on paper",
+          "foreground": "#006B50",
+          "background": "#FFFDF8",
+          "ratio": 6.418,
+          "required": 4.5,
+          "pass": true,
+          "used": true
+        },
+        {
+          "name": "White on dark green",
+          "foreground": "#FFFFFF",
+          "background": "#00513E",
+          "ratio": 9.348,
+          "required": 4.5,
+          "pass": true,
+          "used": true
+        },
+        {
+          "name": "Ink on white",
+          "foreground": "#10231F",
+          "background": "#FFFFFF",
+          "ratio": 16.378,
+          "required": 4.5,
+          "pass": true,
+          "used": true
+        },
+        {
+          "name": "Ink on KG light tint",
+          "foreground": "#10231F",
+          "background": "#FAEFE1",
+          "ratio": 14.427,
+          "required": 4.5,
+          "pass": true,
+          "used": true
+        },
+        {
+          "name": "French on KG light tint",
+          "foreground": "#006B50",
+          "background": "#FAEFE1",
+          "ratio": 5.747,
+          "required": 4.5,
+          "pass": true,
+          "used": true
+        },
+        {
+          "name": "Ink on G1 light tint",
+          "foreground": "#10231F",
+          "background": "#EFE7FD",
+          "ratio": 13.663,
+          "required": 4.5,
+          "pass": true,
+          "used": true
+        },
+        {
+          "name": "French on G1 light tint",
+          "foreground": "#006B50",
+          "background": "#EFE7FD",
+          "ratio": 5.442,
+          "required": 4.5,
+          "pass": true,
+          "used": true
+        },
+        {
+          "name": "Ink on G2 light tint",
+          "foreground": "#10231F",
+          "background": "#E5ECFD",
+          "ratio": 13.842,
+          "required": 4.5,
+          "pass": true,
+          "used": true
+        },
+        {
+          "name": "French on G2 light tint",
+          "foreground": "#006B50",
+          "background": "#E5ECFD",
+          "ratio": 5.514,
+          "required": 4.5,
+          "pass": true,
+          "used": true
+        },
+        {
+          "name": "Ink on G3 light tint",
+          "foreground": "#10231F",
+          "background": "#E1F2F6",
+          "ratio": 14.22,
+          "required": 4.5,
+          "pass": true,
+          "used": true
+        },
+        {
+          "name": "French on G3 light tint",
+          "foreground": "#006B50",
+          "background": "#E1F2F6",
+          "ratio": 5.664,
+          "required": 4.5,
+          "pass": true,
+          "used": true
+        },
+        {
+          "name": "Ink on G4 light tint",
+          "foreground": "#10231F",
+          "background": "#FBE5EF",
+          "ratio": 13.692,
+          "required": 4.5,
+          "pass": true,
+          "used": true
+        },
+        {
+          "name": "French on G4 light tint",
+          "foreground": "#006B50",
+          "background": "#FBE5EF",
+          "ratio": 5.454,
+          "required": 4.5,
+          "pass": true,
+          "used": true
+        },
+        {
+          "name": "Ink on G5 light tint",
+          "foreground": "#10231F",
+          "background": "#FCEBE2",
+          "ratio": 14.132,
+          "required": 4.5,
+          "pass": true,
+          "used": true
+        },
+        {
+          "name": "French on G5 light tint",
+          "foreground": "#006B50",
+          "background": "#FCEBE2",
+          "ratio": 5.629,
+          "required": 4.5,
+          "pass": true,
+          "used": true
+        },
+        {
+          "name": "Ink on G6 light tint",
+          "foreground": "#10231F",
+          "background": "#EAE9FC",
+          "ratio": 13.695,
+          "required": 4.5,
+          "pass": true,
+          "used": true
+        },
+        {
+          "name": "French on G6 light tint",
+          "foreground": "#006B50",
+          "background": "#EAE9FC",
+          "ratio": 5.455,
+          "required": 4.5,
+          "pass": true,
+          "used": true
+        },
+        {
+          "name": "Ink on G7 light tint",
+          "foreground": "#10231F",
+          "background": "#E1F2ED",
+          "ratio": 14.136,
+          "required": 4.5,
+          "pass": true,
+          "used": true
+        },
+        {
+          "name": "French on G7 light tint",
+          "foreground": "#006B50",
+          "background": "#E1F2ED",
+          "ratio": 5.631,
+          "required": 4.5,
+          "pass": true,
+          "used": true
+        },
+        {
+          "name": "Ink on G8 light tint",
+          "foreground": "#10231F",
+          "background": "#F2E7FC",
+          "ratio": 13.735,
+          "required": 4.5,
+          "pass": true,
+          "used": true
+        },
+        {
+          "name": "French on G8 light tint",
+          "foreground": "#006B50",
+          "background": "#F2E7FC",
+          "ratio": 5.471,
+          "required": 4.5,
+          "pass": true,
+          "used": true
+        },
+        {
+          "name": "Ink on G9 light tint",
+          "foreground": "#10231F",
+          "background": "#E9EBED",
+          "ratio": 13.703,
+          "required": 4.5,
+          "pass": true,
+          "used": true
+        },
+        {
+          "name": "French on G9 light tint",
+          "foreground": "#006B50",
+          "background": "#E9EBED",
+          "ratio": 5.459,
+          "required": 4.5,
+          "pass": true,
+          "used": true
+        }
+      ],
+      "all_used_pairs_pass": true,
+      "diagnostic_raw_oak_green_on_paper": {
+        "name": "Diagnostic only: working Oak green on paper",
+        "foreground": "#008968",
+        "background": "#FFFDF8",
+        "ratio": 4.323,
+        "required": 4.5,
+        "pass": false,
+        "used": false
+      },
+      "accessible_french_text": "#006B50",
+      "working_oak_green": "#008968",
+      "black_and_white_title_check": {
+        "foreground": "#10231F",
+        "background": "#FFFDF8",
+        "ratio": 16.111,
+        "pass": true,
+        "note": "Titles use dark ink on a light paper background; colour is not the only level indicator."
+      },
+      "scope": "Programmatic colour-pair checks only. The original approve_all_four decision is preserved as history; the later approve_visual_candidates decision and the promote selection cover the four promoted candidate PDFs, bound to their current SHA-256 values. The promoted PDFs retain candidate/pending internal labels; any further replacement requires revalidation and fresh visual approval. Rendered grayscale, crop/bleed, final print, and final PDF certification remain pending."
+    }
+  },
+  "acceptance_checklist": [
+    {
+      "item": "Working Oak green confirmed by user item 2",
+      "status": "PASS_WITH_SCOPE",
+      "evidence": "#008968; exact CSS declaration remains uncertified"
+    },
+    {
+      "item": "Used text/background colour pairs meet 4.5:1",
+      "status": "PASS",
+      "evidence": "style-report.json; institutional redesign visual review approved; rendered grayscale/final print review pending"
+    },
+    {
+      "item": "Raw #008968 on white is not used for small text",
+      "status": "PASS",
+      "evidence": "diagnostic ratio 4.32:1; accessible French text is #006B50"
+    },
+    {
+      "item": "Titles use dark ink on light paper for grayscale legibility",
+      "status": "PASS_PROGRAMMATIC",
+      "evidence": "style-report.json; institutional redesign visual review approved; grayscale/final print review pending"
+    },
+    {
+      "item": "Ten levels have student and teacher front/back cover designs",
+      "status": "GENERATED",
+      "evidence": "40 review pages; not final covers"
+    },
+    {
+      "item": "PDF text stays inside the page and bleed-safe area without text-block overlaps",
+      "status": "PASS",
+      "evidence": "maquette-report.json pdf_page_bounds; programmatic check, not visual approval"
+    },
+    {
+      "item": "Review PDFs embed their fonts",
+      "status": "PASS",
+      "evidence": "maquette-report.json pdf_page_bounds fonts; final print/PDF/X review still pending"
+    },
+    {
+      "item": "Soroban is exactly 1:4 on every rod",
+      "status": "PASS",
+      "evidence": "soroban-validation.json"
+    },
+    {
+      "item": "Mascot is original vector code and reused across scenes",
+      "status": "GENERATED",
+      "evidence": "commun/mascots/*.svg; institutional redesign visual review approved; final print review pending"
+    },
+    {
+      "item": "Glossary covers all progression math and technique pairs",
+      "status": "PASS",
+      "evidence": "glossary.json and glossary-validation result in this report"
+    },
+    {
+      "item": "English decimal-point and thousands-comma notation is used in both languages",
+      "status": "PASS",
+      "evidence": "maquette-report.json number_notation; generated Typst, glossary, and SVG text scanned"
+    },
+    {
+      "item": "Logos copied unchanged and placed by width only",
+      "status": "PASS_SOURCE_HASHES",
+      "evidence": "brand-report.json; institutional redesign visual review approved; final placed-logo/print certification pending"
+    },
+    {
+      "item": "Collection name and bilingual designer credit present",
+      "status": "PASS_SOURCE_CHECK",
+      "evidence": "maquette.typ; institutional redesign visual review approved; final print review pending"
+    },
+    {
+      "item": "Glossary locked",
+      "status": "LOCKED_BY_USER",
+      "evidence": "glossary.json lock.status"
+    },
+    {
+      "item": "User maquette approval",
+      "status": "APPROVED_2027-01-01",
+      "evidence": "Gate 3 user decision; institutional redesign visual review approved separately; final print/PDF review remains separate"
+    },
+    {
+      "item": "L05-S02 pre-redesign two-PDF rendered visual review",
+      "status": "APPROVED_HISTORICAL_PRE_REDESIGN_2027-01-01",
+      "evidence": "Historical pilot-only decision; by itself it does not approve the institutional redesign, maquette, or final print; the separate four-PDF decision is recorded below"
+    },
+    {
+      "item": "Institutional redesign visual review of all four promoted candidate PDFs",
+      "status": "APPROVED_VISUAL_ONLY_2027-01-01",
+      "evidence": "User decision approve_visual_candidates for the promoted student, teacher, maquette, and glossary PDFs; previous approve_all_four original decision preserved in metadata; not final print or books"
+    },
+    {
+      "item": "Final grayscale, crop/bleed, and print/PDF review of every maquette page",
+      "status": "PENDING_FINAL_PRINT_PDF_REVIEW",
+      "evidence": "Four promoted candidate PDFs visually approved and promoted; grayscale, crop/bleed, and final print certification remain pending"
+    },
+    {
+      "item": "Disclosed school-designed mapping route, including CM2 primary and MYP optional challenge",
+      "status": "APPROVED_2027-01-01",
+      "evidence": "progression.json subsequent_approvals.curriculum_mapping_school_designed_route; not official certification"
+    },
+    {
+      "item": "Current official curriculum certification and official CM2/MYP 1 age/content equivalence",
+      "status": "PENDING",
+      "evidence": "progression.json mapping_gaps; public sources remain limited"
+    },
+    {
+      "item": "CE2/Gate 4 pilot review approval and generated content",
+      "status": "APPROVED_L05_S02_REVIEW_ONLY_2027-01-01",
+      "evidence": "L05-S02 only; see pilot/ce2-pilot-validation.json; other sessions and final deliverables remain separate"
+    }
+  ],
+  "next_gate": "Complete final grayscale, crop/bleed, and print/PDF review. The historical pre-redesign approval and original approve_all_four decision are preserved separately; the later approve_visual_candidates decision and the promote selection cover the four promoted candidate PDFs for their current hashes. The promoted PDFs retain candidate/pending internal labels; any further replacement requires revalidation and fresh visual approval. Do not generate final books/covers, other sessions, audio, or print-ready PDFs without separate approval; official curriculum certification remains pending."
+}

@@ -1,0 +1,227 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="510" viewBox="0 0 1000 510">
+<title>Original 1:4 soroban review states</title>
+<desc>One upper bead and four lower beads per rod. Active beads are toward the bar; inactive beads are away. The gold dot is the decimal marker, not a bead.</desc>
+<rect width="100%" height="100%" fill="#FFFDF8"/>
+<text x="20" y="23" font-family="DejaVu Sans" font-size="20" font-weight="bold" fill="#10231F" text-anchor="start">L05-S02-E02 — teacher review states</text>
+<text x="20" y="43" font-family="DejaVu Sans" font-size="13" font-weight="normal" fill="#006B50" text-anchor="start">Upper bead: 5 toward bar. Lower beads: 1 each toward bar. Gold dot: decimal point.</text>
+<g data-state-index="0" data-digits="00000" data-decimal-index="5" transform="translate(0 60)">
+<text x="20" y="18" font-family="DejaVu Sans" font-size="14" font-weight="bold" fill="#10231F" text-anchor="start">Initial zero state</text>
+<text x="20" y="36" font-family="DejaVu Sans" font-size="14" font-weight="normal" fill="#006B50" text-anchor="start">Value: 0</text>
+<g data-rod="1" data-digit="0">
+<line x1="90" y1="40" x2="90" y2="190" stroke="#52645F" stroke-width="3"/>
+<line x1="62" y1="72" x2="118" y2="72" stroke="#10231F" stroke-width="4"/>
+<circle class="bead upper" data-bead-type="upper" data-bead-index="1" data-position="away_from_bar" data-active="0" cx="90" cy="45" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="1" data-position="away_from_bar" data-active="0" cx="90" cy="108" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="2" data-position="away_from_bar" data-active="0" cx="90" cy="132" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="3" data-position="away_from_bar" data-active="0" cx="90" cy="156" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="4" data-position="away_from_bar" data-active="0" cx="90" cy="180" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<text x="90" y="207" font-family="DejaVu Sans" font-size="13" font-weight="normal" fill="#10231F" text-anchor="middle">R1: 0</text>
+</g>
+<g data-rod="2" data-digit="0">
+<line x1="175" y1="40" x2="175" y2="190" stroke="#52645F" stroke-width="3"/>
+<line x1="147" y1="72" x2="203" y2="72" stroke="#10231F" stroke-width="4"/>
+<circle class="bead upper" data-bead-type="upper" data-bead-index="1" data-position="away_from_bar" data-active="0" cx="175" cy="45" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="1" data-position="away_from_bar" data-active="0" cx="175" cy="108" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="2" data-position="away_from_bar" data-active="0" cx="175" cy="132" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="3" data-position="away_from_bar" data-active="0" cx="175" cy="156" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="4" data-position="away_from_bar" data-active="0" cx="175" cy="180" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<text x="175" y="207" font-family="DejaVu Sans" font-size="13" font-weight="normal" fill="#10231F" text-anchor="middle">R2: 0</text>
+</g>
+<g data-rod="3" data-digit="0">
+<line x1="260" y1="40" x2="260" y2="190" stroke="#52645F" stroke-width="3"/>
+<line x1="232" y1="72" x2="288" y2="72" stroke="#10231F" stroke-width="4"/>
+<circle class="bead upper" data-bead-type="upper" data-bead-index="1" data-position="away_from_bar" data-active="0" cx="260" cy="45" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="1" data-position="away_from_bar" data-active="0" cx="260" cy="108" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="2" data-position="away_from_bar" data-active="0" cx="260" cy="132" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="3" data-position="away_from_bar" data-active="0" cx="260" cy="156" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="4" data-position="away_from_bar" data-active="0" cx="260" cy="180" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<text x="260" y="207" font-family="DejaVu Sans" font-size="13" font-weight="normal" fill="#10231F" text-anchor="middle">R3: 0</text>
+</g>
+<g data-rod="4" data-digit="0">
+<line x1="345" y1="40" x2="345" y2="190" stroke="#52645F" stroke-width="3"/>
+<line x1="317" y1="72" x2="373" y2="72" stroke="#10231F" stroke-width="4"/>
+<circle class="bead upper" data-bead-type="upper" data-bead-index="1" data-position="away_from_bar" data-active="0" cx="345" cy="45" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="1" data-position="away_from_bar" data-active="0" cx="345" cy="108" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="2" data-position="away_from_bar" data-active="0" cx="345" cy="132" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="3" data-position="away_from_bar" data-active="0" cx="345" cy="156" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="4" data-position="away_from_bar" data-active="0" cx="345" cy="180" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<text x="345" y="207" font-family="DejaVu Sans" font-size="13" font-weight="normal" fill="#10231F" text-anchor="middle">R4: 0</text>
+</g>
+<g data-rod="5" data-digit="0">
+<line x1="430" y1="40" x2="430" y2="190" stroke="#52645F" stroke-width="3"/>
+<line x1="402" y1="72" x2="458" y2="72" stroke="#10231F" stroke-width="4"/>
+<circle class="bead upper" data-bead-type="upper" data-bead-index="1" data-position="away_from_bar" data-active="0" cx="430" cy="45" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="1" data-position="away_from_bar" data-active="0" cx="430" cy="108" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="2" data-position="away_from_bar" data-active="0" cx="430" cy="132" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="3" data-position="away_from_bar" data-active="0" cx="430" cy="156" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="4" data-position="away_from_bar" data-active="0" cx="430" cy="180" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<text x="430" y="207" font-family="DejaVu Sans" font-size="13" font-weight="normal" fill="#10231F" text-anchor="middle">R5: 0</text>
+</g>
+<circle class="decimal-marker" cx="472.5" cy="190" r="4" fill="#A66A00"/>
+</g>
+<g data-state-index="1" data-digits="00012" data-decimal-index="5" transform="translate(500 60)">
+<text x="20" y="18" font-family="DejaVu Sans" font-size="14" font-weight="bold" fill="#10231F" text-anchor="start">+ 12 -&gt; running 12</text>
+<text x="20" y="36" font-family="DejaVu Sans" font-size="14" font-weight="normal" fill="#006B50" text-anchor="start">Value: 12</text>
+<g data-rod="1" data-digit="0">
+<line x1="90" y1="40" x2="90" y2="190" stroke="#52645F" stroke-width="3"/>
+<line x1="62" y1="72" x2="118" y2="72" stroke="#10231F" stroke-width="4"/>
+<circle class="bead upper" data-bead-type="upper" data-bead-index="1" data-position="away_from_bar" data-active="0" cx="90" cy="45" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="1" data-position="away_from_bar" data-active="0" cx="90" cy="108" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="2" data-position="away_from_bar" data-active="0" cx="90" cy="132" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="3" data-position="away_from_bar" data-active="0" cx="90" cy="156" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="4" data-position="away_from_bar" data-active="0" cx="90" cy="180" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<text x="90" y="207" font-family="DejaVu Sans" font-size="13" font-weight="normal" fill="#10231F" text-anchor="middle">R1: 0</text>
+</g>
+<g data-rod="2" data-digit="0">
+<line x1="175" y1="40" x2="175" y2="190" stroke="#52645F" stroke-width="3"/>
+<line x1="147" y1="72" x2="203" y2="72" stroke="#10231F" stroke-width="4"/>
+<circle class="bead upper" data-bead-type="upper" data-bead-index="1" data-position="away_from_bar" data-active="0" cx="175" cy="45" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="1" data-position="away_from_bar" data-active="0" cx="175" cy="108" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="2" data-position="away_from_bar" data-active="0" cx="175" cy="132" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="3" data-position="away_from_bar" data-active="0" cx="175" cy="156" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="4" data-position="away_from_bar" data-active="0" cx="175" cy="180" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<text x="175" y="207" font-family="DejaVu Sans" font-size="13" font-weight="normal" fill="#10231F" text-anchor="middle">R2: 0</text>
+</g>
+<g data-rod="3" data-digit="0">
+<line x1="260" y1="40" x2="260" y2="190" stroke="#52645F" stroke-width="3"/>
+<line x1="232" y1="72" x2="288" y2="72" stroke="#10231F" stroke-width="4"/>
+<circle class="bead upper" data-bead-type="upper" data-bead-index="1" data-position="away_from_bar" data-active="0" cx="260" cy="45" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="1" data-position="away_from_bar" data-active="0" cx="260" cy="108" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="2" data-position="away_from_bar" data-active="0" cx="260" cy="132" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="3" data-position="away_from_bar" data-active="0" cx="260" cy="156" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="4" data-position="away_from_bar" data-active="0" cx="260" cy="180" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<text x="260" y="207" font-family="DejaVu Sans" font-size="13" font-weight="normal" fill="#10231F" text-anchor="middle">R3: 0</text>
+</g>
+<g data-rod="4" data-digit="1">
+<line x1="345" y1="40" x2="345" y2="190" stroke="#52645F" stroke-width="3"/>
+<line x1="317" y1="72" x2="373" y2="72" stroke="#10231F" stroke-width="4"/>
+<circle class="bead upper" data-bead-type="upper" data-bead-index="1" data-position="away_from_bar" data-active="0" cx="345" cy="45" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="1" data-position="toward_bar" data-active="1" cx="345" cy="96" r="10" fill="#00513E" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="2" data-position="away_from_bar" data-active="0" cx="345" cy="132" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="3" data-position="away_from_bar" data-active="0" cx="345" cy="156" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="4" data-position="away_from_bar" data-active="0" cx="345" cy="180" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<text x="345" y="207" font-family="DejaVu Sans" font-size="13" font-weight="normal" fill="#10231F" text-anchor="middle">R4: 1</text>
+</g>
+<g data-rod="5" data-digit="2">
+<line x1="430" y1="40" x2="430" y2="190" stroke="#52645F" stroke-width="3"/>
+<line x1="402" y1="72" x2="458" y2="72" stroke="#10231F" stroke-width="4"/>
+<circle class="bead upper" data-bead-type="upper" data-bead-index="1" data-position="away_from_bar" data-active="0" cx="430" cy="45" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="1" data-position="toward_bar" data-active="1" cx="430" cy="96" r="10" fill="#00513E" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="2" data-position="toward_bar" data-active="1" cx="430" cy="120" r="10" fill="#00513E" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="3" data-position="away_from_bar" data-active="0" cx="430" cy="156" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="4" data-position="away_from_bar" data-active="0" cx="430" cy="180" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<text x="430" y="207" font-family="DejaVu Sans" font-size="13" font-weight="normal" fill="#10231F" text-anchor="middle">R5: 2</text>
+</g>
+<circle class="decimal-marker" cx="472.5" cy="190" r="4" fill="#A66A00"/>
+</g>
+<g data-state-index="2" data-digits="00024" data-decimal-index="5" transform="translate(0 280)">
+<text x="20" y="18" font-family="DejaVu Sans" font-size="14" font-weight="bold" fill="#10231F" text-anchor="start">+ 12 -&gt; running 24</text>
+<text x="20" y="36" font-family="DejaVu Sans" font-size="14" font-weight="normal" fill="#006B50" text-anchor="start">Value: 24</text>
+<g data-rod="1" data-digit="0">
+<line x1="90" y1="40" x2="90" y2="190" stroke="#52645F" stroke-width="3"/>
+<line x1="62" y1="72" x2="118" y2="72" stroke="#10231F" stroke-width="4"/>
+<circle class="bead upper" data-bead-type="upper" data-bead-index="1" data-position="away_from_bar" data-active="0" cx="90" cy="45" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="1" data-position="away_from_bar" data-active="0" cx="90" cy="108" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="2" data-position="away_from_bar" data-active="0" cx="90" cy="132" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="3" data-position="away_from_bar" data-active="0" cx="90" cy="156" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="4" data-position="away_from_bar" data-active="0" cx="90" cy="180" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<text x="90" y="207" font-family="DejaVu Sans" font-size="13" font-weight="normal" fill="#10231F" text-anchor="middle">R1: 0</text>
+</g>
+<g data-rod="2" data-digit="0">
+<line x1="175" y1="40" x2="175" y2="190" stroke="#52645F" stroke-width="3"/>
+<line x1="147" y1="72" x2="203" y2="72" stroke="#10231F" stroke-width="4"/>
+<circle class="bead upper" data-bead-type="upper" data-bead-index="1" data-position="away_from_bar" data-active="0" cx="175" cy="45" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="1" data-position="away_from_bar" data-active="0" cx="175" cy="108" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="2" data-position="away_from_bar" data-active="0" cx="175" cy="132" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="3" data-position="away_from_bar" data-active="0" cx="175" cy="156" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="4" data-position="away_from_bar" data-active="0" cx="175" cy="180" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<text x="175" y="207" font-family="DejaVu Sans" font-size="13" font-weight="normal" fill="#10231F" text-anchor="middle">R2: 0</text>
+</g>
+<g data-rod="3" data-digit="0">
+<line x1="260" y1="40" x2="260" y2="190" stroke="#52645F" stroke-width="3"/>
+<line x1="232" y1="72" x2="288" y2="72" stroke="#10231F" stroke-width="4"/>
+<circle class="bead upper" data-bead-type="upper" data-bead-index="1" data-position="away_from_bar" data-active="0" cx="260" cy="45" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="1" data-position="away_from_bar" data-active="0" cx="260" cy="108" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="2" data-position="away_from_bar" data-active="0" cx="260" cy="132" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="3" data-position="away_from_bar" data-active="0" cx="260" cy="156" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="4" data-position="away_from_bar" data-active="0" cx="260" cy="180" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<text x="260" y="207" font-family="DejaVu Sans" font-size="13" font-weight="normal" fill="#10231F" text-anchor="middle">R3: 0</text>
+</g>
+<g data-rod="4" data-digit="2">
+<line x1="345" y1="40" x2="345" y2="190" stroke="#52645F" stroke-width="3"/>
+<line x1="317" y1="72" x2="373" y2="72" stroke="#10231F" stroke-width="4"/>
+<circle class="bead upper" data-bead-type="upper" data-bead-index="1" data-position="away_from_bar" data-active="0" cx="345" cy="45" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="1" data-position="toward_bar" data-active="1" cx="345" cy="96" r="10" fill="#00513E" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="2" data-position="toward_bar" data-active="1" cx="345" cy="120" r="10" fill="#00513E" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="3" data-position="away_from_bar" data-active="0" cx="345" cy="156" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="4" data-position="away_from_bar" data-active="0" cx="345" cy="180" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<text x="345" y="207" font-family="DejaVu Sans" font-size="13" font-weight="normal" fill="#10231F" text-anchor="middle">R4: 2</text>
+</g>
+<g data-rod="5" data-digit="4">
+<line x1="430" y1="40" x2="430" y2="190" stroke="#52645F" stroke-width="3"/>
+<line x1="402" y1="72" x2="458" y2="72" stroke="#10231F" stroke-width="4"/>
+<circle class="bead upper" data-bead-type="upper" data-bead-index="1" data-position="away_from_bar" data-active="0" cx="430" cy="45" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="1" data-position="toward_bar" data-active="1" cx="430" cy="96" r="10" fill="#00513E" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="2" data-position="toward_bar" data-active="1" cx="430" cy="120" r="10" fill="#00513E" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="3" data-position="toward_bar" data-active="1" cx="430" cy="144" r="10" fill="#00513E" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="4" data-position="toward_bar" data-active="1" cx="430" cy="168" r="10" fill="#00513E" stroke="#10231F" stroke-width="0.8"/>
+<text x="430" y="207" font-family="DejaVu Sans" font-size="13" font-weight="normal" fill="#10231F" text-anchor="middle">R5: 4</text>
+</g>
+<circle class="decimal-marker" cx="472.5" cy="190" r="4" fill="#A66A00"/>
+</g>
+<g data-state-index="3" data-digits="00024" data-decimal-index="4" transform="translate(500 280)">
+<text x="20" y="18" font-family="DejaVu Sans" font-size="14" font-weight="bold" fill="#10231F" text-anchor="start">Decimal placement -&gt; 2.4</text>
+<text x="20" y="36" font-family="DejaVu Sans" font-size="14" font-weight="normal" fill="#006B50" text-anchor="start">Value: 2.4</text>
+<g data-rod="1" data-digit="0">
+<line x1="90" y1="40" x2="90" y2="190" stroke="#52645F" stroke-width="3"/>
+<line x1="62" y1="72" x2="118" y2="72" stroke="#10231F" stroke-width="4"/>
+<circle class="bead upper" data-bead-type="upper" data-bead-index="1" data-position="away_from_bar" data-active="0" cx="90" cy="45" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="1" data-position="away_from_bar" data-active="0" cx="90" cy="108" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="2" data-position="away_from_bar" data-active="0" cx="90" cy="132" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="3" data-position="away_from_bar" data-active="0" cx="90" cy="156" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="4" data-position="away_from_bar" data-active="0" cx="90" cy="180" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<text x="90" y="207" font-family="DejaVu Sans" font-size="13" font-weight="normal" fill="#10231F" text-anchor="middle">R1: 0</text>
+</g>
+<g data-rod="2" data-digit="0">
+<line x1="175" y1="40" x2="175" y2="190" stroke="#52645F" stroke-width="3"/>
+<line x1="147" y1="72" x2="203" y2="72" stroke="#10231F" stroke-width="4"/>
+<circle class="bead upper" data-bead-type="upper" data-bead-index="1" data-position="away_from_bar" data-active="0" cx="175" cy="45" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="1" data-position="away_from_bar" data-active="0" cx="175" cy="108" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="2" data-position="away_from_bar" data-active="0" cx="175" cy="132" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="3" data-position="away_from_bar" data-active="0" cx="175" cy="156" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="4" data-position="away_from_bar" data-active="0" cx="175" cy="180" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<text x="175" y="207" font-family="DejaVu Sans" font-size="13" font-weight="normal" fill="#10231F" text-anchor="middle">R2: 0</text>
+</g>
+<g data-rod="3" data-digit="0">
+<line x1="260" y1="40" x2="260" y2="190" stroke="#52645F" stroke-width="3"/>
+<line x1="232" y1="72" x2="288" y2="72" stroke="#10231F" stroke-width="4"/>
+<circle class="bead upper" data-bead-type="upper" data-bead-index="1" data-position="away_from_bar" data-active="0" cx="260" cy="45" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="1" data-position="away_from_bar" data-active="0" cx="260" cy="108" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="2" data-position="away_from_bar" data-active="0" cx="260" cy="132" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="3" data-position="away_from_bar" data-active="0" cx="260" cy="156" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="4" data-position="away_from_bar" data-active="0" cx="260" cy="180" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<text x="260" y="207" font-family="DejaVu Sans" font-size="13" font-weight="normal" fill="#10231F" text-anchor="middle">R3: 0</text>
+</g>
+<g data-rod="4" data-digit="2">
+<line x1="345" y1="40" x2="345" y2="190" stroke="#52645F" stroke-width="3"/>
+<line x1="317" y1="72" x2="373" y2="72" stroke="#10231F" stroke-width="4"/>
+<circle class="bead upper" data-bead-type="upper" data-bead-index="1" data-position="away_from_bar" data-active="0" cx="345" cy="45" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="1" data-position="toward_bar" data-active="1" cx="345" cy="96" r="10" fill="#00513E" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="2" data-position="toward_bar" data-active="1" cx="345" cy="120" r="10" fill="#00513E" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="3" data-position="away_from_bar" data-active="0" cx="345" cy="156" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="4" data-position="away_from_bar" data-active="0" cx="345" cy="180" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<text x="345" y="207" font-family="DejaVu Sans" font-size="13" font-weight="normal" fill="#10231F" text-anchor="middle">R4: 2</text>
+</g>
+<g data-rod="5" data-digit="4">
+<line x1="430" y1="40" x2="430" y2="190" stroke="#52645F" stroke-width="3"/>
+<line x1="402" y1="72" x2="458" y2="72" stroke="#10231F" stroke-width="4"/>
+<circle class="bead upper" data-bead-type="upper" data-bead-index="1" data-position="away_from_bar" data-active="0" cx="430" cy="45" r="10" fill="#D8E2DC" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="1" data-position="toward_bar" data-active="1" cx="430" cy="96" r="10" fill="#00513E" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="2" data-position="toward_bar" data-active="1" cx="430" cy="120" r="10" fill="#00513E" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="3" data-position="toward_bar" data-active="1" cx="430" cy="144" r="10" fill="#00513E" stroke="#10231F" stroke-width="0.8"/>
+<circle class="bead lower" data-bead-type="lower" data-bead-index="4" data-position="toward_bar" data-active="1" cx="430" cy="168" r="10" fill="#00513E" stroke="#10231F" stroke-width="0.8"/>
+<text x="430" y="207" font-family="DejaVu Sans" font-size="13" font-weight="normal" fill="#10231F" text-anchor="middle">R5: 4</text>
+</g>
+<circle class="decimal-marker" cx="387.5" cy="190" r="4" fill="#A66A00"/>
+</g>
+</svg>

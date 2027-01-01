@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "status": "GATE_3_REVIEW_DRAFT",
+  "collection": "MERIDIAN Abacus mental Maths Collection",
+  "font": "DejaVu Sans",
+  "paper": "#FFFDF8",
+  "ink": "#10231F",
+  "french_text": "#006B50",
+  "oak_green": "#008968",
+  "oak_dark": "#00513E",
+  "white": "#FFFFFF",
+  "minimum_contrast": 4.5,
+  "accents": {
+    "KG": "#D97706",
+    "G1": "#7C3AED",
+    "G2": "#2563EB",
+    "G3": "#0891B2",
+    "G4": "#DB2777",
+    "G5": "#EA580C",
+    "G6": "#4F46E5",
+    "G7": "#059669",
+    "G8": "#9333EA",
+    "G9": "#475569"
+  },
+  "notes": [
+    "#008968 is the user-confirmed working Oak green and is used as a decorative brand accent.",
+    "#008968 on white measures below 4.5:1; small French text therefore uses #006B50, and text on dark green uses white.",
+    "Accent colours are decorative; level and book type are always also written in text.",
+    "This is a review draft, not final visual or print approval."
+  ]
+}

@@ -1,0 +1,243 @@
+{
+  "schema_version": "1.0",
+  "status": "PROGRAMMATIC_CHECKS_PASS_INSTITUTIONAL_REDESIGN_VISUAL_REVIEW_APPROVED_FINAL_PRINT_PENDING",
+  "minimum_contrast": 4.5,
+  "used_pairs": [
+    {
+      "name": "English body on paper",
+      "foreground": "#10231F",
+      "background": "#FFFDF8",
+      "ratio": 16.111,
+      "required": 4.5,
+      "pass": true,
+      "used": true
+    },
+    {
+      "name": "French body on accessible green on paper",
+      "foreground": "#006B50",
+      "background": "#FFFDF8",
+      "ratio": 6.418,
+      "required": 4.5,
+      "pass": true,
+      "used": true
+    },
+    {
+      "name": "White on dark green",
+      "foreground": "#FFFFFF",
+      "background": "#00513E",
+      "ratio": 9.348,
+      "required": 4.5,
+      "pass": true,
+      "used": true
+    },
+    {
+      "name": "Ink on white",
+      "foreground": "#10231F",
+      "background": "#FFFFFF",
+      "ratio": 16.378,
+      "required": 4.5,
+      "pass": true,
+      "used": true
+    },
+    {
+      "name": "Ink on KG light tint",
+      "foreground": "#10231F",
+      "background": "#FAEFE1",
+      "ratio": 14.427,
+      "required": 4.5,
+      "pass": true,
+      "used": true
+    },
+    {
+      "name": "French on KG light tint",
+      "foreground": "#006B50",
+      "background": "#FAEFE1",
+      "ratio": 5.747,
+      "required": 4.5,
+      "pass": true,
+      "used": true
+    },
+    {
+      "name": "Ink on G1 light tint",
+      "foreground": "#10231F",
+      "background": "#EFE7FD",
+      "ratio": 13.663,
+      "required": 4.5,
+      "pass": true,
+      "used": true
+    },
+    {
+      "name": "French on G1 light tint",
+      "foreground": "#006B50",
+      "background": "#EFE7FD",
+      "ratio": 5.442,
+      "required": 4.5,
+      "pass": true,
+      "used": true
+    },
+    {
+      "name": "Ink on G2 light tint",
+      "foreground": "#10231F",
+      "background": "#E5ECFD",
+      "ratio": 13.842,
+      "required": 4.5,
+      "pass": true,
+      "used": true
+    },
+    {
+      "name": "French on G2 light tint",
+      "foreground": "#006B50",
+      "background": "#E5ECFD",
+      "ratio": 5.514,
+      "required": 4.5,
+      "pass": true,
+      "used": true
+    },
+    {
+      "name": "Ink on G3 light tint",
+      "foreground": "#10231F",
+      "background": "#E1F2F6",
+      "ratio": 14.22,
+      "required": 4.5,
+      "pass": true,
+      "used": true
+    },
+    {
+      "name": "French on G3 light tint",
+      "foreground": "#006B50",
+      "background": "#E1F2F6",
+      "ratio": 5.664,
+      "required": 4.5,
+      "pass": true,
+      "used": true
+    },
+    {
+      "name": "Ink on G4 light tint",
+      "foreground": "#10231F",
+      "background": "#FBE5EF",
+      "ratio": 13.692,
+      "required": 4.5,
+      "pass": true,
+      "used": true
+    },
+    {
+      "name": "French on G4 light tint",
+      "foreground": "#006B50",
+      "background": "#FBE5EF",
+      "ratio": 5.454,
+      "required": 4.5,
+      "pass": true,
+      "used": true
+    },
+    {
+      "name": "Ink on G5 light tint",
+      "foreground": "#10231F",
+      "background": "#FCEBE2",
+      "ratio": 14.132,
+      "required": 4.5,
+      "pass": true,
+      "used": true
+    },
+    {
+      "name": "French on G5 light tint",
+      "foreground": "#006B50",
+      "background": "#FCEBE2",
+      "ratio": 5.629,
+      "required": 4.5,
+      "pass": true,
+      "used": true
+    },
+    {
+      "name": "Ink on G6 light tint",
+      "foreground": "#10231F",
+      "background": "#EAE9FC",
+      "ratio": 13.695,
+      "required": 4.5,
+      "pass": true,
+      "used": true
+    },
+    {
+      "name": "French on G6 light tint",
+      "foreground": "#006B50",
+      "background": "#EAE9FC",
+      "ratio": 5.455,
+      "required": 4.5,
+      "pass": true,
+      "used": true
+    },
+    {
+      "name": "Ink on G7 light tint",
+      "foreground": "#10231F",
+      "background": "#E1F2ED",
+      "ratio": 14.136,
+      "required": 4.5,
+      "pass": true,
+      "used": true
+    },
+    {
+      "name": "French on G7 light tint",
+      "foreground": "#006B50",
+      "background": "#E1F2ED",
+      "ratio": 5.631,
+      "required": 4.5,
+      "pass": true,
+      "used": true
+    },
+    {
+      "name": "Ink on G8 light tint",
+      "foreground": "#10231F",
+      "background": "#F2E7FC",
+      "ratio": 13.735,
+      "required": 4.5,
+      "pass": true,
+      "used": true
+    },
+    {
+      "name": "French on G8 light tint",
+      "foreground": "#006B50",
+      "background": "#F2E7FC",
+      "ratio": 5.471,
+      "required": 4.5,
+      "pass": true,
+      "used": true
+    },
+    {
+      "name": "Ink on G9 light tint",
+      "foreground": "#10231F",
+      "background": "#E9EBED",
+      "ratio": 13.703,
+      "required": 4.5,
+      "pass": true,
+      "used": true
+    },
+    {
+      "name": "French on G9 light tint",
+      "foreground": "#006B50",
+      "background": "#E9EBED",
+      "ratio": 5.459,
+      "required": 4.5,
+      "pass": true,
+      "used": true
+    }
+  ],
+  "all_used_pairs_pass": true,
+  "diagnostic_raw_oak_green_on_paper": {
+    "name": "Diagnostic only: working Oak green on paper",
+    "foreground": "#008968",
+    "background": "#FFFDF8",
+    "ratio": 4.323,
+    "required": 4.5,
+    "pass": false,
+    "used": false
+  },
+  "accessible_french_text": "#006B50",
+  "working_oak_green": "#008968",
+  "black_and_white_title_check": {
+    "foreground": "#10231F",
+    "background": "#FFFDF8",
+    "ratio": 16.111,
+    "pass": true,
+    "note": "Titles use dark ink on a light paper background; colour is not the only level indicator."
+  },
+  "scope": "Programmatic colour-pair checks only. The original approve_all_four decision is preserved as history; the later approve_visual_candidates decision and the promote selection cover the four promoted candidate PDFs, bound to their current SHA-256 values. The promoted PDFs retain candidate/pending internal labels; any further replacement requires revalidation and fresh visual approval. Rendered grayscale, crop/bleed, final print, and final PDF certification remain pending."
+}

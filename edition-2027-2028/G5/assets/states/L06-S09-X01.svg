@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300" data-ratio="1:4" data-rods="5" data-decimal-index="5">
+<rect width="480" height="300" rx="18" fill="#FFFDF8"/>
+<rect x="20" y="106" width="440" height="8" rx="4" fill="#10231F"/>
+<g data-rod="1" data-digit="1" data-upper-beads="1" data-lower-beads="4">
+<line x1="55" y1="25" x2="55" y2="275" stroke="#52645F" stroke-width="4"/>
+<circle class="upper-bead" data-active="0" cx="55" cy="40" r="13" fill="EA580C" stroke="#10231F" stroke-width="2"/>
+<circle class="lower-bead active" data-active="1" cx="55" cy="140" r="11" fill="EA580C" stroke="#10231F" stroke-width="2"/>
+<circle class="lower-bead" data-active="0" cx="55" cy="192" r="11" fill="#FFFDF8" stroke="#10231F" stroke-width="2"/>
+<circle class="lower-bead" data-active="0" cx="55" cy="214" r="11" fill="#FFFDF8" stroke="#10231F" stroke-width="2"/>
+<circle class="lower-bead" data-active="0" cx="55" cy="236" r="11" fill="#FFFDF8" stroke="#10231F" stroke-width="2"/>
+</g>
+<g data-rod="2" data-digit="7" data-upper-beads="1" data-lower-beads="4">
+<line x1="137" y1="25" x2="137" y2="275" stroke="#52645F" stroke-width="4"/>
+<circle class="upper-bead" data-active="1" cx="137" cy="82" r="13" fill="EA580C" stroke="#10231F" stroke-width="2"/>
+<circle class="lower-bead active" data-active="1" cx="137" cy="140" r="11" fill="EA580C" stroke="#10231F" stroke-width="2"/>
+<circle class="lower-bead active" data-active="1" cx="137" cy="162" r="11" fill="EA580C" stroke="#10231F" stroke-width="2"/>
+<circle class="lower-bead" data-active="0" cx="137" cy="214" r="11" fill="#FFFDF8" stroke="#10231F" stroke-width="2"/>
+<circle class="lower-bead" data-active="0" cx="137" cy="236" r="11" fill="#FFFDF8" stroke="#10231F" stroke-width="2"/>
+</g>
+<g data-rod="3" data-digit="6" data-upper-beads="1" data-lower-beads="4">
+<line x1="219" y1="25" x2="219" y2="275" stroke="#52645F" stroke-width="4"/>
+<circle class="upper-bead" data-active="1" cx="219" cy="82" r="13" fill="EA580C" stroke="#10231F" stroke-width="2"/>
+<circle class="lower-bead active" data-active="1" cx="219" cy="140" r="11" fill="EA580C" stroke="#10231F" stroke-width="2"/>
+<circle class="lower-bead" data-active="0" cx="219" cy="192" r="11" fill="#FFFDF8" stroke="#10231F" stroke-width="2"/>
+<circle class="lower-bead" data-active="0" cx="219" cy="214" r="11" fill="#FFFDF8" stroke="#10231F" stroke-width="2"/>
+<circle class="lower-bead" data-active="0" cx="219" cy="236" r="11" fill="#FFFDF8" stroke="#10231F" stroke-width="2"/>
+</g>
+<g data-rod="4" data-digit="5" data-upper-beads="1" data-lower-beads="4">
+<line x1="301" y1="25" x2="301" y2="275" stroke="#52645F" stroke-width="4"/>
+<circle class="upper-bead" data-active="1" cx="301" cy="82" r="13" fill="EA580C" stroke="#10231F" stroke-width="2"/>
+<circle class="lower-bead" data-active="0" cx="301" cy="170" r="11" fill="#FFFDF8" stroke="#10231F" stroke-width="2"/>
+<circle class="lower-bead" data-active="0" cx="301" cy="192" r="11" fill="#FFFDF8" stroke="#10231F" stroke-width="2"/>
+<circle class="lower-bead" data-active="0" cx="301" cy="214" r="11" fill="#FFFDF8" stroke="#10231F" stroke-width="2"/>
+<circle class="lower-bead" data-active="0" cx="301" cy="236" r="11" fill="#FFFDF8" stroke="#10231F" stroke-width="2"/>
+</g>
+<g data-rod="5" data-digit="0" data-upper-beads="1" data-lower-beads="4">
+<line x1="383" y1="25" x2="383" y2="275" stroke="#52645F" stroke-width="4"/>
+<circle class="upper-bead" data-active="0" cx="383" cy="40" r="13" fill="EA580C" stroke="#10231F" stroke-width="2"/>
+<circle class="lower-bead" data-active="0" cx="383" cy="170" r="11" fill="#FFFDF8" stroke="#10231F" stroke-width="2"/>
+<circle class="lower-bead" data-active="0" cx="383" cy="192" r="11" fill="#FFFDF8" stroke="#10231F" stroke-width="2"/>
+<circle class="lower-bead" data-active="0" cx="383" cy="214" r="11" fill="#FFFDF8" stroke="#10231F" stroke-width="2"/>
+<circle class="lower-bead" data-active="0" cx="383" cy="236" r="11" fill="#FFFDF8" stroke="#10231F" stroke-width="2"/>
+</g>
+</svg>

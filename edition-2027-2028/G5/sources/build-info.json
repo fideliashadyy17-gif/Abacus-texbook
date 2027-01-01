@@ -1,0 +1,52 @@
+{
+  "level": "G5",
+  "date": "2027-01-01",
+  "source_commit": "8c734767a1ae1da9b0509f45fd1931be4b13a9f1",
+  "content_sha256": "88247e7a0fb3716a5dcf620b9b33caba29231abbf26992ce7839b1670b0d8a18",
+  "body_font_pt": 14.0,
+  "page_budget": {
+    "total_pages": 128,
+    "teacher_total_pages": 164,
+    "supplement_start": 85,
+    "supplement_end": 112,
+    "supplement_pages": 28,
+    "final_dictation_page": 85,
+    "home_practice_start": 86,
+    "home_practice_pages": 27,
+    "assessment_key_start": 113,
+    "assessment_key_pages": 12,
+    "regular_key_start": 125,
+    "regular_key_pages": 16,
+    "common_error_start": 141,
+    "common_error_pages": 8,
+    "teacher_glossary_start": 149,
+    "teacher_glossary_end": 164,
+    "glossary_start": 113,
+    "glossary_end": 128,
+    "glossary_pages": 16,
+    "student_pages": 128,
+    "teacher_pages": 164,
+    "multiple_of": 4,
+    "bleed_mm": 3,
+    "trim_mm": [
+      210,
+      297
+    ],
+    "front_matter": [
+      1,
+      4
+    ],
+    "bridge_entry_test": [
+      5,
+      8
+    ],
+    "session_spreads": [
+      10,
+      84
+    ],
+    "reason": "The locked 318-term glossary is included in full at the level font size and placed at the end. Session and assessment references through page 84 are unchanged; the proposed canonical budget is not represented as validated.",
+    "status": "derived_layout_generated_visual_and_user_print_review_pending"
+  },
+  "status": "sources_generated_pdf_visual_and_print_review_pending",
+  "official_curriculum_certification": false
+}

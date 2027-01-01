@@ -1,0 +1,17 @@
+{
+  "content": "edition-2027-2028/G9/sources/content.json",
+  "student_source": "edition-2027-2028/G9/eleve/G9_student.typ",
+  "student_pdf": "books/MERIDIAN_2027-2028_G9_Livre_Eleve.pdf",
+  "student_pdf_sha256": "3ab8de3c4b1ed282d1c9f16b7d389f76444a6242678c4d2906674c2010bf33d6",
+  "teacher_source": "edition-2027-2028/G9/manuel/G9_teacher.typ",
+  "teacher_pdf": "books/MERIDIAN_2027-2028_G9_Manuel_Enseignant.pdf",
+  "teacher_pdf_sha256": "a35e2f689490d2b08fa98d66104a744d583602181c102f887faba7fa50068e3c",
+  "student_cover_source": "edition-2027-2028/G9/couverture/G9_student_cover.typ",
+  "student_spine_mm": 8.4,
+  "student_cover_pdf": "books/MERIDIAN_2027-2028_G9_Couverture_Livre_Eleve.pdf",
+  "student_cover_pdf_sha256": "524ed225c230df9b46edd3296d5bb57ccd503593ee1c41371c7484ce41d507cb",
+  "teacher_cover_source": "edition-2027-2028/G9/couverture/G9_teacher_cover.typ",
+  "teacher_spine_mm": 10.2,
+  "teacher_cover_pdf": "books/MERIDIAN_2027-2028_G9_Couverture_Manuel_Enseignant.pdf",
+  "teacher_cover_pdf_sha256": "6fc6a8e23a96709a738d614893bdfe36b645966071c464f51b1c65de4388bcae"
+}

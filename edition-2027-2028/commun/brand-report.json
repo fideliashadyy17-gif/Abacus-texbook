@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "checked_utc": "2027-01-01",
+  "status": "assets_copied_hash_checked_conservative_nominal_resolution_pass_final_approval_pending",
+  "user_record": {
+    "audit_item_1": "approved",
+    "oak_green_item_2": "confirmed",
+    "gate_2_structural_draft": "approved 2027-01-01",
+    "scope": "The item 1/item 2 response itself was not agent visual inspection, final logo approval, or old-cover review. Gate 2 structural approval was recorded separately; it does not approve final logos, curriculum alignment, or print readiness."
+  },
+  "working_oak_green": {
+    "hex": "#008968",
+    "rgb": [
+      0,
+      137,
+      104
+    ],
+    "basis": "Pixel sampling of the retrieved candidate plus user confirmation of item 2",
+    "exact_css_declaration_certified": false
+  },
+  "assets": [
+    {
+      "role": "AICB logo",
+      "file": "edition-2027-2028/commun/assets/logos/AICB_logo_high_resolution.png",
+      "bytes": 230827,
+      "width_px": 4800,
+      "height_px": 3300,
+      "mode": "RGB",
+      "embedded_dpi_metadata": null,
+      "destination_sha256": "9223c1b5343103cf65954926fc98d029c7d18a411ffcc485a1f6266a00d2b3b4",
+      "expected_sha256": "9223c1b5343103cf65954926fc98d029c7d18a411ffcc485a1f6266a00d2b3b4",
+      "hash_matches_expected": true,
+      "upload_path": "/tmp/arena-coding-uploads/AICB_logo_high_resolution.png",
+      "upload_sha256": "9223c1b5343103cf65954926fc98d029c7d18a411ffcc485a1f6266a00d2b3b4",
+      "copy_matches_upload": true,
+      "downloaded_candidate_path": null,
+      "downloaded_candidate_sha256": null,
+      "downloaded_candidate_byte_identical": null,
+      "nominal_dpi_at_210mm": 580.57,
+      "nominal_dpi_at_216mm_conservative_max": 564.44,
+      "height_at_216mm_width_mm": 148.5,
+      "conservative_nominal_300dpi_pass": true,
+      "fits_conservative_216x303mm_bound": true
+    },
+    {
+      "role": "Oak green logo candidate",
+      "file": "edition-2027-2028/commun/assets/logos/Oak_logo_candidate.png",
+      "bytes": 35560,
+      "width_px": 2560,
+      "height_px": 1214,
+      "mode": "P",
+      "embedded_dpi_metadata": null,
+      "destination_sha256": "2e9d49a609dd07e9ef87068b1f2655f0cebf165a01f3b49dab393d5aa143ef7f",
+      "expected_sha256": "2e9d49a609dd07e9ef87068b1f2655f0cebf165a01f3b49dab393d5aa143ef7f",
+      "hash_matches_expected": true,
+      "upload_path": "/tmp/arena-coding-uploads/Sans titre.png",
+      "upload_sha256": "2e9d49a609dd07e9ef87068b1f2655f0cebf165a01f3b49dab393d5aa143ef7f",
+      "copy_matches_upload": true,
+      "downloaded_candidate_path": "image-search/oak-international-school-cotonou-benin-l-5.png",
+      "downloaded_candidate_sha256": "2e9d49a609dd07e9ef87068b1f2655f0cebf165a01f3b49dab393d5aa143ef7f",
+      "downloaded_candidate_byte_identical": true,
+      "nominal_dpi_at_210mm": 309.64,
+      "nominal_dpi_at_216mm_conservative_max": 301.04,
+      "height_at_216mm_width_mm": 102.43,
+      "conservative_nominal_300dpi_pass": true,
+      "fits_conservative_216x303mm_bound": true
+    }
+  ],
+  "resolution_method": "dpi = pixel_width × 25.4 / placed_width_mm; no embedded DPI metadata is required for this calculation",
+  "conservative_bound": {
+    "a4_width_mm": 210.0,
+    "bleed_each_side_mm": 3,
+    "maximum_width_mm": 216.0,
+    "maximum_height_mm": 303,
+    "both_assets_nominal_at_least_300dpi": true,
+    "both_assets_fit_bound": true,
+    "scope": "Nominal pixel bound only; not a final placed-size, crop, contrast, or visual certification"
+  },
+  "final_placement": {
+    "status": "pending_final_maquette",
+    "reason": "Actual placed width, crop, bleed, and visual result have not been designed or approved."
+  },
+  "visual_review": "Not performed by this agent; PNG metadata and hashes were checked programmatically",
+  "next_step": "Measure both logos in the approved maquette and rerun this script with their placed widths; inspect crop, bleed, contrast, and logo integrity visually"
+}

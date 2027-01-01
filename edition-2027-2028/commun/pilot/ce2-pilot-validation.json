@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.0",
+  "validated_utc": "2027-01-01",
+  "status": "PASS",
+  "scope": "L05-S02 CE2 pilot review generation and simulator verification only, with text-contrast/supplied-logo hash evidence. The historical pre-redesign visual approval and the original institutional approve_all_four decision are preserved separately; the later approve_visual_candidates decision and promote decision cover the four promoted status-label candidate PDFs, bound to their current SHA-256 values. The promoted PDFs retain candidate/pending internal labels because the exact candidate bytes were approved; canonical metadata records the external decision. Any replacement requires revalidation and fresh visual approval. Not official curriculum certification, final books/covers, audio, final logo placement, final print approval, grayscale/crop/bleed certification, or the maquette's own final print/PDF review.",
+  "session_id": "L05-S02",
+  "summary": {
+    "checks": 11,
+    "passed": 11,
+    "failed": 0,
+    "core_exercises": 6,
+    "home_practice_items": 6,
+    "dictation_scripts": 6,
+    "teacher_minutes": 45,
+    "bead_actions_replayed": 184,
+    "states_checked": 276,
+    "svg_states_checked": 38,
+    "contrast_text_ratios_on_paper": {
+      "00513E": 9.195,
+      "006B50": 6.418,
+      "10231F": 16.111
+    },
+    "brand_assets_checked": 2,
+    "student_review_pages": 9,
+    "teacher_review_pages": 11
+  },
+  "checks": [
+    {
+      "check": "approval_and_scope",
+      "status": "PASS",
+      "error_count": 0,
+      "errors": []
+    },
+    {
+      "check": "exercise_arithmetic_and_bounds",
+      "status": "PASS",
+      "error_count": 0,
+      "errors": []
+    },
+    {
+      "check": "prerequisites_and_techniques",
+      "status": "PASS",
+      "error_count": 0,
+      "errors": []
+    },
+    {
+      "check": "soroban_state_invariants",
+      "status": "PASS",
+      "error_count": 0,
+      "errors": []
+    },
+    {
+      "check": "bead_action_replay_and_columns",
+      "status": "PASS",
+      "error_count": 0,
+      "errors": []
+    },
+    {
+      "check": "dictation_terms_and_keys",
+      "status": "PASS",
+      "error_count": 0,
+      "errors": []
+    },
+    {
+      "check": "bilingual_notation_and_rubrics",
+      "status": "PASS",
+      "error_count": 0,
+      "errors": []
+    },
+    {
+      "check": "contrast_and_brand_evidence",
+      "status": "PASS",
+      "error_count": 0,
+      "errors": []
+    },
+    {
+      "check": "svg_1_to_4_and_visual_data",
+      "status": "PASS",
+      "error_count": 0,
+      "errors": []
+    },
+    {
+      "check": "typst_pdf_bounds_fonts_and_answer_separation",
+      "status": "PASS",
+      "error_count": 0,
+      "errors": []
+    },
+    {
+      "check": "unauthorized_deliverables",
+      "status": "PASS",
+      "error_count": 0,
+      "errors": []
+    }
+  ],
+  "pending_external_gates": [
+    {
+      "gate": "official_curriculum_certification",
+      "status": "PENDING"
+    },
+    {
+      "gate": "final_covers_books_and_print_ready_pdfs",
+      "status": "NOT_AUTHORIZED"
+    },
+    {
+      "gate": "L05_S02_pre_redesign_rendered_visual_review",
+      "status": "HISTORICAL_APPROVAL_2027-01-01"
+    },
+    {
+      "gate": "L05_S02_redesigned_rendered_visual_review",
+      "status": "APPROVED_2027-01-01_VISUAL_ONLY"
+    },
+    {
+      "gate": "institutional_redesign_four_PDF_visual_review",
+      "status": "APPROVED_2027-01-01_VISUAL_ONLY"
+    },
+    {
+      "gate": "final_print_review",
+      "status": "PENDING"
+    },
+    {
+      "gate": "grayscale_crop_bleed_and_final_print_certification",
+      "status": "PENDING"
+    },
+    {
+      "gate": "maquette_final_print_and_PDF_review",
+      "status": "PENDING"
+    },
+    {
+      "gate": "other_CE2_sessions_and_assessments",
+      "status": "NOT_GENERATED"
+    }
+  ]
+}

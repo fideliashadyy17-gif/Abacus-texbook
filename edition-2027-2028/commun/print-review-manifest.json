@@ -1,0 +1,649 @@
+{
+  "status": "print_review_copies_not_final_approval",
+  "scope": "Metadata/page-box preparation only; visual candidates in books/ are unchanged.",
+  "source_directory": "books/",
+  "output_directory": "books/print-review/",
+  "files": [
+    {
+      "file": "MERIDIAN_2027-2028_G1_Couverture_Livre_Eleve.pdf",
+      "source": "books/MERIDIAN_2027-2028_G1_Couverture_Livre_Eleve.pdf",
+      "output": "books/print-review/MERIDIAN_2027-2028_G1_Couverture_Livre_Eleve.pdf",
+      "source_sha256": "cf78245bbe0287c786dac857a5be1767fc8306cc7fae7d34217dc2506b01e96a",
+      "output_sha256": "619d007f2b6cf82b2b837582f98cf940a41d719c9d6e7194248dafb7ad61fa3d",
+      "pages": 3,
+      "trim_mm": [
+        210,
+        297
+      ],
+      "bleed_mm_each_side": 3,
+      "status": "print_review_copy_not_final_approval",
+      "text_identical": true,
+      "pixel_identical_at_0_25_scale": true
+    },
+    {
+      "file": "MERIDIAN_2027-2028_G1_Couverture_Manuel_Enseignant.pdf",
+      "source": "books/MERIDIAN_2027-2028_G1_Couverture_Manuel_Enseignant.pdf",
+      "output": "books/print-review/MERIDIAN_2027-2028_G1_Couverture_Manuel_Enseignant.pdf",
+      "source_sha256": "9ab7044247a9ae8a7cd4b7b4ca2cfc885462ebf13fee86c80bcf92eddb7dd826",
+      "output_sha256": "4d413b639807890ed0ee9e77e4cf5a9992e64c22fa86b3016ff3d08e1bc2c852",
+      "pages": 3,
+      "trim_mm": [
+        210,
+        297
+      ],
+      "bleed_mm_each_side": 3,
+      "status": "print_review_copy_not_final_approval",
+      "text_identical": true,
+      "pixel_identical_at_0_25_scale": true
+    },
+    {
+      "file": "MERIDIAN_2027-2028_G1_Livre_Eleve.pdf",
+      "source": "books/MERIDIAN_2027-2028_G1_Livre_Eleve.pdf",
+      "output": "books/print-review/MERIDIAN_2027-2028_G1_Livre_Eleve.pdf",
+      "source_sha256": "4cb575e4487be39e1bff69c684f5c89a1b64622dd20f40c9d23eeb82446ba90c",
+      "output_sha256": "d03bbf1022f3d402ca54f6034c12b046b620cb35eb1bdf1c6015c8a58ceed028",
+      "pages": 128,
+      "trim_mm": [
+        210,
+        297
+      ],
+      "bleed_mm_each_side": 3,
+      "status": "print_review_copy_not_final_approval",
+      "text_identical": true,
+      "pixel_identical_at_0_25_scale": true
+    },
+    {
+      "file": "MERIDIAN_2027-2028_G1_Manuel_Enseignant.pdf",
+      "source": "books/MERIDIAN_2027-2028_G1_Manuel_Enseignant.pdf",
+      "output": "books/print-review/MERIDIAN_2027-2028_G1_Manuel_Enseignant.pdf",
+      "source_sha256": "ea721cda6ab793d5ef5d869b225b523ec45e4b0b5a1cd9b0f1e9dabb7230e385",
+      "output_sha256": "ab6d970955e5993602f7b59ffb3ced98915ca378a34053261988b4ac8c0c76e3",
+      "pages": 164,
+      "trim_mm": [
+        210,
+        297
+      ],
+      "bleed_mm_each_side": 3,
+      "status": "print_review_copy_not_final_approval",
+      "text_identical": true,
+      "pixel_identical_at_0_25_scale": true
+    },
+    {
+      "file": "MERIDIAN_2027-2028_G2_Couverture_Livre_Eleve.pdf",
+      "source": "books/MERIDIAN_2027-2028_G2_Couverture_Livre_Eleve.pdf",
+      "output": "books/print-review/MERIDIAN_2027-2028_G2_Couverture_Livre_Eleve.pdf",
+      "source_sha256": "ac40b16799da5156642d9c9c9b0e93b20cfab1ba11093f9d798d19a5f3829c0b",
+      "output_sha256": "0eb2a73a44df9aa81a03f0676bc9447cf5207bc90b9cc49f38b212a6ac9adf2b",
+      "pages": 3,
+      "trim_mm": [
+        210,
+        297
+      ],
+      "bleed_mm_each_side": 3,
+      "status": "print_review_copy_not_final_approval",
+      "text_identical": true,
+      "pixel_identical_at_0_25_scale": true
+    },
+    {
+      "file": "MERIDIAN_2027-2028_G2_Couverture_Manuel_Enseignant.pdf",
+      "source": "books/MERIDIAN_2027-2028_G2_Couverture_Manuel_Enseignant.pdf",
+      "output": "books/print-review/MERIDIAN_2027-2028_G2_Couverture_Manuel_Enseignant.pdf",
+      "source_sha256": "3b6db959de2a96850573163603e7a79b85f9bedd7138859c40c0cab4d5728a5f",
+      "output_sha256": "f7d8122ef188d1ccfca6fd05decbe09bce01b66da3b33eea43dab0cdd4e46b09",
+      "pages": 3,
+      "trim_mm": [
+        210,
+        297
+      ],
+      "bleed_mm_each_side": 3,
+      "status": "print_review_copy_not_final_approval",
+      "text_identical": true,
+      "pixel_identical_at_0_25_scale": true
+    },
+    {
+      "file": "MERIDIAN_2027-2028_G2_Livre_Eleve.pdf",
+      "source": "books/MERIDIAN_2027-2028_G2_Livre_Eleve.pdf",
+      "output": "books/print-review/MERIDIAN_2027-2028_G2_Livre_Eleve.pdf",
+      "source_sha256": "67c3156c7516170a8960176d94d2373210a46ad3d09890a9e8b7bf6b0054758a",
+      "output_sha256": "f09fb74698d37da71f2f7e77f8e79cf46f5372f6249ea9560cd9bd0a4af759ab",
+      "pages": 128,
+      "trim_mm": [
+        210,
+        297
+      ],
+      "bleed_mm_each_side": 3,
+      "status": "print_review_copy_not_final_approval",
+      "text_identical": true,
+      "pixel_identical_at_0_25_scale": true
+    },
+    {
+      "file": "MERIDIAN_2027-2028_G2_Manuel_Enseignant.pdf",
+      "source": "books/MERIDIAN_2027-2028_G2_Manuel_Enseignant.pdf",
+      "output": "books/print-review/MERIDIAN_2027-2028_G2_Manuel_Enseignant.pdf",
+      "source_sha256": "314d77b3e4acfd0ddd63789fa28986570dddca2c61ed604cf996263bc7ded9b6",
+      "output_sha256": "e12ced5651757a30b0b2c20c5285f53cb5b945678798446cec6148c3d27e049d",
+      "pages": 164,
+      "trim_mm": [
+        210,
+        297
+      ],
+      "bleed_mm_each_side": 3,
+      "status": "print_review_copy_not_final_approval",
+      "text_identical": true,
+      "pixel_identical_at_0_25_scale": true
+    },
+    {
+      "file": "MERIDIAN_2027-2028_G3_Couverture_Livre_Eleve.pdf",
+      "source": "books/MERIDIAN_2027-2028_G3_Couverture_Livre_Eleve.pdf",
+      "output": "books/print-review/MERIDIAN_2027-2028_G3_Couverture_Livre_Eleve.pdf",
+      "source_sha256": "da67f429fe76cb4d90fe13e41f0a8ba2d08dfd3a5f4a7f8f182427d41d63f2ab",
+      "output_sha256": "55c59e7ff273f28746334f7311033d66f6f346f8eb67f47d1576a6f907bc4793",
+      "pages": 3,
+      "trim_mm": [
+        210,
+        297
+      ],
+      "bleed_mm_each_side": 3,
+      "status": "print_review_copy_not_final_approval",
+      "text_identical": true,
+      "pixel_identical_at_0_25_scale": true
+    },
+    {
+      "file": "MERIDIAN_2027-2028_G3_Couverture_Manuel_Enseignant.pdf",
+      "source": "books/MERIDIAN_2027-2028_G3_Couverture_Manuel_Enseignant.pdf",
+      "output": "books/print-review/MERIDIAN_2027-2028_G3_Couverture_Manuel_Enseignant.pdf",
+      "source_sha256": "67bef8fbd0c481cfaa6490753ddb886a5a8dab89bc189a6d0f40c11d27a431d1",
+      "output_sha256": "4f9640e9c51c5f2d22cc61311e3928d974a7c9d82270bca27ff35c22aa3ee1db",
+      "pages": 3,
+      "trim_mm": [
+        210,
+        297
+      ],
+      "bleed_mm_each_side": 3,
+      "status": "print_review_copy_not_final_approval",
+      "text_identical": true,
+      "pixel_identical_at_0_25_scale": true
+    },
+    {
+      "file": "MERIDIAN_2027-2028_G3_Livre_Eleve.pdf",
+      "source": "books/MERIDIAN_2027-2028_G3_Livre_Eleve.pdf",
+      "output": "books/print-review/MERIDIAN_2027-2028_G3_Livre_Eleve.pdf",
+      "source_sha256": "602be874dff36ae0e655d96fcc34ce933b7bc6f994579266ba27bf78750ea50d",
+      "output_sha256": "00125cf4921582a5a9438f8967a16fc5557f80b0d04f6829ae4cd02a598a47b5",
+      "pages": 128,
+      "trim_mm": [
+        210,
+        297
+      ],
+      "bleed_mm_each_side": 3,
+      "status": "print_review_copy_not_final_approval",
+      "text_identical": true,
+      "pixel_identical_at_0_25_scale": true
+    },
+    {
+      "file": "MERIDIAN_2027-2028_G3_Manuel_Enseignant.pdf",
+      "source": "books/MERIDIAN_2027-2028_G3_Manuel_Enseignant.pdf",
+      "output": "books/print-review/MERIDIAN_2027-2028_G3_Manuel_Enseignant.pdf",
+      "source_sha256": "61ff1fef7ecee3e1870c6f56306861d06858c3fe1798489612e52725dcb8ee1d",
+      "output_sha256": "b57aae182a2fd6e4407c5a0a5a4194298e8b902e90efb35188a99f75289733ef",
+      "pages": 164,
+      "trim_mm": [
+        210,
+        297
+      ],
+      "bleed_mm_each_side": 3,
+      "status": "print_review_copy_not_final_approval",
+      "text_identical": true,
+      "pixel_identical_at_0_25_scale": true
+    },
+    {
+      "file": "MERIDIAN_2027-2028_G4_Couverture_Livre_Eleve.pdf",
+      "source": "books/MERIDIAN_2027-2028_G4_Couverture_Livre_Eleve.pdf",
+      "output": "books/print-review/MERIDIAN_2027-2028_G4_Couverture_Livre_Eleve.pdf",
+      "source_sha256": "66a0fe42cbb344959c39dd54094ae642bbdcbcfc757a64c5ebca5b77522fb3ec",
+      "output_sha256": "73a99ac79fb534326612831ed9d47ebb60b0e7d70cb4c4a684e739cb9ebbe825",
+      "pages": 3,
+      "trim_mm": [
+        210,
+        297
+      ],
+      "bleed_mm_each_side": 3,
+      "status": "print_review_copy_not_final_approval",
+      "text_identical": true,
+      "pixel_identical_at_0_25_scale": true
+    },
+    {
+      "file": "MERIDIAN_2027-2028_G4_Couverture_Manuel_Enseignant.pdf",
+      "source": "books/MERIDIAN_2027-2028_G4_Couverture_Manuel_Enseignant.pdf",
+      "output": "books/print-review/MERIDIAN_2027-2028_G4_Couverture_Manuel_Enseignant.pdf",
+      "source_sha256": "cdb5b4b503a8e02ab98ef5b6e239e0008f45226890e2e0c17c1524133605f6fe",
+      "output_sha256": "c58e8503525f00e7717f018c9b8ffccba8f81de3d4d2a371e64be9f00a8c923e",
+      "pages": 3,
+      "trim_mm": [
+        210,
+        297
+      ],
+      "bleed_mm_each_side": 3,
+      "status": "print_review_copy_not_final_approval",
+      "text_identical": true,
+      "pixel_identical_at_0_25_scale": true
+    },
+    {
+      "file": "MERIDIAN_2027-2028_G4_Livre_Eleve.pdf",
+      "source": "books/MERIDIAN_2027-2028_G4_Livre_Eleve.pdf",
+      "output": "books/print-review/MERIDIAN_2027-2028_G4_Livre_Eleve.pdf",
+      "source_sha256": "cae6d6b68385d81ae32febe8f4aa1046a8517f0d597656d5b228c968cf51f607",
+      "output_sha256": "9cd9f4d3df69b22f3d39dcb2c9fb06762c8ddd2c80a6bbdec5f1e049f6546028",
+      "pages": 128,
+      "trim_mm": [
+        210,
+        297
+      ],
+      "bleed_mm_each_side": 3,
+      "status": "print_review_copy_not_final_approval",
+      "text_identical": true,
+      "pixel_identical_at_0_25_scale": true
+    },
+    {
+      "file": "MERIDIAN_2027-2028_G4_Manuel_Enseignant.pdf",
+      "source": "books/MERIDIAN_2027-2028_G4_Manuel_Enseignant.pdf",
+      "output": "books/print-review/MERIDIAN_2027-2028_G4_Manuel_Enseignant.pdf",
+      "source_sha256": "12ef27b988c9f7fd6df02a72022eb472cec57abf20909f4c4f8fc349a1b65d83",
+      "output_sha256": "4be39b0d6f6afa25421d8c71a5dfab2dfcc60ae3ae1e125ab78aa8c92f8ba5cc",
+      "pages": 164,
+      "trim_mm": [
+        210,
+        297
+      ],
+      "bleed_mm_each_side": 3,
+      "status": "print_review_copy_not_final_approval",
+      "text_identical": true,
+      "pixel_identical_at_0_25_scale": true
+    },
+    {
+      "file": "MERIDIAN_2027-2028_G5_Couverture_Livre_Eleve.pdf",
+      "source": "books/MERIDIAN_2027-2028_G5_Couverture_Livre_Eleve.pdf",
+      "output": "books/print-review/MERIDIAN_2027-2028_G5_Couverture_Livre_Eleve.pdf",
+      "source_sha256": "09035b49f5b36266b0814c0eee21070239b9be0c567d21665cc296010eb7f359",
+      "output_sha256": "188dac24cdf3f720284801b82aa07ef9cdd81a692eeb00bd0bc37e0f0b0e1d6b",
+      "pages": 3,
+      "trim_mm": [
+        210,
+        297
+      ],
+      "bleed_mm_each_side": 3,
+      "status": "print_review_copy_not_final_approval",
+      "text_identical": true,
+      "pixel_identical_at_0_25_scale": true
+    },
+    {
+      "file": "MERIDIAN_2027-2028_G5_Couverture_Manuel_Enseignant.pdf",
+      "source": "books/MERIDIAN_2027-2028_G5_Couverture_Manuel_Enseignant.pdf",
+      "output": "books/print-review/MERIDIAN_2027-2028_G5_Couverture_Manuel_Enseignant.pdf",
+      "source_sha256": "8c101ae7b5a1a1e3067136ecd0d89ecc786684845cf2c02ffd1a8b4a81cb423b",
+      "output_sha256": "cb6240f711d86953cdce9b73406c552d83a0692c00c0da3141702eaa5199f454",
+      "pages": 3,
+      "trim_mm": [
+        210,
+        297
+      ],
+      "bleed_mm_each_side": 3,
+      "status": "print_review_copy_not_final_approval",
+      "text_identical": true,
+      "pixel_identical_at_0_25_scale": true
+    },
+    {
+      "file": "MERIDIAN_2027-2028_G5_Livre_Eleve.pdf",
+      "source": "books/MERIDIAN_2027-2028_G5_Livre_Eleve.pdf",
+      "output": "books/print-review/MERIDIAN_2027-2028_G5_Livre_Eleve.pdf",
+      "source_sha256": "845cd20720bf35ef971ba82754ae160fb9129c458c973b23faf547d644c48e9f",
+      "output_sha256": "eeb5a7415d1221835a4d7f47755199507b70c0005a5e1c5ae00d824959a2d18c",
+      "pages": 128,
+      "trim_mm": [
+        210,
+        297
+      ],
+      "bleed_mm_each_side": 3,
+      "status": "print_review_copy_not_final_approval",
+      "text_identical": true,
+      "pixel_identical_at_0_25_scale": true
+    },
+    {
+      "file": "MERIDIAN_2027-2028_G5_Manuel_Enseignant.pdf",
+      "source": "books/MERIDIAN_2027-2028_G5_Manuel_Enseignant.pdf",
+      "output": "books/print-review/MERIDIAN_2027-2028_G5_Manuel_Enseignant.pdf",
+      "source_sha256": "3b21300253302ace2e58f1da650b5e3d674f08ffa474928d60a6e0c5cf26a2de",
+      "output_sha256": "b0577f17c3ed6b19f6aab044f091e09745e5d5c2370827d1d7d3ba6a789dd346",
+      "pages": 164,
+      "trim_mm": [
+        210,
+        297
+      ],
+      "bleed_mm_each_side": 3,
+      "status": "print_review_copy_not_final_approval",
+      "text_identical": true,
+      "pixel_identical_at_0_25_scale": true
+    },
+    {
+      "file": "MERIDIAN_2027-2028_G6_Couverture_Livre_Eleve.pdf",
+      "source": "books/MERIDIAN_2027-2028_G6_Couverture_Livre_Eleve.pdf",
+      "output": "books/print-review/MERIDIAN_2027-2028_G6_Couverture_Livre_Eleve.pdf",
+      "source_sha256": "4acdf768372e0618f7b02b4b3d3371b6a700ae3426fe2bf4d4e903a1d658afd1",
+      "output_sha256": "b5d67742eda5f20bbc1f43940509e650163935b29264f9634436d23f5695f48b",
+      "pages": 3,
+      "trim_mm": [
+        210,
+        297
+      ],
+      "bleed_mm_each_side": 3,
+      "status": "print_review_copy_not_final_approval",
+      "text_identical": true,
+      "pixel_identical_at_0_25_scale": true
+    },
+    {
+      "file": "MERIDIAN_2027-2028_G6_Couverture_Manuel_Enseignant.pdf",
+      "source": "books/MERIDIAN_2027-2028_G6_Couverture_Manuel_Enseignant.pdf",
+      "output": "books/print-review/MERIDIAN_2027-2028_G6_Couverture_Manuel_Enseignant.pdf",
+      "source_sha256": "016b312e066054b9ebd66c17b49190e054d24de9221643034c36e57b167112a1",
+      "output_sha256": "0e5f7f3236863c8e214c675f622d11ca6ed5a60454abf634c116c34262b6ec24",
+      "pages": 3,
+      "trim_mm": [
+        210,
+        297
+      ],
+      "bleed_mm_each_side": 3,
+      "status": "print_review_copy_not_final_approval",
+      "text_identical": true,
+      "pixel_identical_at_0_25_scale": true
+    },
+    {
+      "file": "MERIDIAN_2027-2028_G6_Livre_Eleve.pdf",
+      "source": "books/MERIDIAN_2027-2028_G6_Livre_Eleve.pdf",
+      "output": "books/print-review/MERIDIAN_2027-2028_G6_Livre_Eleve.pdf",
+      "source_sha256": "61530a63341eaa551c61039efe14b3ba798ba68a1b29e2b0929b501ef8ca0f07",
+      "output_sha256": "397611a6bd33674d91af1f9ea6bc15157fd18d7ef541e072f80e0e5bcafb80a1",
+      "pages": 128,
+      "trim_mm": [
+        210,
+        297
+      ],
+      "bleed_mm_each_side": 3,
+      "status": "print_review_copy_not_final_approval",
+      "text_identical": true,
+      "pixel_identical_at_0_25_scale": true
+    },
+    {
+      "file": "MERIDIAN_2027-2028_G6_Manuel_Enseignant.pdf",
+      "source": "books/MERIDIAN_2027-2028_G6_Manuel_Enseignant.pdf",
+      "output": "books/print-review/MERIDIAN_2027-2028_G6_Manuel_Enseignant.pdf",
+      "source_sha256": "b4c33501d0aa686cc2439f89cce588405dcc5a283c1d6723221b7cb29dbc060f",
+      "output_sha256": "d93a7963aae5117e3fc75edc2941bfd7dbbfe24e72813afbce53b33a41144bf1",
+      "pages": 164,
+      "trim_mm": [
+        210,
+        297
+      ],
+      "bleed_mm_each_side": 3,
+      "status": "print_review_copy_not_final_approval",
+      "text_identical": true,
+      "pixel_identical_at_0_25_scale": true
+    },
+    {
+      "file": "MERIDIAN_2027-2028_G7_Couverture_Livre_Eleve.pdf",
+      "source": "books/MERIDIAN_2027-2028_G7_Couverture_Livre_Eleve.pdf",
+      "output": "books/print-review/MERIDIAN_2027-2028_G7_Couverture_Livre_Eleve.pdf",
+      "source_sha256": "ebac6b8bd8d24e511a29b1002298aa81a0dd46679ad56708370bf119588b3f53",
+      "output_sha256": "914d06296c79c61575c41afce4fc0aba110d10101c85f380c39e277bab8b0cd3",
+      "pages": 3,
+      "trim_mm": [
+        210,
+        297
+      ],
+      "bleed_mm_each_side": 3,
+      "status": "print_review_copy_not_final_approval",
+      "text_identical": true,
+      "pixel_identical_at_0_25_scale": true
+    },
+    {
+      "file": "MERIDIAN_2027-2028_G7_Couverture_Manuel_Enseignant.pdf",
+      "source": "books/MERIDIAN_2027-2028_G7_Couverture_Manuel_Enseignant.pdf",
+      "output": "books/print-review/MERIDIAN_2027-2028_G7_Couverture_Manuel_Enseignant.pdf",
+      "source_sha256": "aff761dfb60d0fe30712ba1bb8a7baad36b7fccc54da325139c25474af7ef3db",
+      "output_sha256": "31e976805e2447799641896e37553eb0bc0e9c2cff85b47bbbce48c5a423b64d",
+      "pages": 3,
+      "trim_mm": [
+        210,
+        297
+      ],
+      "bleed_mm_each_side": 3,
+      "status": "print_review_copy_not_final_approval",
+      "text_identical": true,
+      "pixel_identical_at_0_25_scale": true
+    },
+    {
+      "file": "MERIDIAN_2027-2028_G7_Livre_Eleve.pdf",
+      "source": "books/MERIDIAN_2027-2028_G7_Livre_Eleve.pdf",
+      "output": "books/print-review/MERIDIAN_2027-2028_G7_Livre_Eleve.pdf",
+      "source_sha256": "e698d694d100c6bf59780eeb5d152c060d3d8d7d62fce4b53afcd4695aebf967",
+      "output_sha256": "bf8281e2b7ae3204db3f4aa4c4c10d847a1835f7be9d6c07ee5dad792cf31d0e",
+      "pages": 128,
+      "trim_mm": [
+        210,
+        297
+      ],
+      "bleed_mm_each_side": 3,
+      "status": "print_review_copy_not_final_approval",
+      "text_identical": true,
+      "pixel_identical_at_0_25_scale": true
+    },
+    {
+      "file": "MERIDIAN_2027-2028_G7_Manuel_Enseignant.pdf",
+      "source": "books/MERIDIAN_2027-2028_G7_Manuel_Enseignant.pdf",
+      "output": "books/print-review/MERIDIAN_2027-2028_G7_Manuel_Enseignant.pdf",
+      "source_sha256": "f6a2f884dfe49b3773013126a1d3705de7cff16552b53910571788a093fab788",
+      "output_sha256": "39d6bee02393beb1b193a6a2faee9b52aed7a300488081308b2fb7e24eec06ef",
+      "pages": 164,
+      "trim_mm": [
+        210,
+        297
+      ],
+      "bleed_mm_each_side": 3,
+      "status": "print_review_copy_not_final_approval",
+      "text_identical": true,
+      "pixel_identical_at_0_25_scale": true
+    },
+    {
+      "file": "MERIDIAN_2027-2028_G8_Couverture_Livre_Eleve.pdf",
+      "source": "books/MERIDIAN_2027-2028_G8_Couverture_Livre_Eleve.pdf",
+      "output": "books/print-review/MERIDIAN_2027-2028_G8_Couverture_Livre_Eleve.pdf",
+      "source_sha256": "cfb391b0f0f8cc2b627827a99a828ed04beb5e35d2d3bc8e0a96fc76738bbb10",
+      "output_sha256": "c6454d1c4e6ab3ee079a5c56ad79fa645cd2351f6a3e898d31e9cf4941b3f7b1",
+      "pages": 3,
+      "trim_mm": [
+        210,
+        297
+      ],
+      "bleed_mm_each_side": 3,
+      "status": "print_review_copy_not_final_approval",
+      "text_identical": true,
+      "pixel_identical_at_0_25_scale": true
+    },
+    {
+      "file": "MERIDIAN_2027-2028_G8_Couverture_Manuel_Enseignant.pdf",
+      "source": "books/MERIDIAN_2027-2028_G8_Couverture_Manuel_Enseignant.pdf",
+      "output": "books/print-review/MERIDIAN_2027-2028_G8_Couverture_Manuel_Enseignant.pdf",
+      "source_sha256": "37b55e1dc70b20faf7c094e9915d7053c4f6047b1496fc4aa2b61b245253cdac",
+      "output_sha256": "3df13be79d494daeff56163a1d26fa5fe194a41eb50ffb47a2cad715a464802e",
+      "pages": 3,
+      "trim_mm": [
+        210,
+        297
+      ],
+      "bleed_mm_each_side": 3,
+      "status": "print_review_copy_not_final_approval",
+      "text_identical": true,
+      "pixel_identical_at_0_25_scale": true
+    },
+    {
+      "file": "MERIDIAN_2027-2028_G8_Livre_Eleve.pdf",
+      "source": "books/MERIDIAN_2027-2028_G8_Livre_Eleve.pdf",
+      "output": "books/print-review/MERIDIAN_2027-2028_G8_Livre_Eleve.pdf",
+      "source_sha256": "067e740eb92db41628e7be0d697fa30a8c4207a5ac202bca589062930302b785",
+      "output_sha256": "a3d4ad5f877d8afb3dd7a19db7b57a674b77f0e2e7157e94df81e15f77f69f9f",
+      "pages": 128,
+      "trim_mm": [
+        210,
+        297
+      ],
+      "bleed_mm_each_side": 3,
+      "status": "print_review_copy_not_final_approval",
+      "text_identical": true,
+      "pixel_identical_at_0_25_scale": true
+    },
+    {
+      "file": "MERIDIAN_2027-2028_G8_Manuel_Enseignant.pdf",
+      "source": "books/MERIDIAN_2027-2028_G8_Manuel_Enseignant.pdf",
+      "output": "books/print-review/MERIDIAN_2027-2028_G8_Manuel_Enseignant.pdf",
+      "source_sha256": "fc2d3bca02b1c51e4d58bf46b5d3af09c30374d128f485dab7477ee40a1bb15e",
+      "output_sha256": "3414e74cea73c3f3570a4dc700078d0e2d9dee5daf04428771e66ed064192a86",
+      "pages": 164,
+      "trim_mm": [
+        210,
+        297
+      ],
+      "bleed_mm_each_side": 3,
+      "status": "print_review_copy_not_final_approval",
+      "text_identical": true,
+      "pixel_identical_at_0_25_scale": true
+    },
+    {
+      "file": "MERIDIAN_2027-2028_G9_Couverture_Livre_Eleve.pdf",
+      "source": "books/MERIDIAN_2027-2028_G9_Couverture_Livre_Eleve.pdf",
+      "output": "books/print-review/MERIDIAN_2027-2028_G9_Couverture_Livre_Eleve.pdf",
+      "source_sha256": "524ed225c230df9b46edd3296d5bb57ccd503593ee1c41371c7484ce41d507cb",
+      "output_sha256": "d5bdb4f0e30ce9a03d9f1aec863624f57757d5f346c3bff64d6ed14585e6b6b0",
+      "pages": 3,
+      "trim_mm": [
+        210,
+        297
+      ],
+      "bleed_mm_each_side": 3,
+      "status": "print_review_copy_not_final_approval",
+      "text_identical": true,
+      "pixel_identical_at_0_25_scale": true
+    },
+    {
+      "file": "MERIDIAN_2027-2028_G9_Couverture_Manuel_Enseignant.pdf",
+      "source": "books/MERIDIAN_2027-2028_G9_Couverture_Manuel_Enseignant.pdf",
+      "output": "books/print-review/MERIDIAN_2027-2028_G9_Couverture_Manuel_Enseignant.pdf",
+      "source_sha256": "6fc6a8e23a96709a738d614893bdfe36b645966071c464f51b1c65de4388bcae",
+      "output_sha256": "e27d33a42dc40b7e501fdea6117886c58f4d235802362adfec38a9dec4a04cab",
+      "pages": 3,
+      "trim_mm": [
+        210,
+        297
+      ],
+      "bleed_mm_each_side": 3,
+      "status": "print_review_copy_not_final_approval",
+      "text_identical": true,
+      "pixel_identical_at_0_25_scale": true
+    },
+    {
+      "file": "MERIDIAN_2027-2028_G9_Livre_Eleve.pdf",
+      "source": "books/MERIDIAN_2027-2028_G9_Livre_Eleve.pdf",
+      "output": "books/print-review/MERIDIAN_2027-2028_G9_Livre_Eleve.pdf",
+      "source_sha256": "3ab8de3c4b1ed282d1c9f16b7d389f76444a6242678c4d2906674c2010bf33d6",
+      "output_sha256": "b50d7545aace5cb94b136cdaa0411a81ae578c1eded96ea4a815120f9a743892",
+      "pages": 128,
+      "trim_mm": [
+        210,
+        297
+      ],
+      "bleed_mm_each_side": 3,
+      "status": "print_review_copy_not_final_approval",
+      "text_identical": true,
+      "pixel_identical_at_0_25_scale": true
+    },
+    {
+      "file": "MERIDIAN_2027-2028_G9_Manuel_Enseignant.pdf",
+      "source": "books/MERIDIAN_2027-2028_G9_Manuel_Enseignant.pdf",
+      "output": "books/print-review/MERIDIAN_2027-2028_G9_Manuel_Enseignant.pdf",
+      "source_sha256": "a35e2f689490d2b08fa98d66104a744d583602181c102f887faba7fa50068e3c",
+      "output_sha256": "926ac2b25ef9b1116a377c92ad731384f8aba808ce6b661b4830799117bfaa89",
+      "pages": 164,
+      "trim_mm": [
+        210,
+        297
+      ],
+      "bleed_mm_each_side": 3,
+      "status": "print_review_copy_not_final_approval",
+      "text_identical": true,
+      "pixel_identical_at_0_25_scale": true
+    },
+    {
+      "file": "MERIDIAN_2027-2028_KG_Couverture_Livre_Eleve.pdf",
+      "source": "books/MERIDIAN_2027-2028_KG_Couverture_Livre_Eleve.pdf",
+      "output": "books/print-review/MERIDIAN_2027-2028_KG_Couverture_Livre_Eleve.pdf",
+      "source_sha256": "fe6e44e3397b8228fd37214be6c6c3fe363085dc975c6fc57310c7bc63c49a9b",
+      "output_sha256": "ce23f4eaf87cca11c94f1a4fef2f93d6f58a2fb51ff8f457e29e481ae46aa649",
+      "pages": 3,
+      "trim_mm": [
+        210,
+        297
+      ],
+      "bleed_mm_each_side": 3,
+      "status": "print_review_copy_not_final_approval",
+      "text_identical": true,
+      "pixel_identical_at_0_25_scale": true
+    },
+    {
+      "file": "MERIDIAN_2027-2028_KG_Couverture_Manuel_Enseignant.pdf",
+      "source": "books/MERIDIAN_2027-2028_KG_Couverture_Manuel_Enseignant.pdf",
+      "output": "books/print-review/MERIDIAN_2027-2028_KG_Couverture_Manuel_Enseignant.pdf",
+      "source_sha256": "7db1cf89c97632ccc525db1ddcefda60cc542f9ae411b931d9d7b14c8b6079d6",
+      "output_sha256": "e167d6eed1e43ac7be5625dc3189682a88b033c22fee4be6ca6a190ac8897f00",
+      "pages": 3,
+      "trim_mm": [
+        210,
+        297
+      ],
+      "bleed_mm_each_side": 3,
+      "status": "print_review_copy_not_final_approval",
+      "text_identical": true,
+      "pixel_identical_at_0_25_scale": true
+    },
+    {
+      "file": "MERIDIAN_2027-2028_KG_Livre_Eleve.pdf",
+      "source": "books/MERIDIAN_2027-2028_KG_Livre_Eleve.pdf",
+      "output": "books/print-review/MERIDIAN_2027-2028_KG_Livre_Eleve.pdf",
+      "source_sha256": "93c5625448f184d14e067dc187779dfeaafd4556ceb0cb9d6d5f716dd441ffa8",
+      "output_sha256": "35aad566034da9ff08c75dccaa96f8b0314628fca1748a74c924997702bfad6e",
+      "pages": 128,
+      "trim_mm": [
+        210,
+        297
+      ],
+      "bleed_mm_each_side": 3,
+      "status": "print_review_copy_not_final_approval",
+      "text_identical": true,
+      "pixel_identical_at_0_25_scale": true
+    },
+    {
+      "file": "MERIDIAN_2027-2028_KG_Manuel_Enseignant.pdf",
+      "source": "books/MERIDIAN_2027-2028_KG_Manuel_Enseignant.pdf",
+      "output": "books/print-review/MERIDIAN_2027-2028_KG_Manuel_Enseignant.pdf",
+      "source_sha256": "ee0abfb9571dfde0413f6832db702c3c31d40ee37f6b86ffdde4348bae8fc78e",
+      "output_sha256": "2cdb3a35a6f4026e82751b26962dda2b8802c18a7b97a465e7706811b0015467",
+      "pages": 164,
+      "trim_mm": [
+        210,
+        297
+      ],
+      "bleed_mm_each_side": 3,
+      "status": "print_review_copy_not_final_approval",
+      "text_identical": true,
+      "pixel_identical_at_0_25_scale": true
+    }
+  ],
+  "verification_failures": []
+}

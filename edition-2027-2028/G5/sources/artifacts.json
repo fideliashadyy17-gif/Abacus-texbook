@@ -1,0 +1,17 @@
+{
+  "content": "edition-2027-2028/G5/sources/content.json",
+  "student_source": "edition-2027-2028/G5/eleve/G5_student.typ",
+  "student_pdf": "books/MERIDIAN_2027-2028_G5_Livre_Eleve.pdf",
+  "student_pdf_sha256": "845cd20720bf35ef971ba82754ae160fb9129c458c973b23faf547d644c48e9f",
+  "teacher_source": "edition-2027-2028/G5/manuel/G5_teacher.typ",
+  "teacher_pdf": "books/MERIDIAN_2027-2028_G5_Manuel_Enseignant.pdf",
+  "teacher_pdf_sha256": "3b21300253302ace2e58f1da650b5e3d674f08ffa474928d60a6e0c5cf26a2de",
+  "student_cover_source": "edition-2027-2028/G5/couverture/G5_student_cover.typ",
+  "student_spine_mm": 8.4,
+  "student_cover_pdf": "books/MERIDIAN_2027-2028_G5_Couverture_Livre_Eleve.pdf",
+  "student_cover_pdf_sha256": "09035b49f5b36266b0814c0eee21070239b9be0c567d21665cc296010eb7f359",
+  "teacher_cover_source": "edition-2027-2028/G5/couverture/G5_teacher_cover.typ",
+  "teacher_spine_mm": 10.2,
+  "teacher_cover_pdf": "books/MERIDIAN_2027-2028_G5_Couverture_Manuel_Enseignant.pdf",
+  "teacher_cover_pdf_sha256": "8c101ae7b5a1a1e3067136ecd0d89ecc786684845cf2c02ffd1a8b4a81cb423b"
+}
